@@ -46,7 +46,24 @@ import /etc/caddy/csp.caddy
 		header @corriente Cache-Control no-cache
 
 		# ---- direcciones limpias. El juego necesita su barra final. ([^/\\] al inicio: que nadie arme un //otrositio)
-		redir /jugar /jugar/ 308
+		# quien llega desde Facebook pasa primero por la portada (Facebook le pone fbclid a los enlaces); de ahí entra con el botón Jugar
+		@facebook_marca {
+			path /jugar /jugar/
+			query fbclid=*
+		}
+		redir @facebook_marca / 302
+		@facebook_viene {
+			path /jugar /jugar/
+			not query fbclid=*
+			header_regexp Referer ^https?://([a-z0-9-]+\.)*facebook\.com/
+		}
+		redir @facebook_viene / 302
+		@sin_barra {
+			path /jugar
+			not query fbclid=*
+			not header_regexp Referer ^https?://([a-z0-9-]+\.)*facebook\.com/
+		}
+		redir @sin_barra /jugar/ 308
 		@inicio path_regexp inicio ^((?:/[^/\\].*)?)/index\.html$
 		redir @inicio {re.inicio.1}/ 308
 		@html {
