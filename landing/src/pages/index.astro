@@ -55,7 +55,7 @@ const datos = {
   </Fragment>
 
   <header class="barra">
-    <a class="marca" href="#contenido">Montelíbano a toda</a>
+    <a class="marca" href="#contenido">Montelíbano</a>
     <nav aria-label="Secciones">
       <a href="#ranking" data-ranking hidden>Ranking</a>
       <a href="#colabora">Colabora</a>
@@ -74,7 +74,7 @@ const datos = {
         <source type="image/webp" srcset={anchaWebp} sizes="100vw" />
         <img src={respaldo.src} width="1920" height="1080" alt="Un hombre con sombrero vueltiao en una moto roja y una mujer a su lado, en una calle de Montelíbano al atardecer. Captura del juego." fetchpriority="high" />
       </picture>
-      <h1 id="titulo"><span>Montelíbano</span> <span>a toda</span></h1>
+      <h1 id="titulo">Montelíbano</h1>
       <div class="base">
         <p class="izq"><b>Ya se puede jugar</b> Gratis. Está en beta y baja unos {PESO}</p>
         <a class="boton" href={JUEGO}>Jugar ahora</a>
@@ -185,7 +185,7 @@ const datos = {
           <h2 id="t-colabora">Colabora</h2>
           <p>El código es abierto. Si tu cuadra está mal, falta la tienda de la esquina o se te ocurre una misión, métele la mano.</p>
           <div class="botones">
-            <a class="boton" href={REPO}>Colabora en GitHub</a>
+            <a class="boton con-icono" href={REPO}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="5" r="2.6"/><circle cx="12" cy="19" r="2.6"/><path d="M6 7.600v1.900a2.500 2.500 0 0 0 2.500 2.500h7a2.500 2.500 0 0 0 2.500-2.500V7.600M12 12v4.400"/></svg>Colabora en GitHub</a>
             <a href={`${REPO}/issues`}>No programo, pero quiero avisar de algo</a>
           </div>
         </div>
