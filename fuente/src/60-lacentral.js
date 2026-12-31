@@ -14,7 +14,7 @@ const ca_dice=(rol,k,al)=>{const p=GE.find(p=>p.g&&p.g.ca===rol&&p.m.visible);if
 /* ---- gente ---- */
 const ca_ge=[];CA_G.forEach(([a,b,g,rol,o,al],i)=>{if(BAJO&&(i===4||i===7||i===9))return;const q=ca_pt(a,b,g),v={x:q.x,z:q.z,a:q.a,q:'lacentral',ca:rol,al,ny:q.y,i:3400+i,o:Object.assign({azar:i*13},o)};v.op=gvO(v);ca_ge.push(v)});GEV.unshift(...ca_ge);
 /* si el cupo de gente esta lleno, quien este mas lejos le cede el puesto a la gente del bar */
-let ca_n=0;function ca_turno(dt){if((ca_n-=dt)>0)return;ca_n=.5;if(!ca_ge.some(g=>!g.p)||GE.length<(BAJO?26:60))return;let m=null,e=24;for(const p of GE){if(!p.g||p.g.ca||p.g.p!==p)continue;const d=Math.hypot(p.x-J.x,p.z-J.z);if(d>e){e=d;m=p}}if(m){S.remove(m.m);GE.splice(GE.indexOf(m),1);m.g.p=null}}
+let ca_n=0;function ca_turno(dt){if((ca_n-=dt)>0)return;ca_n=.5;if(!ca_ge.some(g=>!g.p)||GE.length<(BAJO?26:60))return;let m=null,e=24;for(const p of GE){if(!p.g||gv_si(p.g)||p.g.ca||p.g.p!==p)continue;const d=Math.hypot(p.x-J.x,p.z-J.z);if(d>e){e=d;m=p}}if(m){S.remove(m.m);GE.splice(GE.indexOf(m),1);m.g.p=null}}
 /* asientos del jugador, por donde se para y el camino de la mesera */
 const CA_AS=CA_SI.map(([a,b,g,sale,ca,me])=>{const s=ca_pt(a,b,g);s.sale=ca_pt(...sale);s.ca=ca.map(([u,v])=>{const p=ca_pt(u,v);return[p.x,p.z]});s.me=ca_pt(...me);return s});
 /* ---- lo que se tiene en la mano: origen donde agarra, +y hacia el pico ---- */

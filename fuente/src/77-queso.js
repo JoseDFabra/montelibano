@@ -10,7 +10,7 @@ const qs_habla=t=>{const p=qs_ten();if(p)globo('qst',t,'h',p.m,2.05)},qs_en=()=>
 /* quien atiende */
 {const q=lau_TF().w(1.6,-6.15),g={x:q[0],z:q[1],a:lau_TF().r,q:'queso',qs:1,i:4100,o:{mujer:false,piel:2,camisa:'#f3efe6',pantalon:'#3d4450',gorra:'#2f62b8',azar:77}};g.op=gvO(g);GEV.unshift(g);QS.g=g}
 /* con el cupo de gente lleno, el mas lejano le deja el puesto al tendero */
-function qs_turno(){const g=QS.g;if(g.p||Math.hypot(g.x-J.x,g.z-J.z)>45||GE.length<(BAJO?26:60))return;let m=null,e=20;for(const p of GE){if(!p.g||p.g.p!==p||p.g.nb)continue;const d=Math.hypot(p.x-J.x,p.z-J.z);if(d>e){e=d;m=p}}if(m){S.remove(m.m);GE.splice(GE.indexOf(m),1);m.g.p=null}}
+function qs_turno(){const g=QS.g;if(g.p||Math.hypot(g.x-J.x,g.z-J.z)>45||GE.length<(BAJO?26:60))return;let m=null,e=20;for(const p of GE){if(!p.g||gv_si(p.g)||p.g.p!==p||p.g.nb)continue;const d=Math.hypot(p.x-J.x,p.z-J.z);if(d>e){e=d;m=p}}if(m){S.remove(m.m);GE.splice(GE.indexOf(m),1);m.g.p=null}}
 /* bloque, cuchillo, tajada, papel y aguja: se arman la primera vez que uno pide */
 function qs_cosas(){if(QS.G)return QS.G;const F=lau_TF(),g=new T.Group(),m=(G,c)=>new T.Mesh(G,new T.MeshLambertMaterial({color:c})),q={g};g.position.set(F.x,F.y0,F.z);g.rotation.y=F.r;
  q.bl=m(box(.34,.17,.24),'#f6efd2');q.bl.position.set(1.66,1.125,-5.5);q.ta=m(box(.1,.17,.24),'#fbf6e2');q.pa=m(box(.24,.13,.2),'#c9a878');const k=q.cu=new T.Group(),h=m(box(.012,.06,.26),'#cfd6d9'),w=m(box(.025,.035,.12),'#3a2a1e');h.position.z=.1;w.position.z=-.09;k.add(h,w);q.ag=m(box(.012,.1,.01),'#c8242a');q.ag.geometry.translate(0,.045,0);q.ag.position.set(2.5,1.2,-5.32);g.add(q.bl,q.ta,q.pa,k,q.ag);q.ta.visible=q.pa.visible=k.visible=false;S.add(g);return QS.G=q}

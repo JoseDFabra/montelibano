@@ -10,7 +10,7 @@ function jg_toma(){const k=JG.k;if(!JG.m){JG.m=new T.Group();JG.v=new T.Mesh(new
  if(JG.m.parent!==yo.cuerpo)yo.cuerpo.add(JG.m);JG.j.material.color.set(k[3]);JG.m.visible=true;JG.t=5;calor=0;tCal=0;if(vidas<4){vidas++;tCura=0;pintaVidas()}else gi_suma(.008,0);guarda();aviso(k[1]+' por '+cop(k[2]),'bien')}
 /* la vendedora siempre sale: si el cupo de gente esta lleno, le cede el puesto quien este mas lejos */
 const jg_v=GEV.find(g=>g.i===3130);let jg_n=0;
-function jg_turno(dt){if((jg_n-=dt)>0||!jg_v)return;jg_n=1;if(jg_v.p||Math.hypot(J.x-jg_v.x,J.z-jg_v.z)>40||GE.length<(BAJO?26:60))return;let m=null,e=22;for(const p of GE){if(!p.g||p.g===jg_v||p.g.p!==p)continue;const d=Math.hypot(p.x-J.x,p.z-J.z);if(d>e){e=d;m=p}}if(m){S.remove(m.m);GE.splice(GE.indexOf(m),1);m.g.p=null}}
+function jg_turno(dt){if((jg_n-=dt)>0||!jg_v)return;jg_n=1;if(jg_v.p||Math.hypot(J.x-jg_v.x,J.z-jg_v.z)>40||GE.length<(BAJO?26:60))return;let m=null,e=22;for(const p of GE){if(!p.g||gv_si(p.g)||p.g===jg_v||p.g.p!==p)continue;const d=Math.hypot(p.x-J.x,p.z-J.z);if(d>e){e=d;m=p}}if(m){S.remove(m.m);GE.splice(GE.indexOf(m),1);m.g.p=null}}
 function jg_paso(dt){jg_turno(dt);if(JG.t<=0)return;const a=JG.t;JG.t-=dt;for(const s of[4,2.9,1.8])if(a>s&&JG.t<=s)bip(240,.05,'sine');if(a>.6&&JG.t<=.6)globo('jg',JG.k[4],'yo',yo,2.05);if(JG.t<=0||J.cae||!J.pie||ESC){JG.t=0;JG.m.visible=false}}
 /* va del pecho a la boca tres veces, y el jugo baja */
 function jg_mano(){const t=5-JG.t,k=ss(cl(t*2.5,0,1))*ss(cl(JG.t*2.5,0,1)),s=ss(cl(Math.sin(t*2.6-1)*2.2,0,1)),x=-.1+.07*s,y=1.2+.2*s,z=.3-.09*s;JG.m.position.set(x,y,z);JG.m.rotation.set(-.12*s,0,0);JG.j.scale.y=Math.max(.04,1-t/4.4);yo.manos([x-.03,y-.03,z],null,k,-.05*s)}

@@ -16,7 +16,9 @@ const GVL=[[],[],[],[]],gvT=g=>(gvMu(g)?1:0)+(gvDep(g)?2:0);let gv_i=0,gv_L=null
 function prepVida(ms){if(!gv_L)gv_L=GEV.slice().sort((a,b)=>Math.hypot(a.x,a.z)-Math.hypot(b.x,b.z));const t0=performance.now();while(gv_i<gv_L.length&&performance.now()-t0<ms){const g=gv_L[gv_i++];g.op=gvO(g);ge_prep(g.op);GVL[gvT(g)].push(g.op)}return gv_i<gv_L.length}
 function gvOpc(g){if(g.op)return g.op;const o=gvO(g);if(!ge_listo(o)){const L=GVL[gvT(g)];if(L.length)return g.op=L[g.i%L.length]}GVL[gvT(g)].push(o);return g.op=o}
 /* nace uno por turno, y no en un cuadro que ya este construyendo mucho */
-function naceVida(){let ya=0;for(const g of GEV){if(g.r&&!g.p)avanzaRuta(g,.4);const d=Math.hypot(g.x-J.x,g.z-J.z),mx=BAJO?75:120;if(!g.p&&d<mx&&!ya&&!no_duerme(g)&&(g.rk||GE.length<(BAJO?26:60)+(g.noc?BAJO?5:12:0))/* los rivales nacen aunque el cupo este lleno */){ya=1;const mu=gvMu(g);
+/* gente de mision: nace aunque el cupo del celular este lleno y nadie le quita el puesto */
+const gv_si=g=>!!g.rk||/^sf_/.test(g.q);
+function naceVida(){let ya=0;for(const g of GEV){if(g.r&&!g.p)avanzaRuta(g,.4);const d=Math.hypot(g.x-J.x,g.z-J.z),mx=BAJO?75:120;if(!g.p&&d<mx&&!ya&&!no_duerme(g)&&(gv_si(g)||GE.length<(BAJO?26:60)+(g.noc?BAJO?5:12:0))/* los rivales nacen aunque el cupo este lleno */){ya=1;const mu=gvMu(g);
    const m=gePersona(gvOpc(g));S.add(m);m.position.set(g.x,piso(g.x,g.z),g.z);m.rotation.y=g.a;g.p={m,mu,fijo:1,x:g.x,z:g.z,a:g.a||0,ox:0,oz:0,f:g.i,ko:0,g};GE.push(g.p)}
   else if(g.p&&(d>mx+45||no_duerme(g)&&no_sale(g.p,d))){S.remove(g.p.m);const i=GE.indexOf(g.p);if(i>=0)GE.splice(i,1);g.p=null}}}
 /* lo que hace cada uno, por cuadro */

@@ -33,4 +33,8 @@ function or_paso(dt){or_hr();if(!(OR.t>0))return;if(act||MI.of||CF.pri||cf_on()|
 MP_SEC.forEach((f,i)=>{MP_SEC[i]=()=>{const s=f();if(s&&s.id==='ret')for(const q of s.L){if(!q||!/^rt_/.test(q.k))continue;const id=q.k.slice(3),w=or_falta(id);if(w)q.no='Primero: '+or_n(w);else if(!q.no&&!q.ya&&id!=='mono')q.or=9;if(q.ya&&!q.no)q.b='Revancha'}return s}});
 Object.assign(window.pitbull,{pb_ofrece,pb_reta});Object.assign(window.juego,{hablar});
 MP_SEC.forEach((f,i)=>{MP_SEC[i]=()=>{const s=f();if(s)for(const q of s.L){if(!q)continue;const id=/^m_/.test(q.k)?q.k.slice(2):/^rc_/.test(q.k)&&!(rc_g()[q.k.slice(3)]|0)?q.k:null,e=id?or_esp(id):0;if(e>0)q.esp='Vuelve en '+or_txt(e)}return s}});
+/* el rival que sigue lleva el mismo letrero de las misiones, para verlo de lejos */
+{let sp=null;const f=paso;paso=function(dt){f(dt);const id=['flaco','yuli','olimpo'].find(q=>!pb_gano(q)),p=id&&!or_falta(id)?pb_np(id):null,d=p?Math.hypot(p.x-J.x,p.z-J.z):99,v=!!p&&p.g&&p.g.p===p&&p.m.visible&&d<70&&!act&&!MI.of&&!ESC&&!GIM.on&&jug;
+ if(!sp){if(!v||!MI.tx1)return;sp=new T.Sprite(new T.SpriteMaterial({map:MI.tx1,fog:false,transparent:true}));sp.scale.setScalar(.55);S.add(sp)}
+ sp.visible=v;if(v)sp.position.set(p.x,p.m.position.y+2.35+Math.sin(reloj*2.4)*.05,p.z)}}
 window.orden={or_esp,or_txt,or_tiene,get fin(){return fin},OR_P,or_sig,or_falta,or_van,OR};
