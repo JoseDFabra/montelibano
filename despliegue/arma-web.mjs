@@ -19,7 +19,12 @@ const m=h.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/g)||[];if(m.
 const v=fs.readFileSync(A.voces);pon('voces.mp3',v);cambia("fetch('voces.mp3')",`fetch('voces.mp3?v=${sello(v)}')`,'voces.mp3');
 h=`<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="/jugar/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Montelíbano">
 <meta name="montelibano-servidor" content="1">
 <meta name="theme-color" content="#1d2a3a">
 <meta name="description" content="Montelíbano a toda: videojuego 3D de mundo abierto en Montelíbano, Córdoba. Se juega en el navegador. Versión beta.">
@@ -40,6 +45,8 @@ h=`<!doctype html>
 ${h}
 </body></html>
 `;pon('index.html',h);
+/* puesto en la pantalla de inicio del celular abre sin barras */
+pon('manifest.json',JSON.stringify({name:'Montelíbano a toda',short_name:'Montelíbano',lang:'es-CO',start_url:'/jugar/',scope:'/jugar/',display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'landscape',background_color:'#0d0d1c',theme_color:'#0d0d1c',icons:[192,512].map(n=>({src:`/icono-${n}.png`,sizes:`${n}x${n}`,type:'image/png',purpose:'any'}))}));
 /* huellas: sin 'unsafe-inline', un guion metido por otro no corre */
 const huellas=t=>{const S=new Set();for(const q of t.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(q[2].trim()&&!/type="application\/(ld\+)?json"/.test(q[1]))S.add(`'sha256-${createHash('sha256').update(q[2].replace(/\r\n?/g,'\n')).digest('base64')}'`);return[...S].join(' ')};
 const todos=(d,L=[])=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const r=path.join(d,e.name);e.isDirectory()?todos(r,L):L.push(r)}return L},T=todos(A.salida),pag=T.filter(f=>f.endsWith('.html')&&!f.startsWith(J+path.sep)).map(f=>fs.readFileSync(f,'utf8')).join('\n');
