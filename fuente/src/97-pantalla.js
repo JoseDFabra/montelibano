@@ -2,7 +2,7 @@
    Android y computador: pantalla completa de verdad, y el celular se acuesta solo. En celular entra sola al empezar a jugar, salvo que la persona la haya quitado.
    iPhone no deja: ahi se explica como poner el juego en la pantalla de inicio, que abre sin barras.
    Zoom: dos toques seguidos o dos dedos no agrandan la pagina. ---- */
-{const s=document.createElement('style');s.textContent=':where(#esc *){touch-action:manipulation}html{touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:100%}';document.head.append(s);
+{const s=document.createElement('style');s.textContent=':where(#esc *){touch-action:manipulation}#esc,#c,#hud,#joy,.ctl,.ctl *{touch-action:none}html{touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:100%}';document.head.append(s);
  for(const k of['gesturestart','gesturechange','dblclick'])document.addEventListener(k,e=>{if(!tec_campo(e.target))e.preventDefault()},{passive:false});
  document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
  /* si aun asi quedo agrandada, volver a escribir la etiqueta la devuelve a su tamaño */

@@ -34,13 +34,18 @@ const CTRL=(()=>{
   document.addEventListener('pointerlockerror',niega);
   document.addEventListener('mousemove',e=>{if(lock&&c.activo){c.mirarX+=cl(e.movementX,-120,120)*.0026;c.mirarY+=cl(e.movementY,-120,120)*.0022}});
   /* camara: dedo, o mouse sin captura */
-  const L=lienzo(),loc=e=>gira?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
-  L.addEventListener('pointerdown',e=>{if(!c.activo)return;if(e.pointerType==='mouse'){if(e.button)return;if(lock){emite('golpear');return}pideLock()}if(arr&&e.pointerType!=='mouse')return;const[x,y]=loc(e);arr={id:e.pointerId,x,y,m:0,raton:e.pointerType==='mouse'};try{L.setPointerCapture(e.pointerId)}catch(_){}});
+  let sueltaJoy=null;const L=lienzo(),loc=e=>gira?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
+  L.addEventListener('pointerdown',e=>{if(!c.activo)return;if(e.pointerType==='mouse'){if(e.button)return;if(lock){emite('golpear');return}pideLock()}/* manda el ultimo dedo: si el juego se perdio cuando se levanto el anterior (pantalla completa, un cuadro encima, un aviso del celular), no se queda esperandolo */const[x,y]=loc(e);arr={id:e.pointerId,x,y,m:0,raton:e.pointerType==='mouse'};try{L.setPointerCapture(e.pointerId)}catch(_){}});
   L.addEventListener('pointermove',e=>{if(!arr||e.pointerId!==arr.id||lock)return;const[x,y]=loc(e),dx=x-arr.x,dy=y-arr.y;arr.x=x;arr.y=y;arr.m+=Math.abs(dx)+Math.abs(dy);if(c.activo){c.mirarX+=dx*.0065;c.mirarY+=dy*.005}});
   const fin=e=>{if(!arr||e.pointerId!==arr.id)return;const q=arr;arr=null;if(q.raton&&noLock&&q.m<6&&e.type==='pointerup')emite('golpear')};L.addEventListener('pointerup',fin);L.addEventListener('pointercancel',fin);
+  /* sin ningun dedo en la pantalla no puede quedar nada agarrado */
+  const nada=e=>{if(e.touches&&e.touches.length)return;if(arr&&!arr.raton)arr=null;if(sueltaJoy)sueltaJoy()};for(const k of['touchend','touchcancel'])addEventListener(k,nada,{capture:true,passive:true});
+  for(const k of['fullscreenchange','webkitfullscreenchange','orientationchange','visibilitychange'])document.addEventListener(k,()=>{if(arr&&!arr.raton)arr=null;if(sueltaJoy)sueltaJoy()});
+  /* a pie, deslizar empezando encima de un boton de la derecha tambien gira la camara */
+  for(const i of['gas','fre','baj','pit']){const q=$(i);let d=null;q.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){const[x,y]=loc(e);d={id:e.pointerId,x,y,m:0}}});q.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const[x,y]=loc(e),dx=x-d.x,dy=y-d.y;d.x=x;d.y=y;d.m+=Math.abs(dx)+Math.abs(dy);if(d.m>16&&pie&&c.activo){c.mirarX+=dx*.0065;c.mirarY+=dy*.005}})}
   /* joystick */
   const j=$('joy'),pal=j.firstElementChild;let id=null;const mv=e=>{const r=j.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/46,y=(e.clientY-r.top-r.height/2)/46;if(gira)[x,y]=[y,-x];const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}if(l<.14)x=y=0;J.x=x;J.y=y;pal.style.transform=`translate(${x*40}px,${y*40}px)`;junta()};
-  j.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{j.setPointerCapture(id)}catch(_){}mv(e)});j.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});const f2=e=>{if(e.pointerId!==id)return;id=null;J.x=J.y=0;pal.style.transform='';junta()};j.addEventListener('pointerup',f2);j.addEventListener('pointercancel',f2);
+  j.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{j.setPointerCapture(id)}catch(_){}mv(e)});j.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});const f2=e=>{if(e.pointerId!==id)return;id=null;J.x=J.y=0;pal.style.transform='';junta()};sueltaJoy=()=>{if(id!==null)f2({pointerId:id})};j.addEventListener('pointerup',f2);j.addEventListener('pointercancel',f2);
   for(const i of['gas','fre','baj','pit']){const q=$(i),off=()=>{q.classList.remove('on');if(i==='gas'||i==='fre'){B[i]=0;junta()}};q.addEventListener('pointerdown',e=>{e.preventDefault();try{q.setPointerCapture(e.pointerId)}catch(_){}q.classList.add('on');if(i==='baj')emite('usar');else if(i==='pit')emite(pie?'saltar':'pito');else if(i==='gas'&&pie)emite('golpear');else{B[i]=1;junta()}});q.addEventListener('pointerup',off);q.addEventListener('pointercancel',off)}
   pinta()};
  return c})();
