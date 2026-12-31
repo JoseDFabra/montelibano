@@ -59,6 +59,7 @@ type Jugador struct {
 	ComU   string            `json:"com_u,omitempty"` // huella de su texto
 	ComDia string            `json:"com_dia,omitempty"`
 	ComN   int               `json:"com_n,omitempty"`
+	Mar    map[string]*Marca `json:"mar,omitempty"` // tableros de entrenamiento
 }
 
 // Cambio es un renglon del diario.
@@ -283,6 +284,8 @@ func (a *Almacen) aplica(c *Cambio) {
 		return
 	}
 	switch c.Op {
+	case "marca":
+		j.aplicaMarca(c)
 	case "punto":
 		h := j.Q[c.Que]
 		if h == nil {
@@ -464,7 +467,7 @@ func (a *Almacen) limpiaViejos() {
 		con[deJugador(c.J)] = true
 	}
 	for _, j := range a.J {
-		if j.Total == 0 && j.Ult < lim && !j.Oculto && !con[deJugador(j.ID)] {
+		if j.Total == 0 && len(j.Mar) == 0 && j.Ult < lim && !j.Oculto && !con[deJugador(j.ID)] {
 			a.saca(j)
 			a.olvida(j.ID, "")
 			a.ver++

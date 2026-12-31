@@ -129,3 +129,13 @@ Sacar la referencia con `/MTL-[0-9A-Z]{20}/.exec(location.search)`; si no viene,
 | `revision` | Algo no cuadra con el monto; escribir a Fabra Studios |
 
 `nombre` va vacío si es anónimo. 404 `noexiste` si la referencia no es nuestra.
+
+## Tableros de entrenamiento
+
+La marca es lo más que alguien hizo de un ejercicio en una sola serie. Hay tabla de la semana (arranca el lunes) y global. Los ejercicios y el tope de cada uno están en `marcas.go`.
+
+| Ruta | Manda | Contesta |
+| --- | --- | --- |
+| `GET /api/marcas` | | `{"lideres":{"dominadas":{"semana":{"p":1,"n":"Ana","v":20},"total":{...}}}}` |
+| `GET /api/marcas?k=dominadas&que=semana` (o `total`) | | `{"hay":2,"lista":[{"p":1,"n":"Ana","v":20}],"yo":{...},"arriba":{...}}`: los 20 primeros, tu puesto y a quién te falta pasar |
+| `POST /api/marca` (con ficha) | `{"k":"dominadas","n":20}` | `{"record":true,"semana":1,"total":3}`: los puestos |

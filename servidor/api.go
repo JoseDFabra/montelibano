@@ -21,7 +21,7 @@ type API struct {
 	a *Almacen
 	w *MercadoPago // nil: aportes en linea apagados
 	// limites
-	gen, entrar, seguir, seguirTodos, entrarTodos, punto, cambio, aporta, aportaTodos, mira, gusta, comenta, comentaTodos, reporta, reportaUno *Limite
+	gen, entrar, seguir, seguirTodos, entrarTodos, punto, cambio, aporta, aportaTodos, mira, gusta, comenta, comentaTodos, reporta, reportaUno, marca *Limite
 }
 
 func nuevaAPI(a *Almacen, w *MercadoPago) *API {
@@ -40,6 +40,7 @@ func nuevaAPI(a *Almacen, w *MercadoPago) *API {
 		comenta:      nuevoLimite(10, time.Minute),
 		comentaTodos: nuevoLimite(100, 5*time.Second),
 		reporta:      nuevoLimite(15, time.Minute),
+		marca:        nuevoLimite(12, 10*time.Second),
 		reportaUno:   nuevoLimite(1, 24*time.Hour)}
 }
 
@@ -82,6 +83,7 @@ func (p *API) rutas(m *http.ServeMux) {
 	})))
 	p.rutasAportes(m)
 	p.rutasComentarios(m)
+	p.rutasMarcas(m)
 	m.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) { falla(w, 404, "noexiste", "No existe") })
 }
 
