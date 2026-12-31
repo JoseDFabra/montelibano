@@ -19,8 +19,13 @@ svg.ic{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.4;s
 #obj{flex:0 1 auto;max-width:380px;margin-left:4px;padding:8px 14px 9px;border-radius:4px 14px 14px 14px;background:#1d2a3ae0;color:var(--crema);font-size:15px;line-height:1.25}
 #obj b{display:block;font-size:18px;line-height:1.15;text-wrap:balance}
 #o2{color:var(--sol);font-weight:700;font-variant-numeric:tabular-nums}
-#bus{display:block;width:max-content;max-width:100%;margin-top:5px;padding:2px 9px;border-radius:5px;background:#fff;color:#123a86;font-weight:700;animation:sirena .8s steps(1) infinite}
-@keyframes sirena{50%{background:#123a86;color:#fff}}
+/* te buscan: cinco estrellas al lado del calor (93-buscado.js) */
+#cyb{display:flex;align-items:center;gap:9px}
+#busca{display:flex;gap:1px}#busca .ic{width:30px;height:30px;margin:-2px 0;overflow:visible;fill:var(--crema);stroke:var(--ink);stroke-width:4.4;paint-order:stroke}
+#busca .no{fill:#1d2a3aa6;stroke:#fff6df73;stroke-width:1.6}#busca .sube{animation:estre .42s cubic-bezier(.2,.8,.3,1)}
+@keyframes estre{0%{transform:scale(.3)}45%{transform:scale(1.55);fill:var(--sol)}}
+#busca.huye .ic:not(.no){opacity:.6;animation:huye .7s steps(1) infinite}@keyframes huye{0%{opacity:1}50%{opacity:.22}}
+@container (max-width:860px){#busca .ic{width:25px;height:25px}}@container (max-width:720px){#cyb{gap:6px}#cyb:has(#busca:not([hidden])) #calt{display:none}}
 #right{margin-left:auto;flex:none;display:grid;justify-items:end;gap:7px}
 #caja{display:flex;gap:9px;align-items:center;position:relative}
 #platav{background:var(--sol);font:400 20px/1 var(--num);padding:9px 12px 10px;border-radius:5px;transform:rotate(-1.5deg);box-shadow:0 3px 0 var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}

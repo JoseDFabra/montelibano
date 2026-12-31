@@ -1,0 +1,13 @@
+/* ---- apoyar, compartir y colaborar desde el propio juego (ap_): casi todo el mundo entra derecho a /jugar/ y no pasa por la portada.
+   Botones en la pantalla de inicio y en Pausa. Solo en el sitio propio (donde esta la marca del servidor). ---- */
+const AP_={llave:'@fabra499',web:'https://montelibano.fabrastudios.com/jugar/',git:'https://github.com/JoseDFabra/montelibano'};
+{const s=document.createElement('style');s.textContent=`.ap{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}.ap button,.ap a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:0;border-radius:99px;background:var(--crema);color:var(--ink);font:700 17px/1 Barlow,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 0 0 3px var(--ink);touch-action:manipulation}
+.ap .si{background:var(--sol)}.ap :active{transform:translateY(2px)}#ini .ap{margin-top:2px}#esc:not(.listo) #ini .ap{display:none}#ajp .ap{justify-content:center;padding:2px 0 6px}#ajp .ap .fin{background:none;box-shadow:none;padding:0 6px;text-decoration:underline}
+.tac #ini .ap button,.tac #ini .ap a{min-height:44px;padding:0 15px;font-size:16px}`;document.head.append(s)}
+const ap_copia=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
+function ap_apoya(){rk2_carta({t:'Apoya el juego',p:`Con tu aporte se pagan el servidor y las calles nuevas. Es voluntario y no da ventajas. La llave Bre-B es ${AP_.llave}, a nombre de Jose Daniel Fabra Tapias.`,B:[['Copiar llave',(v,b)=>{ap_copia(AP_.llave).then(ok=>{b.textContent=ok?'Llave copiada':AP_.llave})},'ok'],['PSE o tarjeta',()=>{open('/#apoya','_blank','noopener')}],['Cerrar',rk2_cierra]]})}
+async function ap_comparte(b){const d={title:'Montelíbano a toda',text:'Mira este juego: es Montelíbano, calle por calle',url:AP_.web};if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}
+ const n=b.textContent;b.textContent=await ap_copia(d.url)?'Enlace copiado':'No se pudo copiar';setTimeout(()=>{b.textContent=n},2600)}
+if(document.querySelector('meta[name="montelibano-servidor"]')){
+ const fila=fin=>{const f=mp_el('div','ap'),b=(t,g,c)=>{const e=mp_el('button',c||'',t);e.onclick=v=>{v.stopPropagation();g(e)};f.append(e)},a=(t,h,c)=>{const e=mp_el('a',c||'',t);e.href=h;e.target='_blank';e.rel='noopener';e.onclick=v=>v.stopPropagation();f.append(e)};b('Apoya el juego',ap_apoya,'si');b('Compartir',ap_comparte);a('Colabora',AP_.git);if(fin)a('Condiciones','/condiciones','fin');return f};
+ $('izq').append(fila());{const c=$('ajp').querySelector('section');let v=$('vol');while(v&&v.parentNode!==c)v=v.parentNode;v?v.after(fila(1)):c.append(fila(1))}}

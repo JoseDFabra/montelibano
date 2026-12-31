@@ -43,7 +43,7 @@ function cuadro(t){requestAnimationFrame(cuadro);const real=(t-ult)/1000,dt=Math
  pisaTodo(dt);matrices();if(!MAPA.abierto)R.render(S,cam);fr++;mapT-=dt;
  /* minimapa y letreros: por tiempo, y nunca en un cuadro que ya construyo mucho */
  if(jug&&!MAPA.abierto&&(mapT<=0&&TZM.ms<2||mapT<-.12)){mapT=BAJO?.1:.05;minimapa(M);txt('plata',cop(G.plata));mi_letra(M);
-  $('cal').firstElementChild.style.width=calor*100+'%';$('bus').hidden=!bus;txt('bus','Te busca la policía');ayudas(J.pie,MI.of?'Aceptar':cartonDe()>=0?'Cartón':miCerca()?'Hablar':J.pie&&vCerca()?accionV(vCerca()):J.pie&&jugo()?'Jugo':typeof gi_accion==='function'&&gi_accion()||'Usar');
+  $('cal').firstElementChild.style.width=calor*100+'%';ayudas(J.pie,MI.of?'Aceptar':cartonDe()>=0?'Cartón':miCerca()?'Hablar':J.pie&&vCerca()?accionV(vCerca()):J.pie&&jugo()?'Jugo':typeof gi_accion==='function'&&gi_accion()||'Usar');
   const c=calleCerca(J.x,J.z);txt('calle',c&&c.d<12?c.s.n.replace(' sur','').replace(' norte',''):'');{const v=J.pie?'':Math.round(Math.abs(J.v)*3.6)+' <small>km/h</small>';if(v!==velU)$('vel').innerHTML=velU=v}}
  if(A&&mg){const v=Math.abs(J.v);mo.frequency.setTargetAtTime(45+v*5.5+((v*1.2)%8)*3,A.currentTime,.05);mg.gain.setTargetAtTime(mudo||pausa||J.pie||!jug?0:.035+v*.0016,A.currentTime,.08)}prevJs=performance.now()-js0}
 let GUIA=LS('mtlg')!=='0';

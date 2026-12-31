@@ -46,6 +46,7 @@ iconos='<svg width="0" height="0" style="position:absolute" aria-hidden="true">'
  svg('pito','<path d="M4 10v4h3l7 5V5L7 10zM17.500 9a4 4 0 0 1 0 6M20 6a8 8 0 0 1 0 12"/>'),
  svg('pausa','<path d="M8 5v14M16 5v14" stroke-width="4"/>'),
  svg('sol','<circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5"/>'),
+ svg('estre','<path d="M10.8 2.3L14.5 7.9L21.2 8.1L17.1 13.4L19.0 19.9L12.6 17.6L7.1 21.3L7.3 14.6L2.0 10.5L8.5 8.6z"/>'),
  svg('vida','<path d="M12 21C5 15.500 2.500 12 2.500 8.300A4.800 4.800 0 0 1 12 6.500a4.800 4.800 0 0 1 9.500 1.800C21.500 12 19 15.500 12 21z" fill="currentColor" stroke="#1d2a3a"/>'),svg('bien','<path d="M4 13l5 5L20 6"/>'),svg('mal','<path d="M12 3L2 21h20zM12 10v5M12 18v.1"/>'),svg('info','<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.1"/>')])+'</svg>'
 import math
 rayo=''.join(f'<path d="M320 170L{320+520*math.cos(a):.0f} {170+520*math.sin(a):.0f}L{320+520*math.cos(a+.13):.0f} {170+520*math.sin(a+.13):.0f}z"/>' for a in [i*math.pi/12 for i in range(24)])
@@ -78,8 +79,8 @@ h=f'''<title>Montelíbano a toda</title>
 <div id="rojo" aria-hidden="true"></div>
 <div id="cine" aria-hidden="true"><i></i><i></i><span>Toca para saltar</span></div>
 <div id="hud" hidden>
- <div id="top"><canvas id="map" width="208" height="208" aria-label="Minimapa"></canvas><div id="obj"><b id="o1"></b><span id="o2"></span><span id="bus" hidden></span></div>
- <div id="right"><div id="caja"><span id="plata" class="oculto">$0</span><div id="platav" aria-hidden="true">$0</div><button id="aj" aria-label="Pausa y ajustes"><svg class="ic" aria-hidden="true"><use href="#i-pausa"/></svg><span>Pausa</span></button></div><div id="calor"><svg class="ic" aria-hidden="true"><use href="#i-sol"/></svg><div id="cal" title="Calor"><i></i></div><span id="calt">Fresco</span></div><div id="vidas" role="img" aria-label="4 de 4 vidas"></div><div id="reloj"></div></div></div>
+ <div id="top"><canvas id="map" width="208" height="208" aria-label="Minimapa"></canvas><div id="obj"><b id="o1"></b><span id="o2"></span></div>
+ <div id="right"><div id="caja"><span id="plata" class="oculto">$0</span><div id="platav" aria-hidden="true">$0</div><button id="aj" aria-label="Pausa y ajustes"><svg class="ic" aria-hidden="true"><use href="#i-pausa"/></svg><span>Pausa</span></button></div><div id="cyb"><div id="busca" role="img" hidden></div><div id="calor"><svg class="ic" aria-hidden="true"><use href="#i-sol"/></svg><div id="cal" title="Calor"><i></i></div><span id="calt">Fresco</span></div></div><div id="vidas" role="img" aria-label="4 de 4 vidas"></div><div id="reloj"></div></div></div>
  <div id="calle"></div>
  <div id="avisos" role="status"></div>
  <div id="sub" role="status"><span><b></b><i style="font-style:normal"></i></span></div><div id="msg" role="status"></div>

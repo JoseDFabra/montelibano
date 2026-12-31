@@ -57,6 +57,7 @@ Mapeo de textos: escribe SOLO lo que se lee en la foto. No inventes marcas. Pers
 
 ## PISAR LO QUE SE VE (43-piso.js)
 - `piso(x,z)` = piso lógico; `pisoVisto(x,z,yPies)` = altura de lo dibujado. Quien mueve gente o carros sigue usando `piso`: `pisaTodo(dt)` los corrige cada cuadro a menos de 40 m.
+- Si el suelo de un local es una malla suelta (nb_brilla, lamina propia, pista), `pisoVisto` no la ve: el alto que se le da a `PISOS`/`zr_piso` tiene que ser el de lo dibujado (baldosa +.012, pista de Latinos `LT_PY`), y lo mas alto se registra primero. Un piso registrado nunca se cambia por el terreno que quede tapado debajo.
 - Pisos nuevos sin nada especial: si se dibujan en trozos (quad, pon, su_piso) se pisan solos. `sb_piso`, calle, andén y losa se parten donde el terreno dobla más de 4 cm.
 
 # Trabajos del pueblo

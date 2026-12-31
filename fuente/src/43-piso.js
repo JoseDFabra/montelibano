@@ -20,10 +20,11 @@ function pv_casa(i,j,k){const x=i*PV_L,z=j*PV_L,X=x+PV_L,Z=z+PV_L,B=PV.b||(PV.b=
  /* por dentro, 16 cuadritos de 2 m: o = donde empieza cada uno */const T_=new Float64Array(n),o=new Uint32Array(17);for(let c=0,e=0;c<16;c++){o[c]=e;T_.set(B[c],e);e+=B[c].length;o[c+1]=e}
  const q={x,z,t:T_,o};if(PV.K.size>160)for(const[c,o]of PV.K)if(Math.abs(o.x-J.x)+Math.abs(o.z-J.z)>70)PV.K.delete(c);PV.K.set(k,q);PV.n++;return q}
 /* lo mas alto que se ve entre g-ba y g+su. fu: arma la casilla ya mismo (jugador); los demas esperan turno, dos por cuadro */
-function pv_mira(x,z,g,ba,su,fu,sue){let m=-1e9;if(sue){const s=su_visto(x,z);if(s!==null&&s>=g-.9&&s<=g+.9)m=s}
+function pv_mira(x,z,g,ba,su,fu,sue){let m=-1e9;if(sue){const s=su_visto(x,z);if(s!==null&&s>=g-.9&&s<=g+.9)m=s}const te=m;
  const i=Math.floor(x/PV_L),j=Math.floor(z/PV_L),k=pv_k(i,j);let q=PV.K.get(k);if(!q){if(!fu&&PV.q<=0)return g;PV.q--;q=pv_casa(i,j,k)}const t=q.t,to=g+su,lo=g-ba,c=Math.min(3,Math.max(0,(z-q.z)/2|0))*4+Math.min(3,Math.max(0,(x-q.x)/2|0));
  for(let a=q.o[c],f=q.o[c+1];a<f;a+=10){const X=x-t[a],Z=z-t[a+2],w=t[a+9],u=(X*t[a+8]-Z*t[a+6])*w;if(u<-1e-4||u>1.0001)continue;const v=(Z*t[a+3]-X*t[a+5])*w;if(v<-1e-4||u+v>1.0001)continue;const y=t[a+1]+u*t[a+4]+v*t[a+7];if(y>m&&y<=to&&y>=lo)m=y}
- return m>-1e8?m:g}
+ /* piso registrado en PISOS sin triangulos (su suelo es una malla suelta o aun no carga): el terreno tapado por debajo no es lo que se ve */
+ return m>-1e8&&!(m===te&&m<g-.03&&pisoAlto(x,z)!==null)?m:g}
 function pisoVisto(x,z,y,fu){const g=piso(x,z);if(y!==undefined){const n=nivel(x,z,y,g);if(n>g)return pv_mira(x,z,n,.22,.22,fu,0)}return pv_mira(x,z,g,.35,.35,fu,1)}
 /* altura suave: si el suelo cambio como cambia una loma (ds = metros andados) se sigue exacto; si fue un escalon, se alcanza en ~80 ms */
 const pv_sigue=(y,g,g0,ds,dt,r=13)=>g+(y-(g0!==undefined&&Math.abs(g-g0)<.3*ds+.004?g0:g))*Math.exp(-dt*r);

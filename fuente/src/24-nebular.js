@@ -41,7 +41,7 @@ const nb_tx={
  carta:()=>ll_tx('nb_ca',512,300,(g,w,h)=>{g.fillStyle='#070a1e';g.fillRect(0,0,w,h);g.strokeStyle='#5a78ff';g.lineWidth=4;g.strokeRect(10,10,w-20,h-20);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.shadowColor='#5a78ff';g.shadowBlur=18;g.font='700 52px Barlow,Arial,sans-serif';g.fillText('GRANIZADOS',w/2,56);g.shadowBlur=0;[['#ff2f4f','ROJO'],['#2f7bff','AZUL'],['#4fe05a','VERDE'],['#ffb01f','MANGO']].forEach(([c,t],i)=>{const x=78+i*119;g.fillStyle='#f7f7fb';g.beginPath();g.moveTo(x-31,122);g.lineTo(x+31,122);g.lineTo(x+22,214);g.lineTo(x-22,214);g.fill();g.fillStyle=c;g.beginPath();g.ellipse(x,120,31,17,0,Math.PI,0);g.fill();g.fillRect(x-31,118,62,7);g.strokeStyle='#e01f2f';g.lineWidth=7;g.beginPath();g.moveTo(x+6,112);g.lineTo(x+20,78);g.stroke();g.fillStyle='#dfe6ff';g.font='700 23px Barlow,Arial,sans-serif';g.fillText(t,x,246)})},1)};
 /* ---- fachada ---- */
 function nb_fachada(){const G=nb_G(),B=(...q)=>zr_B(G,...q),W=NB_W/2,D=NB_D,N='#141519',AL='#c9ced2',h=NB_VH,RO='#8a2f28';nl_casa(G,NB_CA);
- zr_piso(G,-W,W,-D,0,0);zr_piso(G,-W,W,0,NB_TE,.015);nl_escalon(G,-1.5,1.5,NB_TE,.14);
+ zr_piso(G,-W,W,-D,0,.012);/* alto de la baldosa de nb_adentro */zr_piso(G,-W,W,0,NB_TE,.015);nl_escalon(G,-1.5,1.5,NB_TE,.14);
  for(const a of[-W+.16,-W+.16+(NB_W-.32)/3,W-.16-(NB_W-.32)/3,W-.16])G.ch(a,NB_TE-.16,.28,.28);
  for(const[a0,a1,b0,b1]of[[-W,-W+.16,-D,0],[W-.16,W,-D,0],[-W,W,-D,-D+.16],[-W,NB_VA[1][0],-.22,0],[NB_VA[1][1],NB_VA[2][0],-.22,0],[NB_VA[2][1],W,-.22,0]])zr_ch(G,a0,a1,b0,b1);
  const g=new T.PlaneGeometry(1,1),q=(a,y,b,an,al,r=0)=>{const m=new T.Mesh(g,nb_vid),p=G.w(a,b);m.position.set(p[0],G.y0+y,p[1]);m.scale.set(an,al,1);m.rotation.y=G.r+r;S.add(m)};

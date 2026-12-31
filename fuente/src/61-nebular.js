@@ -44,6 +44,8 @@ const nb_ge=[];[[0,.05,-8.95,0,'encargada',{mujer:true,piel:1,peinado:'cola',cam
 /* si el cupo de gente esta lleno, el que este mas lejos cede el puesto; si no hay quien, los del local entran igual (hasta 10 mas): una discoteca vacia no sirve */
 function nb_turno(dt){if((NB.tn-=dt)>0)return;NB.tn=.3;const mx=BAJO?26:60,cl_=lt_en()===2,L=nb_ge.filter(g=>!g.p);if(!L.length||GE.length<mx)return;let m=null,e=30;for(const p of GE){if(!p.g||p.g.nb||p.g.p!==p)continue;const d=Math.hypot(p.x-J.x,p.z-J.z);if(d>e){e=d;m=p}}if(m){S.remove(m.m);GE.splice(GE.indexOf(m),1);m.g.p=null}
  if(GE.length>=mx+10||nb_cercaD>34)return;const g=L.find(g=>g.i>=3606===cl_)||L[0],q=gePersona(g.op);S.add(q);q.position.set(g.x,g.ny,g.z);q.rotation.y=g.a;g.p={m:q,mu:gvMu(g),fijo:1,x:g.x,z:g.z,a:g.a,ox:0,oz:0,f:g.i,ko:0,g};GE.push(g.p)}
+/* sentado bajo (sofa): estira la canilla lo justo para que la suela, plana, quede en el piso */
+function nb_planta(H){const c=H[0].rotation.x;for(const i of[7,8]){const a=c+H[i].rotation.x,f=-Math.acos(cl((H[0].position.y-.035-.41*Math.cos(a)-.078)/.407,.3,1));H[i+2].rotation.x=f-a;H[i+4].rotation.x=-f}}
 /* pasos de baile. w = compas (sube 1 por golpe) */
 function lt_paso(m,w,k,fu=1){const s=Math.sin(w*Math.PI),d=Math.sin(w*Math.PI*2),b=.5-.5*Math.cos(w*Math.PI*2),P=Math.max(0,s),N_=Math.max(0,-s);let o;
  if(k===0)/* champeta: rodillas dobladas y cadera */o={c:[.1,.28*s,.12*s],p:[.05*s,.87-.035*b,0],t:[.04,-.34*s,-.1*s],h:[-.06,.1*s,0],bd:[-.75-.25*s,.3],bi:[-.75+.25*s,.3],cd:1.35,ci:1.35,md:[-.42-.12*P,.16],mi:[-.42-.12*N_,.16],rd:.72+.2*P,ri:.72+.2*N_,plano:1};
@@ -54,7 +56,7 @@ function lt_paso(m,w,k,fu=1){const s=Math.sin(w*Math.PI),d=Math.sin(w*Math.PI*2)
 const lt_w=()=>A&&!mudo&&NBU.lat.t?NBU.lat.i/4-(NBU.lat.t-A.currentTime)/(4*.134):reloj/.536;
 {const f=hace;hace=function(p,dt){const g=p.g;if(!g.nb)return f(p,dt);const m=p.m,t=reloj+g.i*1.9,r=g.nb;/* el del otro lado del muro no se dibuja */if((g.i>=3606?nb_en():lt_en())===2){m.visible=false;return}m.rotation.y=p.a;
  if(r==='baila')lt_paso(m,lt_w(),g.i%4===1?1:(g.i+(lt_w()/16|0))%4);
- else{m.quieto(t);if(g.al)bb_sienta(m,g.al);
+ else{m.quieto(t);if(g.al){const H=bb_sienta(m,g.al);if(g.al<.6)nb_planta(H)}
   if(r==='dj'){const w=lt_w();m.manos([-.42,1.18+.02*Math.sin(w*6.28),.36],(w/16|0)%3===1?[.3,1.85+.07*Math.sin(w*6.28),.15]:[.42,1.18,.36],1,.1+.06*Math.sin(w*6.28))}
   else if(r==='toma')ca_mano(m,g.i%3===0?'gz_rojo':g.i%3===1?'gs_azul':'gz_verde',ss(Math.sin(t*.5)*5-3.4),1,1);else if(r==='barra')ca_mano(m,'cerveza',ss(Math.sin(t*.5)*5-3.6),1,0);
   else if(r==='rival'){if(bl_on()&&BL.vs){const k=Math.sin(reloj*15)*.008;m.manos([-.1,1.1+k,.31],[.1,1.1-k,.31],1,-.04)}else{const k=ss(Math.sin(t*.7)*4-2);m.manos([-.1-.12*k,1.05+.25*k,.26],[.12,1.02,.24],1,0)}}

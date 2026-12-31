@@ -23,7 +23,18 @@ h=`<!doctype html>
 <meta name="montelibano-servidor" content="1">
 <meta name="theme-color" content="#1d2a3a">
 <meta name="description" content="Montelíbano a toda: videojuego 3D de mundo abierto en Montelíbano, Córdoba. Se juega en el navegador. Versión beta.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2a3a'/%3E%3Cpath d='M6 24V9l10 9 10-9v15' fill='none' stroke='%23ffc928' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Montelíbano a toda">
+<meta property="og:title" content="Montelíbano a toda: el pueblo en un juego 3D">
+<meta property="og:description" content="Coge la moto y rebúscate por las calles de verdad. Gratis, en el navegador y sin registro.">
+<meta property="og:url" content="https://montelibano.fabrastudios.com/jugar/">
+<meta property="og:image" content="https://montelibano.fabrastudios.com/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://montelibano.fabrastudios.com/jugar/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head><body>
 ${h}

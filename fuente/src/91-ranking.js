@@ -101,7 +101,7 @@ async function rk2_inicia(){if(!document.querySelector('meta[name="montelibano-s
  const t=await rk2_pide('/api/tabla',null,8000,0);if(t.c!==200||!t.d.cosas){if((RKG.pr=(RKG.pr||0)+1)<5)setTimeout(rk2_inicia,8e3);return}RKG.T=t.d.cosas;RKG.si=1;rk2_mira();
  MP_TAB.unshift({id:'rk2',n:'Ranking',pinta:c=>{rk2_pinta(c).catch(e=>console.error(e))}});
  const f=mp_tarjeta;mp_tarjeta=function(q){const c=f(q),x=RKG.T[q.k];if(!x||q.solo)return c;const n=x.tipo==='mision'||x.tipo==='recorrido'||!RKG.H.has(q.k)?x.pts:x.rep|0;if(!n)return c;let d=c.querySelector('.da');if(!d){d=mp_el('div','da');c.insertBefore(d,c.querySelector('.bo'))}d.append(mp_el('span','rk2q','+'+rk2_pts(n)));return c};
- $('ini').append(mp_el('span','rk2b','Beta'));const l=mp_el('div','rk2l');for(const[n,h]of[['Apoya el juego','/#apoya'],['Condiciones','/condiciones']]){const a=mp_el('a','',n);a.href=h;a.target='_blank';a.rel='noopener';l.append(a)}$('ajp').querySelector('section').append(l);
+ $('ini').append(mp_el('span','rk2b','Beta'));
  setInterval(()=>{rk2_mira();rk2_manda()},1500);addEventListener('online',()=>{RKG.np=0;rk2_manda()});addEventListener('pagehide',rk2_mira);
  if(RKG.E.ficha)rk2_yo().then(()=>{rk2_repinta();rk2_manda()});else if(!RKG.E.no){/* en el inicio, o en el primer momento tranquilo si ya entro */const g=()=>{if(RKG.c||RKG.E.ficha||RKG.E.no)return;if(!jug||!pausa&&!act&&!ESC&&!MI.of&&!GIM.on&&!TRB.on&&!CARR.on&&!CARR.panel&&!RO.on&&!MAPA.abierto&&!J.cae&&!mp_vi)return rk2_pideNick();setTimeout(g,1500)};setTimeout(g,300)}}
 /* la carrera guarda cuantas ha ganado, pero no cual: se mira al llegar a la meta */

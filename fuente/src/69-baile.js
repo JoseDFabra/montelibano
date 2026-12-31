@@ -115,7 +115,7 @@ const BAU=(()=>{const s=document.createElement('style');s.textContent=`#bam{posi
  q('.y').onclick=()=>ba_empieza();q('.l').onclick=()=>{gi_sale();J.x=BA.cx;J.z=BA.cz;BA.libre=1;lt_baila();BA.libre=0};return{e,r,n:q('.n'),y:q('.y'),B:[...e.querySelectorAll('.s button,.o button')]}})();
 function ba_menu(){const R=ba_G().rec;BAU.r.disabled=G.plata<BA_AP;if(BA.modo==='reto'&&BAU.r.disabled)BA.modo='solo';for(const b of BAU.B){const[k,v]=b._k;b.setAttribute('aria-pressed',BA[k]===v);if(k==='gen'){const e=R[v]?R[v][0]:0;b.querySelector('i').textContent=e?'★'.repeat(e):''}}BAU.n.textContent=BA.modo==='reto'?`Contra ${BA_RI}, el mejor de la pista. Si ganas, te llevas ${cop(BA_AP*2)}`:BA.modo==='pareja'?'Alguien de la pista sale contigo':'La rueda es toda tuya'}
 /* ---- abrir ---- */
-const ba_centro=()=>{const F=lt_F(),q=F.w(...BA_C);BA.cx=q[0];BA.cz=q[1];BA.y=F.y0+LT_Y;BA.r0=F.r};
+const ba_centro=()=>{const F=lt_F(),q=F.w(...BA_C);BA.cx=q[0];BA.cz=q[1];BA.y=F.y0+LT_Y+LT_PY;BA.r0=F.r};
 function ba_abre(){if(BA.on||GIM.on||!ca_libre()||MI.of)return;ba_centro();Object.assign(BA,{on:1,est:'menu',t:0,calor:0,w:0,par:null,r:null,vu:0});
  Object.assign(GIM,{on:1,M:{k:'baile',x:BA.cx,z:BA.cz,y:BA.y,r:BA.r0},t:0,n:0,tot:1,rep:null,fin:0,pr:[],px:J.x,pz:J.z,py:J.y,fov:cam.fov});J.v=0;J.x=BA.cx;J.z=BA.cz;J.y=BA.y;J.a=BA.r0;yo.cuerpo.rotation.set(0,0,0);GIP.rx=GIP.rz=0;golpeT=0;
  $('esc').classList.add('entrena');GIU.x.hidden=false;GIU.e.hidden=true;CTRL.suelta();audio();ba_reune();ba_puestos();ba_menu();BAU.e.hidden=false;bip(520);BAU.y.focus({preventScroll:true})}

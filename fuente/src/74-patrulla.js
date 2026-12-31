@@ -26,7 +26,7 @@ function sirena_boton(v,tono='policia'){SIR.bot=v?{v,tono}:null;sir_pinta()}
 function servicio(k,mk,tp,casa){let v=SERV[k];if(!v){const m=mk();S.add(m);v=SERV[k]=suelto(m,tp,casa.x,casa.z,casa.a,{serv:k,par:1,casa})}if(!VEHS.includes(v)){S.add(v.m);VEHS.push(v)}return v}
 function repone_servicio(k,casa){const v=typeof k==='string'?SERV[k]:k;if(!v)return null;casa=casa||v.casa;sirena(v,false);if(J.veh===v){if(!J.pie){J.v=0;const c=J.cae;J.cae=null;baja();J.cae=c}J.veh=VM||null;ponCargas(J.veh);ruta=null;vista()}if(!VEHS.includes(v)){S.add(v.m);VEHS.push(v)}Object.assign(v,casa||{},{v:0,vx:0,vz:0,va:0,tum:0,tumT:0,sucio:1,par:1});if(v.m.tumba)v.m.tumba(0);if(v.m.luces)v.m.luces(0,0,0);return v}
 let serv_t=0;function serv_paso(dt){if((serv_t-=dt)>0)return;serv_t=1.5;for(const k in SERV){const v=SERV[k];v.par=1;if(!VEHS.includes(v)){S.add(v.m);VEHS.push(v)}if(!v.libre&&!(J.veh===v&&!J.pie)&&Math.hypot(v.x-v.casa.x,v.z-v.casa.z)>5&&Math.hypot(v.x-J.x,v.z-J.z)>95&&Math.hypot(v.casa.x-J.x,v.casa.z-J.z)>60)repone_servicio(k)}}
-{const f=toma;toma=function(v){if(!v||!v.serv)return f(v);v.par=0;f(v);if(J.veh===v&&!v.libre){aviso('¡Ese no es tuyo! Te vieron','mal');alerta()}};
+{const f=toma;toma=function(v){if(!v||!v.serv)return f(v);v.par=0;f(v);if(J.veh===v&&!v.libre){aviso('¡Ese no es tuyo! Te vieron','mal');alerta(2)}};
  const p=paso;paso=function(dt){p(dt);if(!jug)return;serv_paso(dt);sir_paso(dt);sir_pinta()}}
 /* ==== PATRULLERO (pt_) ====
  PT.on en turno; PT.s el turno {nivel,casos,i,logr,plata,prop,falt,dan,est}; est: sube, espera, caso, preso (esposado a pie), lleva (montado), otra (viene la otra patrulla), fin.
