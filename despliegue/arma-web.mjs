@@ -28,7 +28,7 @@ h=`<!doctype html>
 <meta property="og:title" content="Montelíbano a toda: el pueblo en un juego 3D">
 <meta property="og:description" content="Coge la moto y rebúscate por las calles de verdad. Gratis, en el navegador y sin registro.">
 <meta property="og:url" content="https://montelibano.fabrastudios.com/jugar/">
-<meta property="og:image" content="https://montelibano.fabrastudios.com/compartir.jpg">
+<meta property="og:image" content="https://montelibano.fabrastudios.com/compartir-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_CO">
