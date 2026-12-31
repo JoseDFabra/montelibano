@@ -1,0 +1,95 @@
+# Variables: SITE_HOST, CADDY_GLOBAL_OPTIONS (una opción por renglón, p. ej. "email yo@ejemplo.com"),
+# PROXY_PROTOCOL=si|no (si: el portero manda la IP real), API=api:8080
+{
+	admin off
+	persist_config off
+	import /etc/caddy/proxy-{$PROXY_PROTOCOL:no}.caddy
+	{$CADDY_GLOBAL_OPTIONS}
+}
+
+import /etc/caddy/csp.caddy
+
+(cabeceras) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		-Server
+	}
+}
+
+{$SITE_HOST:http://localhost:80} {
+	root * /srv/web
+	encode zstd gzip
+
+	import cabeceras
+	import csp
+
+	# ---- API: Caddy borra el X-Forwarded-For que traiga el visitante y pone el suyo
+	@api path /api/* /salud
+	handle @api {
+		request_body {
+			max_size 4KB
+		}
+		reverse_proxy {$API:api:8080}
+	}
+
+	handle {
+		# ---- caché
+		@eterno path /_astro/* /jugar/_/*
+		header @eterno Cache-Control "public, max-age=31536000, immutable"
+		@voces path /jugar/voces.mp3
+		header @voces Cache-Control "public, max-age=604800"
+		@corriente not path /_astro/* /jugar/_/* /jugar/voces.mp3
+		header @corriente Cache-Control no-cache
+
+		# ---- direcciones limpias. El juego necesita su barra final. ([^/\\] al inicio: que nadie arme un //otrositio)
+		redir /jugar /jugar/ 308
+		@inicio path_regexp inicio ^((?:/[^/\\].*)?)/index\.html$
+		redir @inicio {re.inicio.1}/ 308
+		@html {
+			path_regexp html ^(/[^/\\].*)\.html$
+			not path /jugar/* */index.html
+		}
+		redir @html {re.html.1} 308
+		@barra {
+			path_regexp barra ^(/[^/\\].*[^/])/$
+			not path /jugar/*
+		}
+		redir @barra {re.barra.1} 308
+
+		# los comprimidos no se piden sueltos
+		@sueltos path *.br *.gz */.*
+		error @sueltos 404
+
+		@pagina not path /jugar/*
+		try_files @pagina {path} {path}.html {path}/index.html
+		file_server {
+			precompressed br gzip
+		}
+	}
+
+	handle_errors {
+		root * /srv/web
+		import cabeceras
+		import csp_error
+		header Cache-Control no-store
+		@hay file /404.html
+		handle @hay {
+			rewrite * /404.html
+			file_server {
+				status {err.status_code}
+			}
+		}
+		handle {
+			respond "{err.status_code}"
+		}
+	}
+}
+
+# para el HEALTHCHECK; no se publica
+http://127.0.0.1:8081 {
+	respond /sana 200
+}

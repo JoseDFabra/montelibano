@@ -1,0 +1,4 @@
+# solo h1 y h2: el puerto UDP de h3 no está publicado
+servers {
+	protocols h1 h2
+}

@@ -1,0 +1,21 @@
+/* ---- Calle 23, tramo de la avenida a la Carrera 16: Parque Villa Florida (cancha de tierra, arboles de tronco encalado, kioscos de palos), antena roja y blanca y trinitarias ----
+ fotos: Street View feb-2013 (sin nueva) y satelite 2026, donde siguen la cancha de tierra y la placa. t = metros desde la avenida; l>0 occidente. Inventado: medidas de arcos, bancas y placa */
+const VF_C=cr_calle('Calle 23#2'),VF_P=(t,l)=>{const p=cr_punto(VF_C,t);return[p.x-p.uz*l,p.z+p.ux*l]};
+if(VF_C>=0){
+const vf_y=(p,h=0)=>[p[0],alt(p[0],p[1])+h,p[1]],vf_p=(G,c,t,l,h,sx,sy,sz,r=0,ti=LISO,rx=0)=>{const p=VF_P(t,l);pon(G,c,p[0],alt(p[0],p[1])+h,p[1],r,sx,sy,sz,rx,ti)};
+const vf_r=t=>{const a=VF_P(t,0),b=VF_P(t,1);return Math.atan2(a[0]-b[0],a[1]-b[1])};/* mirar a la calle */
+const vf_faja=(t0,t1,l0,l1,h,c,ti)=>{const n=Math.ceil((t1-t0)/4),m=Math.ceil((l1-l0)/5);for(let i=0;i<n;i++)for(let j=0;j<m;j++){const T_=k=>t0+(t1-t0)*k/n,L=k=>l0+(l1-l0)*k/m;su_piso(typeof c==='string'?c:c[(i*3+j*5)%c.length],vf_y(VF_P(T_(i),L(j)),h),vf_y(VF_P(T_(i+1),L(j)),h),vf_y(VF_P(T_(i+1),L(j+1)),h),vf_y(VF_P(T_(i),L(j+1)),h),ti)}};
+RESERVA.push([VF_P(160,5.3),VF_P(196,5.3),VF_P(232,5.3),VF_P(232,38),VF_P(196,38),VF_P(160,38)]);
+{const p=VF_P(190,8);LUGAR.villaflorida=[p[0],p[1],'Parque Villa Florida']}
+const vf_arbol=(t,l,k)=>{const p=VF_P(t,l),y=alt(p[0],p[1]);pon(TRONCO,'#7a6a56',p[0],y+1.7*k,p[1],r2()*3,.3*k,3.4*k,.3*k,(r2()-.5)*.12,CORTEZA);pon(pu_TRON,'#efece2',p[0],y+.55,p[1],0,.36*k,1.1,.36*k,0,PANE);for(let i=0;i<(BAJO?4:8);i++)su_mata(p[0]+(r2()-.5)*3.6*k,y+(3.4+r2()*1.6)*k,p[1]+(r2()-.5)*3.6*k,(1.3+r2()*.5)*k,pic2(['#4f7a38','#5f8a42','#6f9148']));choca(p[0],p[1],.4,.4)};
+const vf_arco=(t,s)=>{for(const l of[17,23]){vf_p(pu_PALO,'#f1efe8',t,l,1.1,.1,2.2,.1);const p=VF_P(t,l);choca(p[0],p[1],.2,.2)}vf_p(UNO,'#f1efe8',t,20,2.2,6.1,.1,.1,vf_r(t)+Math.PI/2);for(const l of[17,23])vf_p(UNO,'#d8d5cc',t+s*.6,l,1.1,.05,.05,1.3,vf_r(t)+Math.PI/2+Math.PI/2)};
+function vf_suelo(){vf_faja(160,232,5.3,38,.03,['#8a8450','#93894f','#857f4c'],PAST);vf_faja(170,214,10,31,.06,['#c08a56','#b98250','#c49160'],TIER);vf_faja(218,231,12,30,.07,['#a9a69c','#a19e94'],CONC);for(let i=0;i<=(BAJO?6:12);i++){const l=10+i*21/(BAJO?6:12);if(i%2)for(const t of[169.6,214.4])vf_p(TRONCO,'#8a7a66',t,l,.5,.1,1,.1,0,CORTEZA)}vf_arco(172,-1);vf_arco(212,1)}
+function vf_sombra(){for(const[t,l,k]of[[162,7,1.1],[167,8.2,1.2],[173,7,1],[178.5,7.6,1.2],[185,7,1.05],[210,7.2,1.1],[216,7.6,1.15],[222,7,1.1],[228,8,1],[163,16,1.2],[164,26,1.3],[163,34,1.2],[176,35,1.3],[188,35.5,1.2],[200,35,1.3],[212,35.5,1.2],[224,35,1.2]])vf_arbol(t,l,k);
+ /* kioscos de palos con techo de lamina */for(const[t,l,c]of[[166,11.5,'#8d9698'],[181,8.8,'#a9b4b8']]){const r=vf_r(t);for(const a of[-2,0,2])for(const b of[-1.1,1.1]){vf_p(TRONCO,'#d8d3c6',t+a,l+b,1.15,.13,2.3,.13,0,CORTEZA);const p=VF_P(t+a,l+b);choca(p[0],p[1],.2,.2)}vf_p(UNO,c,t,l,2.38,5,.06,3.2,r,ZINC,.08);vf_p(UNO,'#5f8fa8',t,l,.72,1.7,.06,.8,r,MADE);for(const a of[-.7,.7])vf_p(UNO,'#6a5a48',t+a,l,.36,.08,.72,.6,r);for(const b of[-.85,.85])vf_p(UNO,'#7a5a3a',t,l+b,.42,1.8,.06,.3,r,MADE)}
+ for(const t of[192,203]){const r=vf_r(t);vf_p(UNO,'#b9b2a4',t,7.4,.42,1.9,.1,.5,r,CONC);for(const a of[-.7,.7])vf_p(UNO,'#a59d8e',t+a,7.4,.2,.14,.4,.45,r,CONC);const p=VF_P(t,7.4);choca(p[0],p[1],1.9,.5,r)}}
+/* antena de celosia detras del muro blanco */
+function vf_antena(){const p=VF_P(97,-22),F=pu_F(p[0],p[1],.4),n=BAJO?8:14,H=36;for(let i=0;i<n;i++){const y=i*H/n,h=H/n,c=i%2?'#e9e6df':'#c8322c';for(const[a,b]of[[-.55,-.4],[.55,-.4],[0,.6]])F.p(pu_TRON,c,a,y+h/2,b,.11,h,.11);if(!BAJO||i%2)for(const[A,B]of[[[-.55,-.4],[.55,-.4]],[[.55,-.4],[0,.6]],[[0,.6],[-.55,-.4]]])gp_tubo(F,[A[0],y,A[1]],[B[0],y+h,B[1]],.05,c,pu_TRON)}for(const[a,y]of[[.7,30],[-.7,33]])F.p(TUBO,'#e4e6e4',a,y,.2,1,.3,1,0,Math.PI/2);F.ch(0,0,1.4,1.4)}
+/* trinitarias de la esquina de la Carrera 13B */
+function vf_flores(){for(let i=0;i<(BAJO?7:16);i++){const p=VF_P(67.5+i*(BAJO?2.1:.95),-(6.2+r2()*.7));su_mata(p[0],alt(p[0],p[1])+1.9+r2()*.7,p[1],.8+r2()*.4,i%4?pic2(['#b8327f','#c94a94','#a82a70']):'#4f7a38')}}
+for(const[t,l,R,f]of[[196,21,42,vf_suelo],[196,20,42,vf_sombra],[97,-22,4,vf_antena],[74,-6.5,10,vf_flores]])OBRAS2.push([...VF_P(t,l),R,f]);
+}

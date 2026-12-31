@@ -1,0 +1,5 @@
+/* Remates: puntas de calle que en Google Maps (dic-2026) tambien son ciegas. Sardinel atravesado, tierra y monte al final. Las que salen del mapa (17 al occidente, Avenida al sur, La Apartada, El Pindo, Hacienda, Katuma) no llevan. */
+{const RM=[[260.2,-85.5],[340.9,-78.2],[-570.4,-108.8],[32.9,418.4],[553.7,713],[181,688.3],[152.6,703.8],[221.5,723.1],[-158.7,901.4],[92.4,1096.5],[83.1,1147.2],[-127,1053],[40.6,1182],[-402,790.3],[-351,790.3],[-285.4,790.3],[-192.7,925.5],[-480.8,948.7],[-625.8,1368.1],[869.6,-398.6],[1365.7,-489.3]];
+for(const[x,z]of RM){let q=null;for(const c of CALLES){const P=c[2],n=P.length;for(const[i,j]of[[0,1],[n-1,n-2]])if(Math.hypot(P[i][0]-x,P[i][1]-z)<.6)q=[P[i],P[j],c[1]]}if(!q)continue;
+ const[a,b,w]=q,L=Math.hypot(a[0]-b[0],a[1]-b[1]),ux=(a[0]-b[0])/L,uz=(a[1]-b[1])/L,r=Math.atan2(ux,uz);
+ OBRAS2.push([x,z,7,()=>{const F=pu_F(a[0]+ux*.35,a[1]+uz*.35,r,alt(a[0]+ux*.35,a[1]+uz*.35));F.p(UNO,'#b9b3a4',0,.08,0,w+3.2,.34,.25,0,0,CONC);for(let i=0;i<(BAJO?6:16);i++)F.pa((r2()-.5)*(w+3),.02,.3+r2()*1.6,.3+r2()*.6)}])}}

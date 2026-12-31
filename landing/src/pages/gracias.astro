@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { JUEGO, CORREO } from '../datos.js';
+---
+<Base titulo="Tu aporte | Montelíbano a toda" descripcion="Estado de tu aporte al juego Montelíbano a toda." indexa={false}>
+  <main class="hoja" id="contenido">
+    <div role="status">
+      <h1 id="estado-titulo">Revisando tu aporte</h1>
+      <p id="estado-texto">Un momento.</p>
+    </div>
+    <noscript><p>Para ver cómo quedó tu pago, prende JavaScript en el navegador o mira el comprobante de Wompi.</p></noscript>
+    <p class="acciones"><a class="boton" href={JUEGO}>Jugar</a> <a id="otra-vez" href="/#apoya" hidden>Intentar otra vez</a></p>
+    <p>¿Algo salió mal? Escribe a <a href={`mailto:${CORREO}`}>{CORREO}</a> con la referencia del pago. No mandes datos de tu tarjeta.</p>
+  </main>
+  <script src="../scripts/gracias.js"></script>
+</Base>

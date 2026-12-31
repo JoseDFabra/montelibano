@@ -1,0 +1,40 @@
+/* ---- FELICIDAD (fe_): carita junto a los corazones, 0 a 100, guardada en G.fe (partidas viejas: 50) ----
+ feliz(n, motivo): suma (o resta, si n<0) y avisa "+15 felicidad". El mismo motivo repetido en un minuto vale la mitad. Restar nunca baja de 20.
+ De 70 para arriba: camina con sabor, mas gente saluda, propinas +10 %, aguante y corazones vuelven mas rapido. En 100, un premio. Sin castigos.
+ Los demas archivos no la llaman: aqui abajo se envuelven los premios que ya existen. */
+const FE={co:0,t:0,u:{},ul:-1,sal:null,ts:4,av:0},fe_v=()=>{if(!isFinite(G.fe))G.fe=50;return G.fe},fe_ok=()=>fe_v()>=70;
+const FE_D=['¡Esa cara tan alegre!','¡Adiós, mi llave!','¡Así me gusta, sonriendo!','¡Buenas, buenas!','¿Y esa felicidad?','¡Saludos por tu casa!'];
+const FEU=(()=>{const s=document.createElement('style');s.textContent=`#vf{display:flex;align-items:center;gap:7px;position:relative}#fel{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--sol) var(--f,50%),#1d2a3aa8 0);box-shadow:0 1px 2px #0005}#fel svg{width:23px;height:23px;display:block}#fel.brinca{animation:gana .55s}
+.fes{position:absolute;right:calc(100% + 9px);top:5px;font:700 16px/1.25 Barlow,sans-serif;color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;white-space:nowrap;animation:suma 1.9s forwards;z-index:2}.fes.m{color:#ffc4ba}`;document.head.append(s);
+ const v=$('vidas'),w=document.createElement('div'),f=document.createElement('div');w.id='vf';f.id='fel';f.setAttribute('role','img');v.before(w);w.append(f,v);return{w,f}})();
+/* la cara: la boca se curva con el numero; ojitos cerrados de la risa desde 70 */
+const fe_cara=n=>{const k=(n-50)/50,y=15.4-k*1.2,ri=n>=70,c=k<0?y+k*5:y+1+k*5,o='stroke="#1d2a3a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';return`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="${n<40?'#f0d58a':n<70?'#ffd95c':'#ffc928'}" stroke="#1d2a3a" stroke-width="1.6"/>${ri?`<path d="M6.200 10.300q1.700-2.600 3.400 0M14.400 10.300q1.700-2.600 3.400 0" fill="none" ${o}/>`:'<circle cx="8.200" cy="9.700" r="1.500" fill="#1d2a3a"/><circle cx="15.800" cy="9.700" r="1.500" fill="#1d2a3a"/>'}<path d="M7 ${y.toFixed(1)}Q12 ${c.toFixed(1)} 17 ${y.toFixed(1)}${ri?'Z':''}" fill="${ri?'#fff':'none'}" ${o}/></svg>`};
+function fe_pinta(){const n=Math.round(fe_v());if(n===FE.ul)return;FE.ul=n;const f=FEU.f;f.style.setProperty('--f',n+'%');f.innerHTML=fe_cara(n);f.setAttribute('aria-label',`Felicidad: ${n} de 100`);f.title=`Felicidad: ${n} de 100`}
+function feliz(n,motivo='x'){if(!n)return;const a=fe_v(),u=FE.u[motivo];if(n>0){if(u!==undefined&&reloj-u<60)n=Math.ceil(n/2);FE.u[motivo]=reloj}G.fe=n>0?Math.min(100,a+n):Math.min(a,Math.max(20,a+n));const d=Math.round(G.fe-a);FE.co+=d;if(d)FE.av=.35;
+ if(G.fe>=100&&!G.feL){G.feL=1;G.plata+=5000;FE.pl=1.8}guarda()}
+/* ---- cada cuadro: baja un punto cada dos minutos; los avisos esperan a que el marcador se vea ---- */
+function fe_paso(dt){if(fe_v()>20&&(FE.t+=dt)>120){FE.t=0;G.fe=Math.max(20,G.fe-1);if(G.fe<80)G.feL=0}fe_pinta();const ve=!ESC&&!GIM.on;
+ if(ve&&FE.co&&(FE.av-=dt)<=0){const s=document.createElement('span');s.className='fes'+(FE.co<0?' m':'');s.textContent=(FE.co>0?'+':'−')+Math.abs(FE.co)+' felicidad';FEU.w.append(s);setTimeout(()=>s.remove(),1850);const f=FEU.f;f.classList.remove('brinca');void f.offsetWidth;f.classList.add('brinca');FE.co=0}
+ if(ve&&FE.pl>0&&(FE.pl-=dt)<=0){msg('¡Estás pleno!');aviso('El pueblo te regala '+cop(5000),'bien');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>bip(f,.2),i*100))}
+ if(!fe_ok()||!ve||!J.pie||J.cae){FE.sal=null;return}
+ /* con la cara alegre, la gente saluda */if(FE.sal){if((FE.sal.t+=dt)>1.7||FE.sal.p.ko>0)FE.sal=null}else if((FE.ts-=dt)<0){FE.ts=7+Math.random()*4;if(bus)return;let b=null,e=8;for(const p of GE){if(p.g||p.pol||p.ko>0||!p.m.visible)continue;const q=p.m.position,d=Math.hypot(q.x-J.x,q.z-J.z);if(d>1.6&&d<e&&Math.abs(q.y-J.y)<1.5&&deFrente(q.x,q.z)){e=d;b=p}}if(b){FE.sal={p:b,t:0};if(!TURNO.on)globo('fe',FE_D[FE.n=((FE.n||0)+1)%FE_D.length],b.mu?'m':'h',b.m,2)}}}
+/* caminar con sabor: hombros y cabeza al paso, encima del andar normal */
+{const f=matrices;matrices=function(){if(jug&&!pausa&&!ESC){if(fe_ok()&&J.pie&&!J.cae&&!enGim()&&!RO.on&&J.v>.6&&J.v<4.6&&!(golpeT>0)){const H=yo.huesos,s=cl((H[8].rotation.x-H[7].rotation.x)*1.5,-1,1),k=.55+.45*(fe_v()-70)/30;H[0].rotation.z+=.06*s*k;H[1].rotation.z-=.13*s*k;H[1].rotation.y+=.14*s*k;H[2].rotation.z+=.1*s*k;H[2].rotation.x-=.06*k;H[3].rotation.z-=.1*k;H[4].rotation.z+=.1*k;H[0].position.y+=.014*Math.abs(s)*k}
+  if(FE.sal){const p=FE.sal.p;p.m.quieta=false;p.m.saluda(FE.sal.t/1.7)}}f()}
+ const p=paso;paso=function(dt){const a=TR_.ag,t0=TR_.on;p(dt);if(jug&&fe_ok()){if(TR_.on&&t0&&TR_.ag>a)TR_.ag=Math.min(100,TR_.ag+(TR_.ag-a)*.25);if(vidas<4&&vidas>0&&!J.cae)tCura+=dt*.25}if(jug)fe_paso(dt)}}
+/* ---- ganchos: lo que ya premiaba el juego ---- */
+{const h=hizo;hizo=function(k){const nu=G.cu&&!G.cu[k];h(k);if(nu&&k!=='baile'&&G.cu[k])feliz(6,'cuaderno '+k)};
+ const n=fin;fin=function(ok,t){const m=ok&&act&&act.m,p=G.plata;n(ok,t);if(!m||act&&act.m===m)return;const ex=G.plata-p-m.pay;if(m.lib&&ex>0&&fe_ok()){const b=Math.max(100,Math.round(ex/1000)*100);G.plata+=b;guarda();setTimeout(()=>aviso('Propina por tu alegría: '+cop(b),'bien'),2300)}feliz(m.lib?4:10,m.lib?'taxi':'favor '+m.id)};
+ /* tomar y comer */const b=ca_bebe;ca_bebe=function(dt){const a=CA.t,q=CA.k;b(dt);if(a>0&&CA.t<=0&&a-dt<=0&&q&&J.pie&&!J.cae)feliz(q[0]==='agua'?2:q[0]==='picada'?8:4,'tomar')};
+ const cf=cme_fin;cme_fin=function(){const E=ESC,c=E&&E.cm&&E.f,be=E&&(E.k==='corozo'||E.k==='guarapo');cf();if(c)feliz(be?4:8,'comer')};
+ const jt=jg_toma;jg_toma=function(){jt();feliz(4,'tomar')};const gc=gi_come;gi_come=function(p){const a=G.plata;gc(p);if(G.plata<a)feliz(4,'comer')};const ec=ec_come;ec_come=function(q){ec(q);feliz(6,'comer')};const te=ti_efecto;ti_efecto=function(k){const r=te(k);if(k!=='botiquin'&&k!=='flores')feliz(3,'comer');return r};
+ const u=usar;usar=function(){const p=G.plata,j=jug&&!pausa&&J.pie&&!ESC&&!GIM.on&&!cercaM()&&jugo();u();if(j&&p>0&&calor===0&&G.plata===Math.max(0,p-2000))feliz(4,'tomar')};
+ const lp=paso;paso=function(dt){const a=LL&&LL.come>0?LL.come:0;lp(dt);if(a&&!(LL.come>0)&&a-dt<=0&&!J.cae)feliz(8,'comer');
+  /* mirar el pueblo desde arriba del tanque */if(TR_.mi&&!ESC){if((FE.mi=(FE.mi||0)+dt)>4&&!FE.mid){FE.mid=1;feliz(8,'mirador')}}else FE.mi=0;if(!TR_.arr)FE.mid=0};
+ /* turnos: tambien la propina extra */const tf=trab_fin;trab_fin=function(s=TRB.s){const v=s&&!s.fin;tf(s);if(!v||!s.at)return;if(fe_ok()&&s.propina>0){const x=Math.max(100,Math.round(s.propina/1000)*100);G.plata+=x;guarda();setTimeout(()=>aviso('Propinas por tu alegría: +'+cop(x),'bien'),900)}feliz(5+2*s.estrellas,'turno')};
+ /* entrenar, retos, carreras y juegos */const gp=gi_premia;gi_premia=function(){gp();if(GIM.n>GIM.tot*.3)feliz(6,'entrenar')};const pp=pb_paga;pb_paga=function(D,r){pp(D,r);feliz(r===1?12:r===2?4:D.ap?-3:2,'reto')};const cr=car_final;car_final=function(){cr();const r=CARR.res;feliz(r&&r.pos===1?12:4,'carrera')};
+ const sf=sf_fin;sf_fin=function(){const c=SF.h;sf();feliz(c>2?7:3,'softbol')};const mp=mi_premios;mi_premios=function(dt){const a=mi_nsi();mp(dt);if(mi_nsi()>a&&reloj>4)feliz(4,'conocer '+mi_nsi())};
+ const bf=bl_fin;bl_fin=function(g){const v=BL.est!=='fin',a=BL.ap;bf(g);if(v)feliz(g?8:BL.vs&&a?-2:BL.nr?6:2,'bloques')};const ba=bi_acaba;bi_acaba=function(){const m=BI.mod,w=BI.w,a=BI.ap;ba();if(!m)feliz(w===1?8:w===3?3:a?-2:2,'billar')};
+ const ga=gl_acaba;gl_acaba=function(){ga();if(GL.pu)feliz(GL.pa>0?6:-2,'gallos')};const cn=cs_nota;cs_nota=function(a,p){cn(a,p);if(p>a)feliz(3,'casino');else if(p<a&&reloj-(FE.ca||-99)>40){FE.ca=reloj;feliz(-1)}};
+ /* dias malos: solo un poquito */const ho=hospital;hospital=function(){ho();feliz(-5)};const ar=arresto;arresto=function(){ar();feliz(-3)}}
+fe_pinta();window.felicidad={FE,feliz,fe_v,fe_ok,fe_pinta};

@@ -1,0 +1,56 @@
+---
+import Hoja from '../layouts/Hoja.astro';
+import { CORREO, CORREO_NEGOCIO, LLAVE } from '../datos.js';
+---
+<Hoja titulo="Condiciones | Montelíbano a toda" nombre="Condiciones" descripcion="Las reglas del juego Montelíbano a toda, en lenguaje sencillo: beta, puntos, aportes, publicidad y negocios.">
+  <p>Al jugar aceptas esto. Si algo no te cuadra, escríbenos o no juegues, y quedamos en paz.</p>
+
+  <h2>El juego está en beta</h2>
+  <p>Todavía tiene errores. Puede cerrarse, ponerse lento o perder tu avance. Se entrega como está, sin garantía de que siempre funcione.</p>
+
+  <h2>Se puede apagar</h2>
+  <p>Mantener el juego cuesta plata. Podemos cambiarlo o pausarlo, y si a la larga no hay presupuesto para sostenerlo, se apaga. Si eso va a pasar, intentaremos avisar en esta página.</p>
+
+  <h2>Los puntos</h2>
+  <p>El ranking es por diversión. Los puntos no valen plata y no se cambian por nada. Se pueden reiniciar, corregir o borrar, por ejemplo si hay un error o alguien hace trampa.</p>
+
+  <h2>Tu nick</h2>
+  <ul>
+    <li>No uses tu nombre completo, tu teléfono ni otros datos personales. El nick lo ve todo el mundo.</li>
+    <li>No te hagas pasar por otra persona.</li>
+    <li>Los nicks ofensivos se quitan.</li>
+  </ul>
+
+  <h2>Aportes</h2>
+  <ul>
+    <li>Son voluntarios y solo para mayores de edad.</li>
+    <li>No compran nada: no dan puntos, plata del juego ni ventajas.</li>
+    <li>Se usan para pagar la inteligencia artificial (tokens) con la que se hacen las calles y se mejora la calidad.</li>
+    <li>No se devuelven, salvo que haya un cobro por error o que la ley diga otra cosa. Si te pasó, escríbenos.</li>
+    <li>No obligan a que el juego siga prendido ni a que tenga algo en especial.</li>
+  </ul>
+  <p>Los pagos con Nequi, PSE o tarjeta los procesa Wompi en su propia página, con sus condiciones. En el comprobante puede salir Cocotienda o Fabra Studios. La única llave Bre-B oficial es {LLAVE}.</p>
+  <p>La lista de quienes apoyan es para dar las gracias. Puedes salir con un nombre o como anónimo. Los nombres ofensivos o que se hagan pasar por otra persona se quitan. Si quieres salir de la lista, escríbenos.</p>
+
+  <h2>Publicidad y patrocinios</h2>
+  <p>El juego acepta publicidad y patrocinios pagos para sostenerse. Lo que sea pago se marca como publicidad.</p>
+
+  <h2>Es ficción</h2>
+  <p>El juego se inspira en Montelíbano, pero las historias, las misiones y los personajes son inventados. Lo que pasa en el juego se queda en el juego: en la calle de verdad usa casco y respeta los semáforos.</p>
+
+  <h2>Los negocios y sitios que aparecen</h2>
+  <p>Se muestran como homenaje al pueblo. No hay relación comercial con ellos, salvo que se diga. Los nombres y marcas son de sus dueños.</p>
+  <p>Si uno es tuyo y quieres corregirlo o retirarlo, escribe a <a href={CORREO_NEGOCIO}>{CORREO}</a>. No tienes que pagar nada.</p>
+
+  <h2>La plata del juego es de mentira</h2>
+  <p>El casino y las apuestas del juego usan solo esa plata. No se compra con plata real, no se retira y no se gana nada de verdad.</p>
+
+  <h2>Edad</h2>
+  <p>Sugerido para mayores de 13 años. Si eres menor de edad, juega con permiso de tu mamá, tu papá o quien te cuida.</p>
+
+  <h2>Cambios</h2>
+  <p>Estas condiciones pueden cambiar. La fecha de arriba dice cuándo se tocaron por última vez.</p>
+
+  <h2>Contacto</h2>
+  <p>Fabra Studios: <a href={`mailto:${CORREO}`}>{CORREO}</a>. Lo que se guarda de ti está en <a href="/privacidad">Privacidad</a>.</p>
+</Hoja>

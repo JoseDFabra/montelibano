@@ -1,0 +1,11 @@
+# el portero pasa la IP real con PROXY protocol (proxy_protocol on; en su nginx). Necesita Caddy 2.7 o más nuevo
+servers {
+	protocols h1 h2
+	listener_wrappers {
+		proxy_protocol {
+			timeout 2s
+			allow 127.0.0.0/8 172.16.0.0/12 10.0.0.0/8
+		}
+		tls
+	}
+}

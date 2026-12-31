@@ -1,0 +1,52 @@
+/* ---- Estadio de Sóftbol Eloy Alcalá (Calle 23 con Carrera 25, frente al Colegio San Bernardo) ----
+ Satelite 2026 (contorno, diamante, corredores de tierra de las rayas, techos azules) y fotos de la ficha, oct-2025: muro bajo de bloque con malla y tubo galvanizado, reja amarilla, banca de cemento, tierra roja.
+ No se ven bien en ninguna foto, son supuestos: alto del backstop y de los postes, dogouts y tablero.
+ SF_H = plato; SF_A0 = raya de tercera (junto a la Cra 25), SF_A1 = raya de primera (junto a la Cl 23), en radianes desde +x hacia +z */
+const SF_H=[1016.3,935.2],SF_A0=-.3,SF_A1=1.2708,SF_AM=(SF_A0+SF_A1)/2,SF_PT=13.1;
+const sf_p=(a,r)=>[SF_H[0]+Math.cos(a)*r,SF_H[1]+Math.sin(a)*r];
+/* cerca completa, en orden. Los pasos abiertos van en SF_PA */
+const SF_C=[[1008.3,938],[1009.2,930.8],[1012.6,926.6],[1037.1,918.6],[1063.6,909.2],[1089.2,902.4],[1093,928.8],[1092.3,950],[1085.5,969.6],[1077.2,983.2],[1062,996.8],[1047,1002.8],[1031,1004.3],[1023.5,984],[1016,963.6],[1010.6,948.5]];
+const sf_y=(p,h)=>[p[0],alt(p[0],p[1])+h,p[1]];
+/* distancia del plato a la cerca en la direccion a */
+const sf_R=a=>{const c=Math.cos(a),s=Math.sin(a);let m=99;for(let i=0;i<SF_C.length;i++){const A=SF_C[i],B=SF_C[(i+1)%SF_C.length],x=A[0]-SF_H[0],z=A[1]-SF_H[1],u=B[0]-A[0],v=B[1]-A[1],k=c*v-s*u;if(Math.abs(k)<1e-6)continue;const r=(x*v-z*u)/k,t=(x*s-z*c)/k;if(r>0&&t>=-.001&&t<=1.001)m=Math.min(m,r)}return m};
+/* borde del diamante de tierra: circulo de 18,3 m alrededor de la pitcher */
+const sf_D=a=>{const t=a-SF_AM;return SF_PT*Math.cos(t)+Math.sqrt(Math.max(0,18.3*18.3-(SF_PT*Math.sin(t))**2))};
+function sf_abanico(a0,a1,n,r0,r1,paso,h,col,ti){for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n,b=a0+(a1-a0)*(i+1)/n,m=Math.max(1,Math.ceil((r1((a+b)/2)-r0((a+b)/2))/paso)),q=(t,k)=>{const u=r0(t),v=r1(t);return sf_y(sf_p(t,u+(v-u)*k/m),h)};for(let k=0;k<m;k++)su_piso(col(i,k,m),q(a,k),q(b,k),q(b,k+1),q(a,k+1),ti)}}
+const sf_raya=(A,B,w=.1)=>{const L=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.max(1,Math.ceil(L/6)),u=-(B[1]-A[1])/L*w/2,v=(B[0]-A[0])/L*w/2,p=k=>[A[0]+(B[0]-A[0])*k/n,A[1]+(B[1]-A[1])*k/n];for(let i=0;i<n;i++){const a=p(i),b=p(i+1),f=(q,s)=>sf_y([q[0]+u*s,q[1]+v*s],.1);su_piso('#f2eee2',f(a,-1),f(b,-1),f(b,1),f(a,1),CONC)}};
+/* marco local del plato: a hacia primera, b hacia el jardin central */
+const sf_m=(a,b)=>{const c=Math.cos(SF_AM),s=Math.sin(SF_AM);return[SF_H[0]+c*b-s*a,SF_H[1]+s*b+c*a]};
+function sf_campo1(){/* CONC y no TIER: a la tierra el suelo le pinta charcos encima del plato. Tierra roja del cuadro y de los corredores, y rayas de cal */const T_=['#b56f45','#ad6840','#bb774b','#a9653f'],t=(i,k)=>T_[(i*3+k*5)%4];
+ sf_abanico(SF_A0,SF_A1,sb_n(14,9),()=>.01,sf_D,5,.065,t,CONC);sf_abanico(SF_A1,SF_A0+Math.PI*2,sb_n(30,18),()=>.01,sf_R,6,.055,t,CONC);
+ for(const a of[SF_A0,SF_A1])sf_raya(sf_p(a,1.2),sf_p(a,sf_R(a)-.4));
+ /* bases a 18,3 m, segunda a 25,9, plato y goma de lanzar */for(const[a,r]of[[SF_A1,18.1],[SF_AM,25.8],[SF_A0,18.1]]){const p=sf_p(a,r);sb_p(UNO,'#fbfaf4',p[0],.11,p[1],.42,.1,.42,-SF_AM+.785)}
+ {const f=(a,b)=>sf_y(sf_m(a,b),.105);su_piso('#ffffff',f(-.22,.2),f(.22,.2),f(.22,0),f(-.22,0),LISO);su_piso('#ffffff',f(-.22,0),f(.22,0),f(.01,-.22),f(-.01,-.22),LISO)}{const p=sf_p(SF_AM,SF_PT);sb_p(UNO,'#ffffff',p[0],.12,p[1],.6,.06,.15,Math.PI/2-SF_AM)}
+ for(let i=0,n=sb_n(20,12);i<n;i++){const c=sf_p(SF_AM,SF_PT),q=(k,r)=>sf_y([c[0]+Math.cos(k/n*6.2832)*r,c[1]+Math.sin(k/n*6.2832)*r],.1);su_piso('#f2eee2',q(i,2.4),q(i+1,2.4),q(i+1,2.52),q(i,2.52),CONC)}
+ /* cajas de bateo y de la receptora */const cj=(a0,b0,a1,b1)=>{const Q=[[a0,b0],[a1,b0],[a1,b1],[a0,b1]];for(let i=0;i<4;i++)sf_raya(sf_m(...Q[i]),sf_m(...Q[(i+1)%4]),.08)};cj(-1.38,-.9,-.42,1.2);cj(.42,-.9,1.38,1.2);cj(-1.05,-3,1.05,-.95)}
+function sf_campo2(){/* jardin: pasto gastado, con las sendas claras que se ven desde arriba */const C=['#75744a','#7d7a4f','#6e7045','#817c55','#77754c'];sf_abanico(SF_A0,SF_A1,sb_n(18,10),sf_D,sf_R,sb_n(6.5,10),.06,(i,k,m)=>{const s=Math.sin(i*1.9+k*2.3)+Math.sin(k*1.1-i*.7);return s>1.3?'#878158':s<-1.4?'#686e42':C[(i*7+k*3)%5]},PAST);
+ for(let i=0;i<sb_n(34,10);i++){const a=SF_A0+(SF_A1-SF_A0)*((i*.618)%1),R=sf_R(a),p=sf_p(a,R-.7-(i%3)*.6);su_pasto(p[0],alt(...p),p[1],.25+r2()*.35)}}
+/* muro bajo de bloque con malla encima; pasos: [desde,hasta] en metros sobre el tramo */
+function sf_cerca(i,h,pa,blanco){const A=SF_C[i],B=SF_C[(i+1)%SF_C.length],L=sb_L(A,B),X=pa?[[0,pa[0]],[pa[1],L]]:[[0,L]];for(const[u,v]of X){if(v-u<.4)continue;const a=sb_mz(A,B,u/L),b=sb_mz(A,B,v/L);sb_muro(a,b,.95,.2,blanco?'#e4e2da':'#a19c90',blanco?PANE:LADR,{tapa:blanco?'#f0eee8':'#b9b4a8',p:5});sb_malla(a,b,h-.95,.95,{c:'#aab0b2',m:'#b9bfc0',p:3,s:.55})}
+ if(pa)for(const k of[0,1]){/* hojas amarillas abiertas de par en par */const q=sb_mz(A,B,pa[k]/L),r=sb_giro(A,B),F=pu_F(q[0],q[1],r,alt(q[0],q[1])),w=(pa[1]-pa[0])/2;F.p(pu_PALO,'#e8b41c',0,1.5,0,.1,3,.1);const G=cr_sub(F,0,0,k?1.35:-1.35),e=k?-1:1;G.p(UNO,'#e8b41c',e*w/2,.55,0,w,.95,.05);for(const y of[1.05,2,2.75])G.p(UNO,'#e8b41c',e*w/2,y,0,w,.07,.07);for(let j=0;j<=4;j++)G.p(pu_TRON,'#d9a818',e*w*j/4,1.9,0,.035,1.75,.035)}}
+const SF_PA={2:[9,11.6],14:[5.5,8.1],9:[7,9.4]};
+function sf_cercas(L){for(const i of L)sf_cerca(i,i>4&&i<12?2.6:3.1,SF_PA[i],i>4&&i<12)}
+/* backstop: malla alta en rincon con voladizo hacia el plato */
+function sf_back(){const P=[[1010.8,943.5],[1010.1,936.5],[1011.2,931.6],[1014.8,928.6],[1022,926.2]],H=7,c='#8f979a',m='#b4babb';for(let i=0;i<P.length-1;i++)sb_malla(P[i],P[i+1],H-.15,.15,{c,m,p:3.6,s:.85});
+ const vo=p=>{const d=Math.hypot(SF_H[0]-p[0],SF_H[1]-p[1]);return[p[0]+(SF_H[0]-p[0])/d*2.4,p[1]+(SF_H[1]-p[1])/d*2.4]},V=(a,b,t)=>a.map((v,j)=>v+(b[j]-v)*t),hi=(a,b)=>{const w=.024,D=[b[0],b[1]+w,b[2]],E=[a[0],a[1]+w,a[2]];quad(m,a,b,D,E,LISO);quad(m,b,a,E,D,LISO)};
+ for(let i=0;i<P.length;i++){const p=P[i],q=vo(p),r=Math.atan2(SF_H[0]-p[0],SF_H[1]-p[1]);sb_p(TUBO,c,p[0],H/2,p[1],.16,H+.2,.16);sb_p(UNO,c,(p[0]+q[0])/2,H+.45,(p[1]+q[1])/2,.09,.09,2.7,r,-.36);
+  if(i<P.length-1){const e=P[i+1],A=sf_y(p,H),B=sf_y(e,H),D=sf_y(vo(e),H+.95),E=sf_y(q,H+.95),n=sb_n(8,4);for(let j=0;j<=n;j++){hi(V(A,B,j/n),V(E,D,j/n));hi(V(A,E,j/n),V(B,D,j/n));if(j<n)hi(V(A,B,j/n),V(E,D,(j+1)/n))}}}}
+/* graderia de cemento con techo azul; b crece hacia el campo */
+function sf_grada(x,z,r,w){const F=pu_F(x,z,r,alt(x,z)),A='#2a5fc8';for(let k=0;k<4;k++){const h=.4+(3-k)*.42;F.p(UNO,k&1?'#2f62c4':'#e2e3df',0,h/2-.1,-1.35+k*.78,w,h+.2,.8,0,0,CONC)}F.ch(0,-.2,w,3.1);const n=Math.max(2,Math.round(w/4.5));for(let i=0;i<=n;i++)for(const b of[-1.9,2])F.p(pu_PALO,'#d9dcda',-w/2+.25+i*(w-.5)/n,b<0?2.1:1.85,b,.13,b<0?4.3:3.8,.13);
+ F.q(A,[-w/2-.4,3.7,2.6],[w/2+.4,3.7,2.6],[w/2+.4,4.35,-2.4],[-w/2-.4,4.35,-2.4],ZINC);F.q('#7f98b8',[w/2+.4,3.65,2.6],[-w/2-.4,3.65,2.6],[-w/2-.4,4.3,-2.4],[w/2+.4,4.3,-2.4],ZINC);F.p(UNO,'#d9dcda',0,3.62,2,w,.1,.1)}
+function sf_dogout(l){/* techado con banca, por fuera de la raya */const a=l>0?SF_A1:SF_A0,p=sf_p(a,15),n=l>0?[-Math.sin(a),Math.cos(a)]:[Math.sin(a),-Math.cos(a)],x=p[0]+n[0]*6.4,z=p[1]+n[1]*6.4,F=pu_F(x,z,Math.atan2(-n[0],-n[1]),alt(x,z)),w=8.4,V='#2a4f9a';F.p(UNO,'#b9b4a8',0,.02,0,w,.16,2.6,0,0,CONC);F.p(UNO,'#e6e4dc',0,1.15,-1.2,w,2.3,.16,0,0,PANE);F.p(UNO,V,0,.4,-1.1,w-.05,.7,.02);F.ch(0,-1.2,w,.2);for(const e of[-1,1]){F.p(UNO,'#e6e4dc',e*w/2,1.15,-.1,.16,2.3,2.3,0,0,PANE);F.ch(e*w/2,-.1,.2,2.3)}for(const e of[-w/2+.1,0,w/2-.1])F.p(pu_PALO,'#aab0b2',e,1.25,1.2,.09,2.5,.09);
+ F.q('#8f3a2c',[-w/2-.3,2.45,1.6],[w/2+.3,2.45,1.6],[w/2+.3,2.8,-1.5],[-w/2-.3,2.8,-1.5],ZINC);F.q('#6a5a50',[w/2+.3,2.41,1.6],[-w/2-.3,2.41,1.6],[-w/2-.3,2.76,-1.5],[w/2+.3,2.76,-1.5],ZINC);F.p(UNO,'#a9824e',0,.5,-.75,w-.8,.08,.42,0,0,MADE);for(const e of[-1,0,1])F.p(UNO,'#8f8a80',e*3.4,.25,-.75,.1,.5,.36);F.ch(0,-.75,w-.8,.4);
+ /* bates recostados, cascos y termo */for(let i=0;i<4;i++)F.p(TUBO,['#c9a06a','#22262a','#c8322c','#d9dcda'][i],-3.3+i*.16,.5,-1,.07,.85,.07,0,-.16);for(let i=0;i<3;i++)F.p(BOL12,l>0?'#c8322c':'#2447a8',1.6+i*.42,.66,-.75,.26,.22,.28);F.p(TUBO,'#e8762a',3.6,.75,-.7,.36,.5,.36);F.p(TUBO,'#f4f1e6',3.6,1.03,-.7,.36,.08,.36)}
+function sf_tablero(){const p=sf_p(SF_AM,sf_R(SF_AM)+1.6),F=pu_F(p[0],p[1],Math.atan2(SF_H[0]-p[0],SF_H[1]-p[1]),alt(...p)),V='#1f4a34';for(const e of[-2.6,2.6]){F.p(TUBO,'#8f979a',e,2.6,0,.2,5.4,.2);F.ch(e,0,.3,.3)}F.p(UNO,V,0,4.2,.05,6.8,2.7,.16);for(const y of[2.86,5.54])F.p(UNO,'#e8e6de',0,y,.08,6.9,.08,.2);F.l('SÓFTBOL ELOY ALCALÁ',6.2,.52,V,'#ffe27a',0,5.16,.15);F.l('VISITA  0 2 0 1 0 · 3',6.2,.5,V,'#ffffff',0,4.42,.15);F.l('LOCAL  1 0 0 3 0 · 4',6.2,.5,V,'#ffffff',0,3.78,.15);F.l('ENTRADA 5',3.4,.42,V,'#ffb43a',0,3.18,.15)}
+const SF_LU=[[1007.2,926.5],[1050,911.3],[1091.8,899.6],[1094.6,962],[1046,1005.6],[1018,979]];
+function sf_luz(i){const[x,z]=SF_LU[i],r=Math.atan2(SF_H[0]+30-x,SF_H[1]+22-z),F=pu_F(x,z,r,alt(x,z));F.p(TUBO,'#9aa0a2',0,6.6,0,.26,13.4,.26);F.p(TUBO,'#b9b4a8',0,.3,0,.7,.7,.7,0,0,CONC);for(const y of[12.2,13])F.p(UNO,'#6f7678',0,y,.05,2.6,.1,.1);for(let k=0;k<6;k++){const a=-1+(k%3),y=12.25+(k/3|0)*.8;F.p(UNO,'#4a5053',a,y,.28,.62,.5,.24,0,.35);F.p(UNO,'#fff6d8',a,y-.05,.42,.52,.4,.03,0,.35)}F.ch(0,0,.5,.5)}
+function sf_afuera(){/* banca de cemento, arboles de la Calle 23 y la Carrera 25 */for(const[x,z,r]of[[1046.5,912.6,.35],[1054,910,.35]]){sb_p(UNO,'#a9a59a',x,.46,z,1.7,.12,.5,r,0,CONC);for(const e of[-.6,.6])sb_p(UNO,'#8f8a80',x+Math.cos(r)*e,.2,z-Math.sin(r)*e,.16,.42,.4,r,0,CONC);choca(x,z,1.7,.5,r)}
+ for(const[x,z,k]of[[1014.5,970,.9],[1019,985,.95],[1024,996,.9],[1043,906.5,1.1],[1064,902.5,1]])sb_arbol(x,z,k)}
+if(cr_calle('Calle 23 sur')>=0){const O=(x,z,r,f)=>OBRAS2.push([x,z,r,f]);RESERVA.push([[1002.8,940],[1003.5,921],[1010,914],[1034,911],[1062,903.5],[1092,898.5],[1096,928],[1095,952],[1086,974],[1078,986.5],[1062,1000.5],[1047,1006.8],[1027,1007]]);
+ LUGAR.canchasanbernardo=[SF_H[0]+16,SF_H[1]+9,'Estadio de Sóftbol Eloy Alcalá'];
+ O(1034,948,40,sf_campo1);O(1052,956,46,sf_campo2);O(1040,918,34,()=>sf_cercas([1,2,3]));O(1088,930,38,()=>sf_cercas([4,5,6,7]));O(1062,992,36,()=>sf_cercas([8,9,10,11]));O(1015,966,34,()=>sf_cercas([12,13,14,15,0]));O(1014,934,14,sf_back);
+ O(1018,921,16,()=>{sf_grada(1017.8,920.6,.32,13);sf_grada(1032.5,915.8,.32,11)});O(1006,948,20,()=>sf_grada(1005.3,941,1.72,16));for(const l of[-1,1]){const p=sf_p(l>0?SF_A1:SF_A0,15);O(p[0],p[1],14,()=>sf_dogout(l))}
+ O(1086,972,10,sf_tablero);SF_LU.forEach((q,i)=>O(q[0],q[1],4,()=>sf_luz(i)));O(1035,940,60,sf_afuera)}

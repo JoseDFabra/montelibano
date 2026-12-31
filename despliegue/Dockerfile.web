@@ -1,0 +1,21 @@
+# syntax=docker/dockerfile:1
+# Contexto: la raíz del repo, con juego/index.html y juego/voces.mp3 (salida de armar.py) y landing/ (Astro).
+# Todo lo que se arma aquí son archivos, así que corre en la máquina que construye y no hay que emular ARM.
+FROM --platform=$BUILDPLATFORM node:22-alpine AS arma
+WORKDIR /s/landing
+COPY landing/package.json landing/package-lock.json ./
+RUN npm ci
+COPY landing/ ./
+RUN npm run build
+WORKDIR /s
+COPY despliegue/ despliegue/
+COPY juego/index.html juego/voces.mp3 juego/
+RUN node despliegue/arma-web.mjs --juego juego/index.html --voces juego/voces.mp3 --fuentes landing/node_modules/@fontsource --landing landing/dist --salida /srv/web --csp /etc/caddy/csp.caddy
+
+FROM caddy:2.10-alpine
+COPY --from=arma /etc/caddy/csp.caddy /etc/caddy/csp.caddy
+COPY despliegue/Caddyfile despliegue/proxy-no.caddy despliegue/proxy-si.caddy /etc/caddy/
+COPY --from=arma /srv/web /srv/web
+ENV GOMEMLIMIT=36MiB
+EXPOSE 80 443
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD ["wget","-q","-O","/dev/null","http://127.0.0.1:8081/sana"]

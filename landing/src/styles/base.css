@@ -1,0 +1,70 @@
+@font-face { font-family: 'Shrikhand'; src: url('@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Barlow'; src: url('@fontsource/barlow/files/barlow-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Barlow'; src: url('@fontsource/barlow/files/barlow-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --crema: #fff6df;
+  --noche: #1d2a3a;
+  --sol: #ffc928;
+  --rojo: #d8342b;
+  --ladrillo: #b02720; /* rojo para letra pequeña y sombras */
+  --verde: #2f9a5a;
+  --monte: #1b6b3f; /* verde con contraste para letra clara */
+  --azul: #1c4fa0; /* el azul de las motos y paredes del juego */
+  --letra: 'Shrikhand', 'Cooper Black', Georgia, serif;
+  --texto: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --lado: clamp(16px, 5vw, 80px);
+  --ancho: 1240px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; background: var(--crema); color: var(--noche); font: 500 1.125rem/1.55 var(--texto); overflow-wrap: break-word; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--letra); font-weight: 400; line-height: 1.04; text-wrap: balance; }
+h2 { font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem); }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 4px solid var(--noche); outline-offset: 3px; box-shadow: 0 0 0 3px var(--crema); border-radius: 3px; }
+.oscuro :focus-visible, .foto :focus-visible { outline-color: var(--sol); box-shadow: 0 0 0 3px var(--noche); }
+
+.salta { position: absolute; left: 16px; top: -80px; z-index: 9; padding: 12px 18px; background: var(--sol); color: var(--noche); font-weight: 700; }
+.salta:focus { top: 16px; }
+
+.dentro { max-width: var(--ancho); margin-inline: auto; }
+
+/* Botón pintado: bloque de color con su sombra dura, como letra de aviso */
+.boton { display: inline-block; padding: .72em 1.3em .78em; border: 0; border-radius: 6px; background: var(--rojo); color: #fff; font: 700 1.2rem/1.15 var(--texto); text-decoration: none; text-align: center; cursor: pointer; box-shadow: 0 5px 0 #7f1812; transition: transform .12s, box-shadow .12s; }
+.boton:hover { background: #c42c24; }
+.boton:active { transform: translateY(4px); box-shadow: 0 1px 0 #7f1812; }
+
+/* Pared: cada sección es una fachada con su zócalo, como las casas del pueblo */
+.pared { position: relative; padding: clamp(64px, 9vw, 128px) var(--lado) clamp(96px, 11vw, 164px); }
+.pared::after { content: ''; position: absolute; inset: auto 0 0; height: clamp(26px, 3.4vw, 48px); background: var(--zocalo); }
+
+.rayas { display: block; width: 100%; height: clamp(38px, 6vw, 84px); }
+
+.pie { padding: 44px var(--lado) 52px; background: var(--noche); color: var(--crema); }
+.pie .dentro { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: baseline; }
+.pie p { margin-right: auto; }
+.pie a { display: inline-block; padding: 6px 0; }
+
+/* Páginas de texto */
+main { flex: 1; }
+.hoja { width: 100%; padding: 32px var(--lado) clamp(80px, 10vw, 140px); }
+.hoja > * { max-width: 44rem; margin-inline: auto; }
+.hoja h1 { margin-top: 48px; font-size: clamp(2.5rem, 1.8rem + 4vw, 4.5rem); color: var(--ladrillo); }
+.hoja h2 { margin-top: 1.9em; font-size: 1.6rem; line-height: 1.15; }
+.hoja p, .hoja ul { margin-top: .8em; }
+.hoja li { position: relative; padding-left: 1.3em; }
+.hoja li + li { margin-top: .4em; }
+.hoja li::before { content: ''; position: absolute; left: 0; top: .5em; width: .6em; height: .6em; background: var(--sol); box-shadow: 2px 2px 0 var(--rojo); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.hoja .acciones { display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: center; margin: 32px auto; }

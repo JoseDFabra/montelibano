@@ -1,0 +1,5 @@
+---
+import { Picture } from 'astro:assets';
+const { src, alt, sizes } = Astro.props;
+---
+<Picture src={src} alt={alt} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[400, 720, 1080, 1600]} sizes={sizes} quality={48} loading="lazy" decoding="async" />

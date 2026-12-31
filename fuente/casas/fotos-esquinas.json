@@ -1,0 +1,87 @@
+{
+ "nota": "Street View y 360 vistos el 30-dic-2026 para los segundos frentes. 12 cargas; Chrome se desconecto (no hubo captcha). Sin nombres de particulares ni placas.",
+ "fotos": [
+  {
+   "ll": "7.980494,-75.413571",
+   "fecha": "2013-02",
+   "rumbos": [
+    150,
+    191
+   ],
+   "ve": "Cra 16 x Calle 23, esquina SE: tienda naranja de corredor en L, techo bajo de eternit a cuatro aguas, chaflan chico. La hace 24-laureles.js"
+  },
+  {
+   "ll": "7.980367,-75.413591",
+   "fecha": "2013-02",
+   "rumbos": [
+    70
+   ],
+   "ve": "la misma tienda por la Calle 23: dos vanos abiertos, escobas y baldes"
+  },
+  {
+   "ll": "7.985619,-75.426283",
+   "fecha": "2013-02",
+   "rumbos": [
+    11
+   ],
+   "ve": "Calle 16 x Cra 1A: NO muro turquesa sin vanos; NE tapia de bloque y tramo blanco"
+  },
+  {
+   "ll": "7.985483,-75.425672",
+   "fecha": "2013-02",
+   "rumbos": [
+    9,
+    136
+   ],
+   "ve": "Calle 16 x Cra 1B: NE costado azul con dos ventanas cafes"
+  },
+  {
+   "ll": "7.985187,-75.424485",
+   "fecha": "2013-02",
+   "rumbos": [
+    12,
+    139
+   ],
+   "ve": "Calle 16 x Cra 2: NE taller celeste con dos puertas azules y calados; SO casa roja; SE casa clara de postigos verdes"
+  },
+  {
+   "ll": "7.984887,-75.423330",
+   "fecha": "2013-02",
+   "rumbos": [
+    14,
+    221
+   ],
+   "ve": "Calle 16 x Cra 3: NO casa blanca de marcos terracota y puerta negra"
+  },
+  {
+   "ll": "7.984394,-75.422179",
+   "fecha": "2026-12",
+   "rumbos": [
+    45,
+    212,
+    339
+   ],
+   "ve": "Calle 16 x Cra 4: Tienda Leo verde, puerta y letrero por la carrera"
+  },
+  {
+   "ll": "7.983644,-75.421180",
+   "fecha": "2026-12",
+   "rumbos": [
+    70,
+    197,
+    324
+   ],
+   "ve": "Calle 16 x Cra 6: solo se ven los frentes de la 16, no los costados"
+  },
+  {
+   "ll": "7.983157,-75.420720",
+   "fecha": "2026-12",
+   "rumbos": [
+    70,
+    197,
+    335
+   ],
+   "ve": "Calle 16 cerca de Cra 7: solo frentes de la 16"
+  }
+ ]
+}

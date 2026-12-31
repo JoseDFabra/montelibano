@@ -1,0 +1,42 @@
+---
+import '../styles/base.css';
+import shrikhand from '@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff2?url';
+import barlow from '@fontsource/barlow/files/barlow-latin-500-normal.woff2?url';
+import Pie from '../components/Pie.astro';
+const { titulo, descripcion, indexa = true } = Astro.props;
+const canonica = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
+const og = new URL('/compartir.jpg', Astro.site).href;
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {indexa ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#1d2a3a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="Montelíbano a toda" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Motos por una calle de Montelíbano al atardecer, en el juego" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={shrikhand} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={barlow} as="font" type="font/woff2" crossorigin />
+    <slot name="cabeza" />
+  </head>
+  <body>
+    <a class="salta" href="#contenido">Saltar al contenido</a>
+    <slot />
+    <Pie />
+  </body>
+</html>

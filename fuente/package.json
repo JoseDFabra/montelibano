@@ -1,0 +1,16 @@
+{
+  "name": "juego",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "armar": "python3 armar.py ../juego/index.html",
+    "test": "node repetidos.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.128.0"
+  }
+}

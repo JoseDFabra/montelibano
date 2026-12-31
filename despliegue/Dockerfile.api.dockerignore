@@ -1,0 +1,11 @@
+# solo entra lo que se usa
+*
+!servidor/
+!landing/
+!juego/index.html
+!juego/voces.mp3
+!despliegue/
+landing/node_modules
+landing/dist
+landing/.astro
+servidor/*_test.go

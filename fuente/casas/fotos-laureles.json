@@ -1,0 +1,195 @@
+{
+"nota": "Visto el 30-dic-2026 en Google Maps, ~20 cargas. x,z del juego. En la Calle 23 sur, Laureles y Carreras 19-25 Street View solo ofrece feb-2013 (sin enlace 'Ver mas fechas').",
+"satelite_2026": [
+"Laureles y bosque (1040,700) y (1040,850)",
+"Cra 18A y Calle 24 (1040,560)",
+"Calle 23 / 23A (930,750)",
+"CREM, Cra 30 y via negra (1082,1115)"
+],
+"puntos": [
+{
+"p": [
+892,
+598
+],
+"f": "2026-07",
+"que": "Cra 18 con Calle 23: escuela blanca y azul (NO), parroquia (SO), fila de ventas de carne y viveres con techo de zinc (SE), parque (NE)"
+},
+{
+"p": [
+951,
+574
+],
+"f": "2026-07",
+"que": "Cra 18 con Calle 23A: casa blanca con corredor de zinc (NE), local rojo de cortinas (SE)"
+},
+{
+"p": [
+864,
+512
+],
+"f": "2013-02",
+"que": "Calle 23 norte, acera oriental junto al parque: casa azul de corredor con mesas y triciclo de jugos; al lado blanca con garaje y baldosa roja"
+},
+{
+"p": [
+868,
+522
+],
+"f": "2013-02",
+"que": "acera occidental: obra en bloque gris, casa vino tinto con arbol"
+},
+{
+"p": [
+904,
+628
+],
+"f": "2013-02",
+"que": "Calle 23 sur t 25-60"
+},
+{
+"p": [
+920,
+681
+],
+"f": "2013-02",
+"que": "Comedor Parroquial Nuestra Senora del Rosario (salmon), t 88-102 occidente"
+},
+{
+"p": [
+929,
+716
+],
+"f": "2013-02",
+"que": "esquina Cra 20: local verde (occ), casa blanca de tanques azules (or)"
+},
+{
+"p": [
+939,
+749
+],
+"f": "2013-02",
+"que": "kiosco de palma y postes rojos (occ), caseta azul (or)"
+},
+{
+"p": [
+958,
+804
+],
+"f": "2013-02",
+"que": "arboleda del oriente entre Cra 22 y 24"
+},
+{
+"p": [
+975,
+867
+],
+"f": "2013-02",
+"que": "242 Cl 23"
+},
+{
+"p": [
+983,
+896
+],
+"f": "2013-02",
+"que": "casa verde de dos pisos Cra 25; kiosco de zinc con sillas azules (or)"
+},
+{
+"p": [
+996,
+940
+],
+"f": "2013-02",
+"que": "Cra 26, casa turquesa larga"
+},
+{
+"p": [
+1016,
+1016
+],
+"f": "2013-02",
+"que": "I.E. San Bernardo sede central, crema y azul"
+},
+{
+"p": [
+1055,
+1134
+],
+"f": "2013-02",
+"que": "tramo final: en 2013 potrero y casas en obra gris; satelite 2026 ya construido"
+},
+{
+"p": [
+1067,
+624
+],
+"f": "2013-02",
+"que": "Calle 24 Laureles: concreto, mangos de tronco blanco, calvero de tierra al occidente"
+},
+{
+"p": [
+1101,
+700
+],
+"f": "2013-02",
+"que": "Cra 20A"
+},
+{
+"p": [
+1110,
+745
+],
+"f": "2013-02",
+"que": "segunda Cra 20A y cancha de grama con malla, casetas y tribunas techadas"
+},
+{
+"p": [
+1116,
+783
+],
+"f": "2013-02",
+"que": "Cra 22"
+},
+{
+"p": [
+1037,
+856
+],
+"f": "2013-02",
+"que": "Calle 23A sur"
+},
+{
+"p": [
+1076,
+845
+],
+"f": "2013-02",
+"que": "Cra 24"
+},
+{
+"p": [
+1079,
+1080
+],
+"f": "2013-02",
+"que": "CREM desde la Cra 30: dos pisos ocre con ventanales, muro bajo con malla, almendros, bodega gris"
+},
+{
+"p": [
+990,
+752
+],
+"f": "2013-02",
+"que": "Calle 23A: destapada, bosque al oriente"
+},
+{
+"p": [
+863,
+464
+],
+"f": "2013-02",
+"que": "Tienda del dueno: esquina Cra 16 con Calle 23 (SE). Vista por a9546c44fb55c1bdb: naranja quemado, cuatro aguas bajo, corredor en L"
+}
+]
+}

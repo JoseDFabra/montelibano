@@ -1,0 +1,47 @@
+# Revisa los cambios que manda la gente. No tiene llaves ni publica nada.
+name: Revisar
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  juego:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Armar el juego
+        run: |
+          cd fuente
+          test -z "$(node repetidos.js | tee /dev/stderr)"
+          python3 armar.py ../juego/index.html
+      - name: Que el código no tenga errores de escritura
+        run: |
+          python3 - <<'PY'
+          import re
+          h=open('juego/index.html',encoding='utf8').read()
+          for i,s in enumerate(re.findall(r'<script>(.*?)</script>',h,re.S)): open(f'/tmp/p{i}.js','w').write(s)
+          PY
+          for f in /tmp/p*.js; do node --check "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: juego-para-probar
+          path: juego/
+          retention-days: 7
+  servidor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.27", cache: false }
+      - run: go vet ./... && go test -race ./...
+        working-directory: servidor
+  pagina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci --ignore-scripts && npm run build
+        working-directory: landing

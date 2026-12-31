@@ -1,0 +1,92 @@
+{
+ "zona": "atrás de El Bloque: Avenida La Candelaria y transversales",
+ "visto": "2026-12-30",
+ "nota": "Street View por fecha más nueva disponible. La avenida solo tiene 2019 en el arranque y 2013 después; que hoy está pavimentada y es doble calzada lo dice el dueño y lo confirma el satélite 2026 (flechas de un sentido por cada lado y separador con matas entre la Cra 13 y la curva).",
+ "fotos": [
+  {
+   "xz": [
+    955.7,
+    -72.4
+   ],
+   "rumbo": 174.7,
+   "fecha": "2019-07",
+   "pano": "yvpdQA_5jhb6Tuh5hK7v_Q",
+   "ve": "arranque de la avenida con separador sembrado y pavimento de concreto; esquina oriente blanca de tres pisos con base roja; esquina occidente ladrillo y balcón de vidrio"
+  },
+  {
+   "xz": [
+    980,
+    -65
+   ],
+   "rumbo": 95,
+   "fecha": "2019-07",
+   "ve": "Carrera 13 oriente en concreto: casa de reja negra, muro de portón negro, lote de pasto; al sur ladrillo, palma, casa blanca de zinc, mango"
+  },
+  {
+   "xz": [
+    1041,
+    -34
+   ],
+   "rumbo": 170,
+   "fecha": "2026-07",
+   "ve": "Calle 25 en concreto, casas blancas con jardín, óvalo calado, reja negra"
+  },
+  {
+   "xz": [
+    1045,
+    1
+   ],
+   "rumbo": 225,
+   "fecha": "2026-07",
+   "ve": "esquina Cra 13C en concreto, tela turquesa cerrando el humedal, casa con prado y murito"
+  },
+  {
+   "xz": [
+    1043,
+    6
+   ],
+   "rumbo": 225,
+   "fecha": "2013-02",
+   "ve": "Cra 13C recién pavimentada, edificio amarillo de dos pisos"
+  },
+  {
+   "xz": [
+    963,
+    -37
+   ],
+   "rumbo": 172,
+   "fecha": "2013-02",
+   "ve": "avenida destapada, casas de reja al oriente, Cra 13B al occidente"
+  },
+  {
+   "tramo": "avenida z -20 a 400, cada 20-30 m",
+   "fecha": "2013-02",
+   "ve": "casas al occidente, humedal con árboles y cerca al oriente"
+  },
+  {
+   "tramo": "Carrera 13B, 0 a 45 m",
+   "fecha": "2013-02"
+  },
+  {
+   "tramo": "Calle 23B, 0 a 25 m desde la avenida",
+   "fecha": "2013-02"
+  },
+  {
+   "tramo": "Carrera 14, 20 a 60 m",
+   "fecha": "2013-02"
+  },
+  {
+   "tramo": "Calle 23B sur, 0 a 35 m",
+   "fecha": "2013-02"
+  },
+  {
+   "tramo": "Calle 23A norte, 15 a 40 m",
+   "fecha": "2013-02"
+  }
+ ],
+ "satelite": "2026, cuatro vistas de 7.9853 a 7.9808",
+ "negocios_en_Maps_2026": [
+  "The Diner",
+  "Soluciones Especializadas"
+ ]
+}

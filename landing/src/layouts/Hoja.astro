@@ -1,0 +1,13 @@
+---
+import Base from './Base.astro';
+import { ACTUALIZADO } from '../datos.js';
+const { titulo, nombre, descripcion } = Astro.props;
+---
+<Base titulo={titulo} descripcion={descripcion}>
+  <main class="hoja" id="contenido">
+    <p><a href="/">Volver a la portada</a></p>
+    <h1>{nombre}</h1>
+    <p>Actualizado el {ACTUALIZADO}.</p>
+    <slot />
+  </main>
+</Base>

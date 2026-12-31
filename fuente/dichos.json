@@ -1,0 +1,1294 @@
+{
+"rafael": [
+[
+"s",
+"cheerful",
+"¡Ajá, y entonces! ¿Te quedaste dormido o qué?"
+],
+[
+"s",
+"friendly",
+"¡Cógela suave, mi vale, que la vida es una sola!"
+],
+[
+"ch",
+"laughing",
+"Ese man está más perdido que perro en procesión."
+],
+[
+"ch",
+"laughing",
+"Eso está más duro que sancocho de tuercas."
+],
+[
+"c",
+"exhausted",
+"Este sol está que derrite hasta la pintura."
+],
+[
+"c",
+"exhausted",
+"El ventilador mío no echa aire, echa consejos."
+],
+[
+"ch",
+"confident",
+"Camarón que se duerme, amanece en el cóctel."
+],
+[
+"ch",
+"confident",
+"Yo no estoy gordo, yo estoy es bien atendido."
+],
+[
+"ch",
+"mocking",
+"Hoy no fío, mañana sí. Venga mañana."
+],
+[
+"ch",
+"laughing",
+"Aquí lo que hay es calor y chisme."
+],
+[
+"ch",
+"friendly",
+"El médico me mandó reposo, y yo soy muy obediente."
+],
+[
+"ch",
+"laughing",
+"Ese man debe hasta la risa."
+],
+[
+"m",
+"shouting",
+"¡Erda, ese pelao maneja como si lo persiguiera la suegra!"
+],
+[
+"m",
+"shouting",
+"¡Hey, cuidao, que yo todavía debo la nevera!"
+],
+[
+"k",
+"laughing",
+"¡Una servilleta pa ese buñuelo!"
+],
+[
+"k",
+"laughing",
+"¡Levántese, campeón, que todavía no es hora de dormir!"
+],
+[
+"k",
+"mocking",
+"¡Cero en manejo! Y póngale falta también."
+],
+[
+"a",
+"in pain",
+"¡Ay, mi columna! ¡Y yo que venía estrenando!"
+],
+[
+"p",
+"laughing",
+"¡Corre, que ahí viene la ley!"
+],
+[
+"s",
+"",
+"¡Ajá, y entonces!"
+],
+[
+"s",
+"",
+"¡Eche, qué más, mi vale!"
+],
+[
+"m",
+"",
+"¡Ey, mira por dónde vas!"
+],
+[
+"g",
+"",
+"¡Eche, qué te pasa!"
+],
+[
+"s",
+"",
+"¡Quiubo, mi sangre! ¿Todo bien en la casa?"
+],
+[
+"s",
+"",
+"¡Ajá, primo, se le ve el descanso!"
+],
+[
+"s",
+"",
+"Salúdame a tu papá, que me debe un tinto"
+],
+[
+"s",
+"",
+"¡Epa, y tú caminando derechito, qué milagro!"
+],
+[
+"s",
+"",
+"¡Dale, mi vale, que el río no se va a mover!"
+],
+[
+"ch",
+"",
+"Mi mujer me escondió el control, y yo le escondí las pilas"
+],
+[
+"ch",
+"",
+"Yo arreglo ese abanico con un cable y mucha fe"
+],
+[
+"ch",
+"",
+"El vecino pidió un martillo prestado y ya abrió ferretería"
+],
+[
+"ch",
+"",
+"Me fui a acostar temprano y me levantó el hambre"
+],
+[
+"ch",
+"",
+"Ese perro no cuida la casa, cuida la comida"
+],
+[
+"ch",
+"",
+"Yo sí hago oficio: cuido la mecedora"
+],
+[
+"ch",
+"",
+"En la tienda de la esquina me conocen hasta la firma"
+],
+[
+"c",
+"",
+"Con este calor hasta la hamaca suda"
+],
+[
+"c",
+"",
+"El hielo sale de la nevera y pide permiso pa derretirse"
+],
+[
+"c",
+"",
+"Hoy el sol vino con hermanos"
+],
+[
+"m",
+"",
+"¡Eche, eso no es un avión!"
+],
+[
+"m",
+"",
+"¡Frena, que la calle no se acaba hoy!"
+],
+[
+"k",
+"",
+"¡Aterrizó sin permiso de la torre!"
+],
+[
+"ch",
+"",
+"Esta noche está pa sacar la mecedora"
+],
+[
+"s",
+"",
+"¡Buenas noches, que descanse el que pueda!"
+],
+[
+"ch",
+"",
+"Yo vine a trotar, pero el banco me llamó"
+],
+[
+"s",
+"",
+"¡Dale, que el gimnasio no camina hasta tu casa!"
+],
+[
+"ch",
+"",
+"Ese ñame lo cogieron esta mañana, todavía bosteza"
+]
+],
+"jj": [
+[
+"v",
+"calling out",
+"¡Mi reina! ¿Moto? Con brisa incluida."
+],
+[
+"v",
+"calling out",
+"¡Mototaxi! Barato, rápido y con miedo incluido."
+],
+[
+"v",
+"calling out",
+"¡Súbete, que esta moto no tiene freno, pero tiene fe!"
+],
+[
+"v",
+"calling out",
+"¡Aguacate, aguacate maduro! Pa hoy y pa mañana."
+],
+[
+"v",
+"calling out",
+"¡Avena fría, que revive muertos!"
+],
+[
+"v",
+"calling out",
+"¡Bollo limpio, bollo de yuca, calientico!"
+],
+[
+"v",
+"calling out",
+"¡Bocachico fresco, que todavía está saludando!"
+],
+[
+"v",
+"calling out",
+"¡Mango biche con sal, que despierta hasta al más dormido!"
+],
+[
+"v",
+"calling out",
+"¡Raspao, raspao, pa bajar la calentura!"
+],
+[
+"m",
+"shouting",
+"¡Hey, cuidao! ¿Te ganaste la licencia en una rifa?"
+],
+[
+"m",
+"shouting",
+"¡Pita, que la vía no es tuya!"
+],
+[
+"m",
+"shouting",
+"¡Eche, tú manejas con los ojos cerrados!"
+],
+[
+"m",
+"laughing",
+"¡Esa moto suena como licuadora con piedras!"
+],
+[
+"ch",
+"laughing",
+"Le eché dos mil de gasolina y la moto me dijo gracias."
+],
+[
+"ch",
+"laughing",
+"Primo, présteme cien mil, y mañana le digo cuándo no le pago."
+],
+[
+"ch",
+"laughing",
+"Ese hueco es más viejo que yo."
+],
+[
+"ch",
+"lazy",
+"¡Voy llegando, voy llegando! Y todavía no me he bañado."
+],
+[
+"k",
+"laughing",
+"¡Una servilleta pa ese buñuelo, por favor!"
+],
+[
+"k",
+"laughing",
+"¡Ese hueco cobra peaje, mi hermano!"
+],
+[
+"k",
+"laughing",
+"¡Se bajó sin pedir la parada!"
+],
+[
+"a",
+"in pain",
+"¡Ay! ¡Me quitaste hasta el hambre!"
+],
+[
+"p",
+"excited",
+"¡Ábrete, vale, que viene la patrulla!"
+],
+[
+"s",
+"",
+"¡Ajá, mi llave, qué más!"
+],
+[
+"c",
+"",
+"¡Eche, qué calor!"
+],
+[
+"v",
+"",
+"¿Mamaqué? … ¿Moto?"
+],
+[
+"v",
+"",
+"¡Agua, agua fría!"
+],
+[
+"v",
+"",
+"¡Bocachico, bocachico fresco!"
+],
+[
+"m",
+"",
+"¡Quítate del medio, vale!"
+],
+[
+"m",
+"",
+"¡Erda, casi me matas!"
+],
+[
+"s",
+"",
+"¡Qué hubo, mi hermano!"
+],
+[
+"p",
+"",
+"¡Ve ese man cómo corre!"
+],
+[
+"m",
+"",
+"¡Hey, cuidao!"
+],
+[
+"m",
+"",
+"¡Cuidao con esa moto!"
+],
+[
+"a",
+"",
+"¡Ay, mi pierna!"
+],
+[
+"k",
+"",
+"¿Estás bien, mi vale?"
+],
+[
+"s",
+"",
+"¡Habla, mi pez! ¿En qué anda?"
+],
+[
+"s",
+"",
+"¡Epa, el propio! ¿Cómo va esa vuelta?"
+],
+[
+"s",
+"",
+"¡Todo bien, todo sano, mi hermano!"
+],
+[
+"s",
+"",
+"¡Ajá, viejo man, qué elegancia!"
+],
+[
+"ch",
+"",
+"Me puse a dieta y se me perdió la dieta"
+],
+[
+"ch",
+"",
+"Mi abuela baila mejor que yo, y con chancletas"
+],
+[
+"ch",
+"",
+"Le escribí a las ocho y me dejó en visto hasta hoy"
+],
+[
+"ch",
+"",
+"El celular mío solo carga si uno le habla bonito"
+],
+[
+"ch",
+"",
+"Compré audífonos y ahora no oigo ni a mi mamá"
+],
+[
+"ch",
+"",
+"Yo no llego tarde, yo llego con suspenso"
+],
+[
+"ch",
+"",
+"Se fue la luz justo cuando ya iba ganando"
+],
+[
+"ch",
+"",
+"En la tienda me fían, pero me miran feo"
+],
+[
+"m",
+"",
+"¡Ey, el freno también es gratis!"
+],
+[
+"m",
+"",
+"¡Pilas, que el andén es pa la gente!"
+],
+[
+"k",
+"",
+"¡Cayó con estilo, pónganle un diez!"
+],
+[
+"k",
+"",
+"¡Párate, que eso se quita sobándose!"
+],
+[
+"c",
+"",
+"Este calor me derritió hasta la contraseña"
+],
+[
+"ch",
+"",
+"Esta noche hay música en la esquina, avisa allá"
+],
+[
+"s",
+"",
+"¡Dale con la bici, que la bajada es gratis!"
+],
+[
+"ch",
+"",
+"Troté dos cuadras y ya saludé a todos mis huesos"
+],
+[
+"ch",
+"",
+"Hoy me toca pierna, y a la pierna no le avisaron"
+],
+[
+"v",
+"",
+"¡Yuca, ñame y plátano, bien barato!"
+],
+[
+"v",
+"",
+"¡Lleve la libra de tomate, que se acaba!"
+],
+[
+"v",
+"",
+"¡Limón, limón jugoso, a mil la bolsita!"
+]
+],
+"nubia": [
+[
+"s",
+"warm",
+"¡Mijo, ponte una gorra, que después te duele la cabeza!"
+],
+[
+"s",
+"warm",
+"¿Ya comiste? Estás más flaco que un gancho de ropa."
+],
+[
+"s",
+"curious",
+"¿Tú no eres el hijo de la comadre Rosa? ¡Ve cómo has crecido!"
+],
+[
+"ch",
+"offended",
+"Yo no soy chismosa. A mí me cuentan."
+],
+[
+"ch",
+"annoyed",
+"¡Se me quemó el arroz por estar chismoseando!"
+],
+[
+"ch",
+"shouting",
+"¡Baja ese picó, que se me corta la mayonesa!"
+],
+[
+"ch",
+"curious",
+"¿Y la novia? ¿Y el trabajo? ¿Y los nietos pa cuándo?"
+],
+[
+"ch",
+"shouting",
+"¡Cierra esa nevera, que se sale el frío!"
+],
+[
+"ch",
+"warm",
+"¿Vas pa la tienda? Tráeme una panela, y te quedas con las gracias."
+],
+[
+"ch",
+"serious",
+"Ay, mis rodillas. Eso es que va a llover."
+],
+[
+"c",
+"exhausted",
+"Con este calor hasta las gallinas ponen huevo frito."
+],
+[
+"m",
+"shouting",
+"¡Hey, cuidao, muchacho! ¡Le voy a decir a tu mamá!"
+],
+[
+"m",
+"angry",
+"¡Agarro una chancla y verás que aprendes a manejar!"
+],
+[
+"k",
+"scolding",
+"Te lo dije. Yo te lo dije."
+],
+[
+"k",
+"scolding",
+"¡Si se parte la cabeza, no venga llorando!"
+],
+[
+"k",
+"laughing",
+"¡Ay, Virgen! ¡Una servilleta pa ese buñuelo!"
+],
+[
+"k",
+"warm",
+"¡Dios te cuide, mijo, porque tú solo no puedes!"
+],
+[
+"a",
+"in pain",
+"¡Ay, mis huevos! ¡Los del mercado!"
+],
+[
+"p",
+"gossiping",
+"¡Yo sabía! ¡Ese muchacho tenía cara de problema!"
+],
+[
+"s",
+"",
+"¿Qué más, pues?"
+],
+[
+"s",
+"",
+"¿Pa dónde vas con este sol?"
+],
+[
+"m",
+"",
+"¡Oye, respeta el andén!"
+],
+[
+"g",
+"",
+"¡Policía, policía!"
+],
+[
+"s",
+"",
+"¡Dios te guarde, mi niño, qué grande estás!"
+],
+[
+"s",
+"",
+"¡Entra, mijo, que hay tintico recién colado!"
+],
+[
+"s",
+"",
+"¿Y tu mamá? Dile que me devuelva la olla"
+],
+[
+"s",
+"",
+"¡Ajá, mija, qué pelo tan bonito!"
+],
+[
+"s",
+"",
+"¡Cuidado con ese piso, que lo acabo de trapear!"
+],
+[
+"ch",
+"",
+"La vecina estrenó cortinas, y no son baratas"
+],
+[
+"ch",
+"",
+"Yo barro la terraza, pero oigo todo"
+],
+[
+"ch",
+"",
+"Ese muchacho se casó y todavía trae la ropa a lavar"
+],
+[
+"ch",
+"",
+"El sancocho se hace sin prisa, y el chisme también"
+],
+[
+"ch",
+"",
+"Presté la escoba en enero y sigo esperando"
+],
+[
+"ch",
+"",
+"Se fue la luz y se me acabó la novela"
+],
+[
+"ch",
+"",
+"Esa nevera suena más que mi marido dormido"
+],
+[
+"ch",
+"",
+"El gato de la vecina almuerza en mi casa"
+],
+[
+"c",
+"",
+"¡Ay, qué calor! Hasta el abanico pide abanico"
+],
+[
+"c",
+"",
+"Con este sol la ropa se seca antes de colgarla"
+],
+[
+"c",
+"",
+"Échate agüita en la nuca, mijo, que está bravo"
+],
+[
+"m",
+"",
+"¡Muchacho, bájale, que hay niños!"
+],
+[
+"k",
+"",
+"¡Ven acá, mijo, que te echo mentol!"
+],
+[
+"ch",
+"",
+"Esta noche saco la silla y que pase quien quiera"
+],
+[
+"s",
+"",
+"¡Ya es de noche, mijo, tu mamá te espera!"
+],
+[
+"ch",
+"",
+"Camino una horita y me gano mi arepa"
+],
+[
+"ch",
+"",
+"Ese tomate está bonito, pero el precio está bravo"
+],
+[
+"s",
+"",
+"¡Apriétalo suave, mijo, que ese aguacate es de hoy!"
+]
+],
+"natexp": [
+[
+"s",
+"flirty",
+"¡Adiós, bombón! Digo, buenas tardes."
+],
+[
+"s",
+"cheerful",
+"¡Epa! ¿Y ese milagro?"
+],
+[
+"ch",
+"gossiping",
+"¡Mija, siéntate, que esto está bueno!"
+],
+[
+"ch",
+"whispers",
+"No se lo digas a nadie, pero ya lo sabe todo el mundo."
+],
+[
+"ch",
+"gossiping",
+"Yo no vi nada, pero te cuento todo."
+],
+[
+"ch",
+"whispers",
+"¡Ahí viene! Haz como que hablamos del clima."
+],
+[
+"ch",
+"laughing",
+"¡Me peiné pa nada, nojombe!"
+],
+[
+"ch",
+"calling out",
+"¡Vecina, présteme la clave del wifi!"
+],
+[
+"ch",
+"annoyed",
+"¡Se fue la luz! Ya qué, a chismosear."
+],
+[
+"ch",
+"excited",
+"¡Llegó la luz! ¡Bravo!"
+],
+[
+"c",
+"exhausted",
+"¡Este sol me está fritando el maquillaje!"
+],
+[
+"c",
+"exhausted",
+"¡Ay, se me corrió hasta la pestaña!"
+],
+[
+"m",
+"laughing",
+"¡Qué moto tan bonita! Lástima el chofer."
+],
+[
+"m",
+"laughing",
+"Mi amor, esa moto está pidiendo auxilio."
+],
+[
+"m",
+"shouting",
+"¡Hey, cuidao, que me despeinas!"
+],
+[
+"k",
+"laughing",
+"¡Se cayó! ¿Alguien grabó?"
+],
+[
+"k",
+"laughing",
+"¡Otra vez! ¡Que se caiga otra vez!"
+],
+[
+"k",
+"laughing",
+"¡Una servilleta pa ese buñuelo!"
+],
+[
+"k",
+"laughing",
+"¡Ay, me reí, y ni lo conozco!"
+],
+[
+"a",
+"in pain",
+"¡Ay, mis uñas! ¡Me costaron treinta mil!"
+],
+[
+"p",
+"excited",
+"¡Llegó la policía! ¡Pongan crispetas!"
+],
+[
+"s",
+"",
+"¡Buenas, vecino!"
+],
+[
+"c",
+"",
+"¡Ay, qué bochorno!"
+],
+[
+"ch",
+"",
+"¡Mija, cuéntame el chisme!"
+],
+[
+"m",
+"",
+"¡Oye, mira por dónde caminas!"
+],
+[
+"m",
+"",
+"¡Ay, qué susto!"
+],
+[
+"v",
+"",
+"¡Jugo de corozo bien frío!"
+],
+[
+"s",
+"",
+"¿Y tú qué haces por aquí?"
+],
+[
+"g",
+"",
+"¡Auxilio, la policía!"
+],
+[
+"s",
+"",
+"¡Adiós, mi amor!"
+],
+[
+"m",
+"",
+"¡Hey, cuidao!"
+],
+[
+"m",
+"",
+"¡Cuidao con esa moto!"
+],
+[
+"a",
+"",
+"¡Ay, mi pierna!"
+],
+[
+"k",
+"",
+"¿Estás bien, mijo?"
+],
+[
+"s",
+"",
+"¡Ay, pero qué perfume! ¿Pa dónde vas?"
+],
+[
+"s",
+"",
+"¡Hola, mi cielo! ¿Y esa risa por qué es?"
+],
+[
+"s",
+"",
+"¡Vecina, qué blusa! Me la prestas, ¿cierto?"
+],
+[
+"s",
+"",
+"¡Ajá, y tú tan callao! ¿Qué hiciste?"
+],
+[
+"s",
+"",
+"¡Nojombe, qué gusto verte por aquí!"
+],
+[
+"ch",
+"",
+"Te cuento, pero tú no me has visto"
+],
+[
+"ch",
+"",
+"Me dijo que venía en cinco minutos. Eso fue ayer"
+],
+[
+"ch",
+"",
+"Yo no estoy brava, yo hablo así de duro"
+],
+[
+"ch",
+"",
+"Me hice las uñas y ahora no puedo lavar un plato"
+],
+[
+"ch",
+"",
+"Fui por una cosa a la tienda y traje siete"
+],
+[
+"ch",
+"",
+"En esa casa hubo fiesta, y a mí no me invitaron"
+],
+[
+"ch",
+"",
+"El novio nuevo cocina. Ese no se devuelve"
+],
+[
+"ch",
+"",
+"Se cayó el wifi y me tocó hablar con mi familia"
+],
+[
+"ch",
+"",
+"Mi hermana dice que no ronca, y yo tengo el audio"
+],
+[
+"c",
+"",
+"Me bañé hace media hora y ya no se nota"
+],
+[
+"c",
+"",
+"¡Uy, qué calor! Yo soy bonita, no soy de hielo"
+],
+[
+"c",
+"",
+"¿Quién dejó prendido el sol?"
+],
+[
+"m",
+"",
+"¡Ey, casi me quitas las chancletas!"
+],
+[
+"m",
+"",
+"¡Con ese pito levantaste al bebé!"
+],
+[
+"k",
+"",
+"¡Ay, no, espérate que me siento a reírme!"
+],
+[
+"ch",
+"",
+"Esta noche me pongo el vestido y no pregunto precio"
+],
+[
+"s",
+"",
+"¡Buenas noches, mi amor! Y sin moto tan tarde, ¿oíste?"
+],
+[
+"ch",
+"",
+"Vengo a trotar por salud y por ver quién pasa"
+],
+[
+"s",
+"",
+"¡Dale, que esas piernas no se hacen solas!"
+],
+[
+"ch",
+"",
+"Llevo cilantro, limón y tres chismes frescos"
+]
+],
+"alejo": [
+[
+"h",
+"embarrassed",
+"¡Nadie vio eso! ¡Nadie vio eso!"
+],
+[
+"h",
+"in pain",
+"Estoy bien, estoy bien. Me duele todo."
+],
+[
+"h",
+"annoyed",
+"¡Ese hueco salió de la nada, lo juro!"
+],
+[
+"h",
+"worried",
+"¡Mi mamá me va a matar!"
+],
+[
+"h",
+"in pain",
+"¡Ay, mi pantalón nuevo!"
+],
+[
+"c",
+"exhausted",
+"Este sol me tiene como bollo en olla."
+],
+[
+"c",
+"annoyed",
+"¿Quién apagó la brisa?"
+],
+[
+"c",
+"exhausted",
+"Si me quedo quieto, me frío."
+],
+[
+"r",
+"happy",
+"¡Esto sí es vida, nojombe!"
+],
+[
+"r",
+"singing",
+"¡Quítense, que voy sin afán, pero rápido!"
+],
+[
+"p",
+"panicking",
+"¡Ay, la ley! ¡Piernas, pa qué las quiero!"
+],
+[
+"p",
+"nervous",
+"Señor agente, yo iba pasando."
+],
+[
+"x",
+"excited",
+"¡Con esto sí hay pa el almuerzo!"
+],
+[
+"x",
+"excited",
+"¡Somos ricos! Bueno, ricos por un ratico."
+],
+[
+"b",
+"shouting",
+"¡El cobradiario! ¡Abran, que los escuché!"
+],
+[
+"g",
+"angry",
+"¡Pa que respetes!"
+],
+[
+"h",
+"",
+"¡Ay, me caí!"
+],
+[
+"m",
+"",
+"¡Uy, perdón, perdón!"
+],
+[
+"h",
+"",
+"¡Erda, qué golpe!"
+],
+[
+"h",
+"",
+"¡Ay! Eso me sonó por dentro"
+],
+[
+"c",
+"",
+"Necesito una sombra y un jugo, en ese orden"
+],
+[
+"r",
+"",
+"¡Ay, qué brisa tan sabrosa!"
+],
+[
+"x",
+"",
+"¡Hoy se come con carne!"
+]
+],
+"natalia": [
+[
+"h",
+"embarrassed",
+"¡Nadie vio eso! ¡Nadie vio eso!"
+],
+[
+"h",
+"in pain",
+"Estoy bien, estoy bien. Me duele todo."
+],
+[
+"h",
+"annoyed",
+"¡Ese hueco salió de la nada, lo juro!"
+],
+[
+"h",
+"worried",
+"¡Mi mamá me va a matar!"
+],
+[
+"h",
+"in pain",
+"¡Ay, mi peinado! ¡Tanto que me demoré!"
+],
+[
+"c",
+"exhausted",
+"Este sol me tiene como bollo en olla."
+],
+[
+"c",
+"annoyed",
+"¿Quién apagó la brisa?"
+],
+[
+"c",
+"exhausted",
+"Si me quedo quieta, me frío."
+],
+[
+"r",
+"happy",
+"¡Esto sí es vida, nojombe!"
+],
+[
+"r",
+"excited",
+"¡Quítense, que aquí manda una dama!"
+],
+[
+"p",
+"panicking",
+"¡Ay, la ley! ¡Piernas, pa qué las quiero!"
+],
+[
+"p",
+"nervous",
+"Señor agente, yo iba pasando."
+],
+[
+"x",
+"excited",
+"¡Con esto sí hay pa el almuerzo!"
+],
+[
+"x",
+"excited",
+"¡Somos ricos! Bueno, ricos por un ratico."
+],
+[
+"b",
+"shouting",
+"¡La cobradiario! ¡Abran, que los escuché!"
+],
+[
+"g",
+"angry",
+"¡Pa que respetes!"
+],
+[
+"h",
+"",
+"¡Ay, me caí!"
+],
+[
+"m",
+"",
+"¡Uy, perdón, perdón!"
+],
+[
+"h",
+"",
+"¡Erda, qué golpe!"
+],
+[
+"h",
+"",
+"¡Ay! Eso me sonó por dentro"
+],
+[
+"c",
+"",
+"Necesito una sombra y un jugo, en ese orden"
+],
+[
+"r",
+"",
+"¡Ay, qué brisa tan sabrosa!"
+],
+[
+"x",
+"",
+"¡Hoy se come con carne!"
+]
+]
+}

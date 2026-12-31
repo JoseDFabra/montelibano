@@ -1,0 +1,269 @@
+{
+ "nota": "metros reales medidos (positivo = sube de \"desde\" a \"hasta\"); en el juego x1,3. Las alturas de Street View vienen redondeadas a 1 m y cada ano trae su sesgo (hasta 5 m), corregido por ajuste. Open-Meteo (Copernicus 90 m) y SRTM 30 m solo como apoyo.",
+ "lomas": [
+  {
+   "calle": "Calle 16 / 16 sur",
+   "desde": "El Chaparral",
+   "hasta": "Apache Store (Cl 16 # 17-53)",
+   "metros": -4.8,
+   "largo_m": 252,
+   "pendiente_media": 1.9,
+   "pendiente_max": 2.7,
+   "en_juego_m": -6.3,
+   "puntos": [
+    [
+     752,
+     893
+    ],
+    [
+     618,
+     680
+    ]
+   ],
+   "fuente": "camaras de Street View (2 series) + foto jul-2026 y feb-2013 + dato del dueno",
+   "confianza": "alta"
+  },
+  {
+   "calle": "Calle 16",
+   "desde": "antes de Apache (lado del centro)",
+   "hasta": "Apache Store",
+   "metros": -2.8,
+   "largo_m": 116,
+   "pendiente_media": 2.4,
+   "pendiente_max": 3.3,
+   "en_juego_m": -3.6,
+   "puntos": [
+    [
+     519,
+     605
+    ],
+    [
+     610,
+     677
+    ]
+   ],
+   "fuente": "camaras de Street View + foto feb-2013 (se ve caer la via)",
+   "confianza": "alta"
+  },
+  {
+   "calle": "Calle 16",
+   "desde": "El Buen Precio / puestos",
+   "hasta": "despues de la Olimpica (Cra 11)",
+   "metros": 5.0,
+   "largo_m": 274,
+   "pendiente_media": 1.8,
+   "pendiente_max": 3.0,
+   "en_juego_m": 6.4,
+   "puntos": [
+    [
+     118,
+     209
+    ],
+    [
+     310,
+     405
+    ]
+   ],
+   "fuente": "camaras de Street View (32 puntos seguidos)",
+   "confianza": "alta"
+  },
+  {
+   "calle": "Calle 15 (Via a Montelibano)",
+   "desde": "Carrera 5 (Cl 15 # 6-63)",
+   "hasta": "hondonada antes de la Olimpica",
+   "metros": -3.0,
+   "largo_m": 180,
+   "pendiente_media": 1.7,
+   "pendiente_max": 3.5,
+   "en_juego_m": -3.9,
+   "puntos": [
+    [
+     -69,
+     214
+    ],
+    [
+     62,
+     338
+    ]
+   ],
+   "fuente": "camaras de Street View (2 pasadas) + dato del dueno",
+   "confianza": "alta"
+  },
+  {
+   "calle": "Calle 15 (Via Montelibano sur)",
+   "desde": "hondonada (Cra 8)",
+   "hasta": "subiendo hacia el sur",
+   "metros": 4.2,
+   "largo_m": 216,
+   "pendiente_media": 1.9,
+   "pendiente_max": 3.4,
+   "en_juego_m": 5.4,
+   "puntos": [
+    [
+     82,
+     360
+    ],
+    [
+     230,
+     517
+    ]
+   ],
+   "fuente": "camaras de Street View (36 puntos)",
+   "confianza": "alta"
+  },
+  {
+   "calle": "Calle 15A",
+   "desde": "inicio",
+   "hasta": "Carrera 11",
+   "metros": 4.3,
+   "largo_m": 185,
+   "pendiente_media": 2.3,
+   "pendiente_max": 3.2,
+   "en_juego_m": 5.6,
+   "puntos": [
+    [
+     135,
+     313
+    ],
+    [
+     268,
+     442
+    ]
+   ],
+   "fuente": "interpolado entre Cl 15 y Cl 16",
+   "confianza": "media"
+  },
+  {
+   "calle": "Carrera 18",
+   "desde": "Calle 16 (Parroquia del Rosario)",
+   "hasta": "Calle 23 (Parque San Bernardo)",
+   "metros": 3.5,
+   "largo_m": 219,
+   "pendiente_media": 1.6,
+   "pendiente_max": 2.2,
+   "en_juego_m": 4.5,
+   "puntos": [
+    [
+     690,
+     707
+    ],
+    [
+     880,
+     598
+    ]
+   ],
+   "fuente": "camaras de Street View sueltas + dato del dueno + foto feb-2013",
+   "confianza": "media"
+  },
+  {
+   "calle": "Lote entre la Parroquia del Rosario y el Parque San Bernardo",
+   "desde": "borde",
+   "hasta": "cima",
+   "metros": null,
+   "largo_m": 53,
+   "pendiente_media": null,
+   "pendiente_max": null,
+   "en_juego_m": "+2,4 sobre el terreno",
+   "puntos": [
+    [
+     770,
+     725
+    ],
+    [
+     808,
+     688
+    ]
+   ],
+   "fuente": "solo dato del dueno (lomita puesta a mano)",
+   "confianza": "baja"
+  },
+  {
+   "calle": "Calle 17",
+   "desde": "Carrera 8",
+   "hasta": "Carrera 10",
+   "metros": 3.8,
+   "largo_m": 319,
+   "pendiente_media": 1.2,
+   "pendiente_max": 2.8,
+   "en_juego_m": 5.0,
+   "puntos": [
+    [
+     170,
+     172
+    ],
+    [
+     400,
+     393
+    ]
+   ],
+   "fuente": "camaras de Street View (tramo alto) y modelos",
+   "confianza": "media"
+  },
+  {
+   "calle": "Calle 23",
+   "desde": "Avenida",
+   "hasta": "hacia el sur",
+   "metros": 2.9,
+   "largo_m": 238,
+   "pendiente_media": 1.2,
+   "pendiente_max": 1.6,
+   "en_juego_m": 3.8,
+   "puntos": [
+    [
+     727,
+     107
+    ],
+    [
+     810,
+     330
+    ]
+   ],
+   "fuente": "camaras de Street View sueltas",
+   "confianza": "media"
+  },
+  {
+   "calle": "Avenida de los Estudiantes",
+   "desde": "Pinalito, bajo",
+   "hasta": "Pinalito, alto",
+   "metros": 4.5,
+   "largo_m": 384,
+   "pendiente_media": 1.2,
+   "pendiente_max": 3.2,
+   "en_juego_m": 5.8,
+   "puntos": [
+    [
+     44,
+     1096
+    ],
+    [
+     -190,
+     1400
+    ]
+   ],
+   "fuente": "camaras de Street View (3 series)",
+   "confianza": "media"
+  },
+  {
+   "calle": "Carrera 5 norte",
+   "desde": "Carrera 17 aprox",
+   "hasta": "Hotel/hospital",
+   "metros": -3.3,
+   "largo_m": 306,
+   "pendiente_media": 1.1,
+   "pendiente_max": 2.5,
+   "en_juego_m": -4.2,
+   "puntos": [
+    [
+     546,
+     -163
+    ],
+    [
+     850,
+     -201
+    ]
+   ],
+   "fuente": "camaras de Street View (43 puntos)",
+   "confianza": "alta"
+  }
+ ]
+}

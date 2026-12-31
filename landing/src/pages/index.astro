@@ -1,0 +1,304 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Captura from '../components/Captura.astro';
+import Rayas from '../components/Rayas.astro';
+import ancha from '../assets/capturas/portada-ancha.jpg';
+import alta from '../assets/capturas/portada-alta.jpg';
+import carrera from '../assets/capturas/carrera.jpg';
+import tienda from '../assets/capturas/tienda.jpg';
+import billar from '../assets/capturas/billar.jpg';
+import gimnasio from '../assets/capturas/gimnasio.jpg';
+import avioneta from '../assets/capturas/avioneta.jpg';
+import rio from '../assets/capturas/rio.jpg';
+import noche from '../assets/capturas/noche.jpg';
+import '../styles/portada.css';
+import { SITIO, JUEGO, PESO, LLAVE, LLAVE_NOMBRE, CORREO, CORREO_PUBLICIDAD, CORREO_NEGOCIO, CORREO_APORTE, REPO } from '../datos.js';
+
+const descripcion = 'Juego 3D gratis para el navegador que recrea el pueblo de Montelíbano, Córdoba: motos, favores de barrio, billar, gimnasio y avioneta. Está en beta y no pide registro.';
+
+// La portada lleva una foto parada en el celular y otra acostada en pantallas anchas.
+const juego = async (src, format, anchos) =>
+  (await Promise.all(anchos.map((width) => getImage({ src, format, width, quality: format === 'avif' ? 52 : 68 })))).map((i, k) => `${i.src} ${anchos[k]}w`).join(', ');
+const A = [480, 720, 1000];
+const B = [1000, 1440, 1920];
+const [altaAvif, altaWebp, anchaAvif, anchaWebp] = await Promise.all([juego(alta, 'avif', A), juego(alta, 'webp', A), juego(ancha, 'avif', B), juego(ancha, 'webp', B)]);
+const respaldo = await getImage({ src: ancha, format: 'jpg', width: 1440, quality: 70 });
+const parada = '(max-aspect-ratio: 1/1)';
+
+const montos = [10000, 20000, 50000];
+const pesos = (n) => `$${n.toLocaleString('es-CO')}`;
+
+const datos = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  name: 'Montelíbano a toda',
+  description: descripcion,
+  url: `${SITIO}/`,
+  image: `${SITIO}/compartir.jpg`,
+  inLanguage: 'es-CO',
+  genre: 'Mundo abierto',
+  gamePlatform: 'Navegador web',
+  operatingSystem: 'Cualquiera con navegador web',
+  applicationCategory: 'Game',
+  creativeWorkStatus: 'Beta',
+  isAccessibleForFree: true,
+  contentLocation: { '@type': 'Place', name: 'Montelíbano, Córdoba, Colombia' },
+  author: { '@type': 'Organization', name: 'Fabra Studios', url: 'https://fabrastudios.com' },
+};
+---
+<Base titulo="Montelíbano a toda | Juego 3D del pueblo, en tu navegador" descripcion={descripcion}>
+  <Fragment slot="cabeza">
+    <link rel="preload" as="image" type="image/avif" imagesrcset={altaAvif} imagesizes="100vw" media={parada} fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset={anchaAvif} imagesizes="100vw" media={`not all and ${parada}`} fetchpriority="high" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(datos)} />
+  </Fragment>
+
+  <header class="barra oscuro">
+    <nav class="dentro" aria-label="Secciones">
+      <a href="#ranking" data-ranking hidden>Ranking</a>
+      <a href="#colabora">Colabora</a>
+      <a href="#apoya">Apoya el juego</a>
+      <a href="#publicidad">Publicidad</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="portada" aria-labelledby="titulo">
+      <picture>
+        <source media={parada} type="image/avif" srcset={altaAvif} sizes="100vw" />
+        <source media={parada} type="image/webp" srcset={altaWebp} sizes="100vw" />
+        <source type="image/avif" srcset={anchaAvif} sizes="100vw" />
+        <source type="image/webp" srcset={anchaWebp} sizes="100vw" />
+        <img src={respaldo.src} width="1920" height="1080" alt="Motos por una calle de casas de colores en Montelíbano, al atardecer. Captura del juego." fetchpriority="high" />
+      </picture>
+      <h1 id="titulo"><span>Montelíbano</span> <span>a toda</span> <small>Beta</small></h1>
+      <div class="aviso">
+        <p>El pueblo de verdad, calle por calle, en un juego 3D. Coge la moto y rebúscate.</p>
+        <a class="boton" href={JUEGO}>Jugar ahora</a>
+        <p class="nota">En computador o celular, gratis y sin registro. Baja unos {PESO} la primera vez, mejor con wifi.</p>
+      </div>
+    </section>
+    <Rayas />
+
+    <section class="pared hacer" aria-labelledby="t-hacer">
+      <div class="dentro">
+        <h2 id="t-hacer">Qué se puede hacer en el pueblo</h2>
+
+        <article class="cosa c-carrera">
+          <Captura src={carrera} alt="Tres motos por una calle con palmeras y casas de colores" sizes="(min-width: 900px) 66vw, 100vw" />
+          <div>
+            <h3>Picar la moto</h3>
+            <p>Carreras por La 16, La Avenida y el Centro. En la recta cualquiera es bueno. En la esquina se sabe quién es quién.</p>
+          </div>
+        </article>
+
+        <article class="cosa c-tienda">
+          <Captura src={tienda} alt="Vecinos sentados en la terraza de una tienda de esquina amarilla" sizes="(min-width: 900px) 75vw, 100vw" />
+          <div>
+            <h3>Hacer favores</h3>
+            <p>Convence a un burro terco, lleva un sancocho sin regarlo, busca a la Presidenta, que es una gallina.</p>
+          </div>
+        </article>
+
+        <article class="cosa c-billar">
+          <Captura src={billar} alt="Un jugador con el taco en la mano junto a las mesas de billar, bajo un techo de palma" sizes="(min-width: 900px) 58vw, 100vw" />
+          <div>
+            <h3>Jugar billar</h3>
+            <p>El Mono te espera en la final con el taco en la mano y cara de que ya ganó.</p>
+          </div>
+        </article>
+      </div>
+
+      <article class="cosa c-avion">
+        <Captura src={avioneta} alt="Una avioneta blanca de cola roja volando sobre los techos del pueblo y el río" sizes="100vw" />
+        <div>
+          <h3>Volar la avioneta</h3>
+          <p>Desde arriba se ve el pueblo entero, con el río al lado. Subir es fácil. Aterrizar ya es otra historia.</p>
+        </div>
+      </article>
+
+      <div class="dentro">
+        <article class="cosa c-gimnasio">
+          <Captura src={gimnasio} alt="Un personaje levanta pesas acostado en la banca mientras tres lo miran" sizes="(min-width: 900px) 75vw, 100vw" />
+          <div>
+            <h3>Entrenar</h3>
+            <p>Retos de fuerza contra los duros del gimnasio. El público no ayuda, pero opina.</p>
+          </div>
+        </article>
+
+        <article class="cosa c-rio">
+          <Captura src={rio} alt="Una canoa en el río San Jorge con el sol bajando detrás de los árboles" sizes="(min-width: 900px) 58vw, 100vw" />
+          <div>
+            <h3>No hacer nada</h3>
+            <p>También se vale. Te sientas a ver caer el sol en el San Jorge y mañana será otro día.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="pared ranking oscuro" id="ranking" aria-labelledby="t-ranking" hidden>
+      <div class="dentro">
+        <div>
+          <h2 id="t-ranking">Los duros de la semana</h2>
+          <p>Cada misión da puntos. La cuenta arranca de cero todos los lunes.</p>
+        </div>
+        <ol class="puestos" id="ranking-lista"></ol>
+        <p class="vacio" id="ranking-vacio" hidden>Todavía no hay nadie. <a href={JUEGO}>Sé el primero</a>.</p>
+      </div>
+    </section>
+
+    <section class="pared sigue oscuro" aria-labelledby="t-sigue">
+      <Captura src={noche} alt="Una calle del pueblo de noche, con dos motos y las luces prendidas" sizes="(min-width: 900px) 90vw, 100vw" />
+      <div class="texto">
+        <h2 id="t-sigue">Qué sigue</h2>
+        <p>El pueblo se levanta por cuadras: se mira la calle real y se hace en el juego. Falta bastante. Esto es lo que queremos hacer, sin fechas ni promesas.</p>
+        <ul>
+          <li>Más calles con sus casas como son, no de relleno</li>
+          <li>Barrios que todavía están a medias</li>
+          <li>Más favores, trabajos y personajes</li>
+          <li>Que ande mejor en celulares sencillos</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pared colabora" id="colabora" aria-labelledby="t-colabora">
+      <div class="dentro">
+        <div class="texto">
+          <h2 id="t-colabora">Colabora</h2>
+          <p>El código es abierto. Si tu cuadra está mal, falta la tienda de la esquina o se te ocurre una misión, métele la mano.</p>
+          <div class="botones">
+            <a class="boton" href={REPO}>Colabora en GitHub</a>
+            <a href={`${REPO}/issues`}>No programo, pero quiero avisar de algo</a>
+          </div>
+        </div>
+        <ol>
+          <li><b>Haz un fork.</b> Es tu propia copia del juego.</li>
+          <li><b>Mejora algo.</b> Una casa, un dicho, un error.</li>
+          <li><b>Manda tu pull request.</b> Lo revisamos y, si entra, queda en el juego para todo el mundo.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pared apoya" id="apoya" aria-labelledby="t-apoya">
+      <div class="dentro">
+        <div class="porque">
+          <h2 id="t-apoya">Apoya el juego</h2>
+          <div>
+            <p>Las calles se hacen con ayuda de inteligencia artificial, y eso se paga por uso. Lo que dones va directo a comprar ese uso (los <i>tokens</i>) para seguir generando calles y mejorar la calidad.</p>
+            <p>Es un aporte voluntario. No compra nada, no da ventajas en el juego y no se devuelve.</p>
+          </div>
+        </div>
+
+        <div class="caminos">
+          <form class="tablero wompi" id="wompi" hidden>
+            <h3>Aporta con Nequi, PSE o tarjeta</h3>
+            <fieldset class="montos">
+              <legend>¿Cuánto quieres dar?</legend>
+              {montos.map((m) => (
+                <label><input type="radio" name="monto" value={m} checked={m === 20000} /><span>{pesos(m)}</span></label>
+              ))}
+              <label><input type="radio" name="monto" value="otro" /><span>Otro</span></label>
+            </fieldset>
+            <p id="caja-otro" class="caja" hidden>
+              <label for="monto-otro">Otro monto, en pesos</label>
+              <input id="monto-otro" type="number" inputmode="numeric" min="5000" max="2000000" step="1" required disabled aria-describedby="ayuda-otro" />
+              <small id="ayuda-otro">De $5.000 a $2.000.000</small>
+            </p>
+            <fieldset class="salir">
+              <legend>¿Cómo quieres salir en la lista?</legend>
+              <label id="con-nick" hidden><input type="radio" name="salir" value="nick" /> <span>Con mi nick del juego: <b id="mi-nick"></b></span></label>
+              <label><input type="radio" name="salir" value="nombre" checked /> <span>Con un nombre</span></label>
+              <label><input type="radio" name="salir" value="anonimo" /> <span>Anónimo</span></label>
+            </fieldset>
+            <p id="caja-nombre" class="caja">
+              <label for="nombre-lista">Nombre para la lista</label>
+              <input id="nombre-lista" type="text" minlength="3" maxlength="14" required autocomplete="off" aria-describedby="ayuda-nombre" />
+              <small id="ayuda-nombre">De 3 a 14 letras. Lo ve todo el mundo: no pongas tu nombre completo si no quieres.</small>
+            </p>
+            <label class="mayor"><input type="checkbox" name="mayor" required /> <span>Soy mayor de edad</span></label>
+            <button class="boton" type="submit">Aportar</button>
+            <p id="wompi-error" role="alert"></p>
+            <p class="menudo">Pagas en la página segura de Wompi. En el comprobante puede salir Cocotienda o Fabra Studios.</p>
+          </form>
+
+          <div class="tablero breb">
+            <div>
+              <h3>Aporta con llave Bre-B</h3>
+              <p class="llave" id="llave">{LLAVE}</p>
+              <button class="boton" id="copiar" type="button" hidden>Copiar llave</button>
+              <p id="copiar-aviso" role="status"></p>
+              <p>Sale a nombre de <b>{LLAVE_NOMBRE}</b>. Esta es la única llave oficial del juego.</p>
+            </div>
+            <div>
+              <ol class="pasos">
+                <li>Abre tu banco o billetera.</li>
+                <li>Entra a Bre-B y pega la llave.</li>
+                <li>Pon lo que quieras dar.</li>
+                <li><b>Revisa el nombre de quien recibe.</b> Si te sale otro nombre, no envíes.</li>
+              </ol>
+              <p class="menudo aparecer">Los aportes por Bre-B no entran solos a la lista de quienes apoyan. Si quieres salir, manda el comprobante a <a href={CORREO_APORTE}>{CORREO}</a>. Tapa antes tu documento y tu número de cuenta.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pared apoyan" id="apoyan" aria-labelledby="t-apoyan" hidden>
+      <div class="dentro">
+        <div>
+          <h2 id="t-apoyan">Quienes apoyan</h2>
+          <p>Esta lista es para dar las gracias. Va aparte del ranking del juego: aportar no da puntos ni ventajas.</p>
+          <div class="cual" role="group" aria-label="Qué lista ver">
+            <button type="button" data-que="mes" aria-pressed="true">Este mes</button>
+            <button type="button" data-que="total" aria-pressed="false">Total</button>
+          </div>
+        </div>
+        <div aria-live="polite">
+          <p id="apoyan-van" hidden></p>
+          <ol class="puestos" id="apoyan-lista"></ol>
+          <p class="vacio" id="apoyan-vacio" hidden>Todavía no hay nadie. <a href="#apoya">Estrena la lista</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pared publicidad oscuro" id="publicidad" aria-labelledby="t-publicidad">
+      <div class="dentro">
+        <div class="valla" aria-hidden="true">
+          <div><span>Aquí va</span> <span>tu negocio</span></div>
+        </div>
+        <div class="texto">
+          <h2 id="t-publicidad">¿Tienes un negocio en Montelíbano?</h2>
+          <p>El juego acepta publicidad y patrocinios pagos. Con eso también se sostiene.</p>
+          <dl>
+            <div><dt>Una valla</dt><dd>en una calle del juego, a la vista del que pase.</dd></div>
+            <div><dt>Tu local en el mapa</dt><dd>con su fachada, para que lo reconozcan.</dd></div>
+            <div><dt>Una misión o un torneo</dt><dd>patrocinado por ti.</dd></div>
+          </dl>
+          <a class="boton" href={CORREO_PUBLICIDAD}>Escribir para anunciar</a>
+          <p>O escribe a <a href={CORREO_PUBLICIDAD}>{CORREO}</a>. Lo que sea pago se marca como publicidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pared claro" aria-labelledby="t-condiciones">
+      <div class="dentro">
+        <h2 id="t-condiciones">Las cuentas claras</h2>
+        <ul>
+          <li><b>Está en beta.</b> Tiene errores.</li>
+          <li><b>Se puede apagar.</b> Si a la larga no hay presupuesto para sostenerlo, el juego se puede cambiar, pausar o apagar.</li>
+          <li><b>Los puntos pueden reiniciarse.</b> No valen plata.</li>
+          <li><b>Es ficción.</b> Se inspira en el pueblo, pero las historias son inventadas. La plata, el casino y las apuestas son de mentira.</li>
+          <li><b>Los negocios y sitios salen como homenaje,</b> sin relación comercial salvo que se diga. Si uno es tuyo y lo quieres corregir o retirar, <a href={CORREO_NEGOCIO}>escríbenos</a>.</li>
+          <li><b>Cuida tus datos.</b> No pongas tu nombre completo ni tu teléfono en el nick. Los nicks ofensivos se quitan.</li>
+          <li><b>Sugerido para mayores de 13 años.</b> Para aportar plata hay que ser mayor de edad.</li>
+        </ul>
+        <p>Lee las <a href="/condiciones">condiciones completas</a> y <a href="/privacidad">qué datos se guardan</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../scripts/copiar.js"></script>
+  <script src="../scripts/ranking.js"></script>
+  <script src="../scripts/aportes.js"></script>
+</Base>

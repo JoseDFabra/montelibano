@@ -1,0 +1,50 @@
+/* ---- fisica de choques (fi_): lo que se ve solido es solido; matas, pasto y flores se atraviesan con roce ----
+ fi_avanza: el vehiculo del jugador anda a pasitos de 20 cm, asi que a ninguna velocidad salta una pared; rebota segun la velocidad y el angulo.
+ fi_sep(x,z): separador de las dobles calzadas. El carro lo trepa despacio y rebota si le llega duro; la moto lo sube con golpe y pierde velocidad.
+ fi_cruza: de un punto a otro hay una pared de por medio? ultimo seguro, tambien a pie.
+ fi_anota: cada mata dibujada (su_mata) queda aqui para frenar un poco y mecerse (UM.fi, 00-base.js). Los solidos que salen de lo dibujado estan en 46-solidos.js */
+const FI={M:new Map(),n:0,a:0,x:1e9,z:0,sep:0,ro:0,tr:0,tg:0,P:null,L:[],buf:null,am:0,gs:0,ch:0};
+const fi_k=(x,z)=>(Math.floor(x/4)+4096)*8192+Math.floor(z/4)+4096;
+function fi_anota(x,y,z,r){const k=fi_k(x,z);let L=FI.M.get(k);if(!L)FI.M.set(k,L=[]);for(let i=0;i<L.length;i+=4)if(Math.abs(L[i]-x)<.05&&Math.abs(L[i+2]-z)<.05)return;L.push(x,y,z,r);FI.n++}
+/* ---- pared de por medio ---- */
+function fi_cruza(x0,z0,x1,z1,y){const L=cerca(x1,z1);for(let i=0;i<L.length;i++){const b=L[i];if(y===undefined?b.alta||b.y0!==undefined:salva(b,y))continue;const ax=x0-b.x,az=z0-b.z,bx=x1-b.x,bz=z1-b.z,u=ax*b.c-az*b.s,v=ax*b.s+az*b.c,p=bx*b.c-bz*b.s,q=bx*b.s+bz*b.c;if(Math.abs(u)<b.w&&Math.abs(v)<b.d)continue;
+  let t0=0,t1=1;const du=p-u,dv=q-v;if(Math.abs(du)<1e-9){if(Math.abs(u)>=b.w)continue}else{const a=(-b.w-u)/du,c=(b.w-u)/du;t0=Math.max(t0,Math.min(a,c));t1=Math.min(t1,Math.max(a,c))}if(Math.abs(dv)<1e-9){if(Math.abs(v)>=b.d)continue}else{const a=(-b.d-v)/dv,c=(b.d-v)/dv;t0=Math.max(t0,Math.min(a,c));t1=Math.min(t1,Math.max(a,c))}if(t0<t1)return b}return null}
+/* ---- separadores ---- */
+const fi_S=[0,0,0];/* normal hacia afuera y cuanto esta metido */
+function fi_sep(x,z,r=0){const c=calleCerca(x,z);if(!c)return null;const s=c.s;if(s.w<15)return null;const av=s.n===su_AV||s.n===su_AV2,l=(z-s.a[1])*s.ux-(x-s.a[0])*s.uz,h=(av?.91:1.12)+r;if(Math.abs(l)>=h)return null;if(av){const N=Math.ceil(s.L/3);if(!su_sep(s,cl(c.t/s.L*N|0,0,N-1)).ok)return null}else if(x<1000||x>2226||en_hu(x))return null;const g=l<0?-1:1;fi_S[0]=-s.uz*g;fi_S[1]=s.ux*g;fi_S[2]=h-Math.abs(l);return fi_S}
+/* ---- chispas, polvo y hojas: un solo dibujo, apagado cuando no hay ---- */
+function fi_puntos(){const n=BAJO?28:56,g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*3).fill(-999),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(n*3),3));const m=new T.Points(g,new T.PointsMaterial({size:.13,vertexColors:true,transparent:true,opacity:.95,depthWrite:false}));m.frustumCulled=false;m.visible=false;S.add(m);FI.L=Array.from({length:n},()=>({t:0}));return FI.P=m}
+function fi_suelta(x,y,z,nx,nz,q,k,n){const m=FI.P||fi_puntos(),C_=m.geometry.attributes.color.array;for(let i=0;i<FI.L.length&&n>0;i++){const p=FI.L[i];if(p.t>0)continue;n--;const a=Math.random()*6.28,v=k===2?.8:1+q*.28*Math.random(),u=Math.random();p.x=x;p.y=y+u*.3;p.z=z;p.vx=nx*v+Math.sin(a)*v*.7;p.vz=nz*v+Math.cos(a)*v*.7;p.vy=k===1?.5+u:k===2?.9+u:1.2+u*2.6;p.g=k===0?11:k===1?1.2:2.6;p.t=k===0?.25+u*.3:.45+u*.5;const c=k===0?[1,.72+u*.25,.25]:k===1?[.62,.56,.47]:[.28+u*.14,.42+u*.16,.16];C_[i*3]=c[0];C_[i*3+1]=c[1];C_[i*3+2]=c[2]}m.geometry.attributes.color.needsUpdate=true;m.visible=true;FI.am=1}
+function fi_vive(dt){if(!FI.am)return;const m=FI.P,A_=m.geometry.attributes.position,P=A_.array;let hay=0;for(let i=0;i<FI.L.length;i++){const p=FI.L[i];if(p.t<=0)continue;p.t-=dt;if(p.t<=0){P[i*3+1]=-999;continue}hay=1;p.vy-=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;P[i*3]=p.x;P[i*3+1]=p.y;P[i*3+2]=p.z}A_.needsUpdate=true;if(!hay){FI.am=0;m.visible=false}}
+/* golpe seco (lata) o roce de hojas */
+function fi_suena(q,hoja){if(!A||mudo||reloj<FI.tr)return;FI.tr=reloj+(hoja?.28:.14);try{if(!FI.buf){const n=A.sampleRate*.3|0;FI.buf=A.createBuffer(1,n,A.sampleRate);const d=FI.buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2)}const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=FI.buf;s.playbackRate.value=hoja?1.1:.75+Math.random()*.2;f.type=hoja?'highpass':'lowpass';f.frequency.value=hoja?2600:500+q*130;g.gain.value=hoja?.045:cl(.05+q*.022,.06,.4);s.connect(f);f.connect(g);g.connect(A.destination);s.start()}catch(e){}}
+/* ---- choque contra algo quieto: n = normal hacia afuera, w = que tan de frente (0 raspa, 1 de lleno) ---- */
+function fi_golpe(V,x,z,n,w){const v=Math.abs(J.v),q=w*v;fi_suelta(x,J.y+.45,z,n[0],n[1],q,V.tp==='moto'&&q<6?1:0,Math.min(14,3+q|0));fi_suelta(x,J.y+.1,z,n[0],n[1],q*.5,1,5);fi_suena(q);golpe(q+2);temb=Math.max(temb,cl(q*.025,.08,.45));
+ if(w>.6){J.v=-J.v*cl(.1+q*.012,.12,.3);J.fb=0}else{/* de lado: resbala por la pared y pierde algo */J.v*=1-.6*w}
+ const a=Math.atan2(-n[1],n[0]),d=angd(a,J.a),e=angd(a+PI,J.a),k=Math.abs(d)<Math.abs(e)?d:e;if(w<.93)J.a+=k*(w>.6?.12:.4)}
+const fi_pica=()=>typeof PI_==='object'&&PI_.a>.2;
+/* mueve el vehiculo del jugador; true = se cayo de la moto */
+function fi_avanza(V,D,dt,s,co){const L=J.v*dt,n=Math.max(1,Math.min(24,Math.ceil(Math.abs(L)/.2))),O_=D.o,mo=V.tp==='moto';let gol=0;
+ if(FI.fa===undefined||Math.hypot(J.x-FI.fx,J.z-FI.fz)>.6)FI.fa=J.a;let a0=FI.fa;
+ for(let i=0;i<n;i++){const x0=J.x,z0=J.z;J.x+=s*L/n;J.z+=co*L/n;
+  for(let j=0;j<O_.length;j++){const k=O_[j],P=fi_P;P.x=J.x+s*k;P.z=J.z+co*k;const x=P.x,z=P.z,m=empuja(P,D.r);if(!m)continue;J.x+=P.x-x;J.z+=P.z-z;const de=-(s*m[0]+co*m[1])*Math.sign(J.v||1),w=cl(de,0,1),q=w*Math.abs(J.v);
+   if(mo&&q>(fi_pica()?4:8.5)){const r=J.v*(s*m[0]+co*m[1]);fi_suelta(P.x-m[0]*D.r,J.y+.5,P.z-m[1]*D.r,m[0],m[1],q,0,12);fi_suena(q);caer(s*J.v-1.5*r*m[0],co*J.v-1.5*r*m[1],Math.abs(J.v));FI.fa=undefined;return true}
+   if(q>3.2){if(!gol){gol=1;fi_golpe(V,P.x-m[0]*D.r,P.z-m[1]*D.r,m,w)}}else if(w>.02){J.v*=1-w*.75*Math.min(1,dt*20/n*2);if(w>.8&&Math.abs(J.v)<.4)J.v=0;if(Math.abs(J.v)>6&&reloj>FI.ch){FI.ch=reloj+.09;fi_suelta(P.x-m[0]*D.r,J.y+.4,P.z-m[1]*D.r,m[0],m[1],3,0,2);fi_suena(1.5)}}}
+  /* separador */const k=O_[0]*(J.v<0?-1:1),S_=fi_sep(J.x+s*k,J.z+co*k,mo?0:.25);if(S_){const w=cl(-(s*S_[0]+co*S_[1])*Math.sign(J.v||1),0,1),q=w*Math.abs(J.v);if(!mo&&q>3.4&&!FI.sep){J.x+=S_[0]*(S_[2]+.02);J.z+=S_[1]*(S_[2]+.02);if(!gol){gol=1;fi_golpe(V,J.x+s*k,J.z+co*k,[S_[0],S_[1]],w)}}
+   else{if(!FI.sep&&Math.abs(J.v)>.8){FI.sep=1;if(mo&&(q>13||fi_pica()&&q>3)){caer(s*J.v*.8,co*J.v*.8,Math.abs(J.v));return true}fi_suelta(J.x+s*k,J.y+.1,J.z+co*k,S_[0],S_[1],q,1,6);fi_suena(q*.8+1);temb=Math.max(temb,.12+q*.012);J.v*=mo?cl(1-.09*q,.45,.8):.6}FI.sep=1;const t=mo?8.5:2.8;if(Math.abs(J.v)>t)J.v-=Math.sign(J.v)*Math.min(Math.abs(J.v)-t,14*dt/n)}}
+  else if(FI.sep&&!fi_sep(J.x,J.z,.3)&&!fi_sep(J.x-s*k,J.z-co*k,.3))FI.sep=0;
+  /* seguro: si algun centro quedo del otro lado de una pared, no paso */for(let j=0;j<O_.length;j++){const k=O_[j];if(fi_cruza(x0+Math.sin(a0)*k,z0+Math.cos(a0)*k,J.x+s*k,J.z+co*k)){J.x=x0;J.z=z0;if(a0!==J.a){J.a=a0;s=Math.sin(a0);co=Math.cos(a0)}J.v*=-.12;FI.gs++;i=n;break}}a0=J.a}
+ FI.fa=J.a;FI.fx=J.x;FI.fz=J.z;return false}
+const fi_P={x:0,z:0};
+/* ---- matas: roce, freno suave y se mecen ---- */
+function fi_matas(dt){const v=Math.abs(J.v),W=J.pie?.35:J.veh&&J.veh.tp==='moto'?.5:1;let h=0;if(v>.4)for(let i=-1;i<2&&!h;i++)for(let j=-1;j<2&&!h;j++){const L=FI.M.get(fi_k(J.x+i*2,J.z+j*2));if(L)for(let k=0;k<L.length;k+=4){const dx=L[k]-J.x,dz=L[k+2]-J.z,r=L[k+3]+W;if(dx*dx+dz*dz<r*r&&Math.abs(L[k+1]-J.y-.5)<1.1){h=1;break}}}
+ if(h){J.v*=Math.exp(-dt*(J.pie?1.3:J.veh.tp==='moto'?1.5:.8));if(v>1.5){fi_suena(1,1);if(reloj>FI.ch){FI.ch=reloj+.16;fi_suelta(J.x+Math.sin(J.a)*.5,J.y+.5,J.z+Math.cos(J.a)*.5,0,0,1,2,2)}}}
+ FI.a+=((v>.4?(h?1:.55):0)-FI.a)*Math.min(1,dt*(h?14:4));UM.fi.value.set(J.x+Math.sin(J.a)*.4,J.y+.4,J.z+Math.cos(J.a)*.4,FI.a*(1+.25*Math.sin(reloj*17)))}
+{const p=paso;paso=function(dt){if(!FI.sol&&!pu_cola)so_pone();const x=J.x,z=J.z,y=J.y,pie=J.pie;p(dt);if(jug&&!ESC){if(J.pie&&pie){const d=Math.hypot(J.x-x,J.z-z);if(d>.02&&d<2.5&&fi_cruza(x,z,J.x,J.z,J.y)&&!(typeof GIM==='object'&&GIM.on)){J.x=x;J.z=z;J.v*=.3;FI.gs++;if(J.cae){J.cae.vx*=-.3;J.cae.vz*=-.3}}}fi_matas(dt)}fi_vive(dt)}}
+window.fisica={FI,fi_cruza,fi_sep,fi_avanza};
+/* ---- solidos que faltaban (SOLD, los saca solidos.js de lo que se dibuja) y los que sobraban (SOLQ). Van al final: antes moverian el azar del pueblo ---- */
+function so_saca(x,z,w,d){const L=cerca(x,z).filter(b=>Math.abs(b.x-x)<.06&&Math.abs(b.z-z)<.06&&Math.abs(b.w*2-w)<.06&&Math.abs(b.d*2-d)<.06);for(const b of L){const R=Math.hypot(b.w,b.d)+3;for(let i=Math.floor((x-R)/24);i<=Math.floor((x+R)/24);i++)for(let j=Math.floor((z-R)/24);j<=Math.floor((z+R)/24);j++){const q=CEM.get(ce_k(i,j)),k=q?q.indexOf(b):-1;if(k>=0)q.splice(k,1)}}return L.length}
+function so_pone(){FI.sol=1;const o=PLAN;PLAN=true;for(let i=0;i<SOLT.length;i+=3){const x=SOLT[i],z=SOLT[i+1],w=SOLT[i+2];if(!cerca(x,z).some(b=>dentro(b,x,z,.05)&&!b.alta&&b.y0===undefined))choca(x,z,w,w).so=1}
+ if(typeof SOLD==='object'){const Q=SOLD.q;for(let i=0;i<Q.length;i+=4)so_saca(Q[i]/10,Q[i+1]/10,Q[i+2]/20,Q[i+3]/20);const T_="!#$%&()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqrstuvwxyz{|}~",I_={};for(let i=0;i<T_.length;i++)I_[T_[i]]=i;const s=SOLD.l,n=T_.length,v=(i,k)=>{let r=0;while(k--)r=r*n+I_[s[i++]];return r};/* 12 letras por caja: x3 z3 ancho2 fondo2 giro1 (2 grados) alto1 (2 cm, 0 = pared) */for(let i=0;i<s.length;i+=12){const b=choca(v(i,3)/20-1600,v(i+3,3)/20-1000,v(i+6,2)/20,v(i+8,2)/20,v(i+10,1)*Math.PI/90);b.so=1;const h=v(i+11,1);if(h)b.alto=h/50}}
+ PLAN=o;for(const e of ED)e.cb=e.r.cb=null;
+ /* lo parqueado que quedo rozando algo se arrima a la calle */for(const v of VEHS){const b=tf_caja(v),s=Math.sin(v.a),c=Math.cos(v.a),mal=()=>tf_estorba(v.x+s*b[2],v.z+c*b[2],s,c,b[0],b[1]);if(v===J.veh&&!J.pie||!mal())continue;const q=enCalle(v.x,v.z),x=v.x,z=v.z,d=Math.hypot(q[0]-x,q[1]-z)||1;let k=0;while(++k<9&&mal()){v.x=x+(q[0]-x)/d*k*.2;v.z=z+(q[1]-z)/d*k*.2}if(k>8){v.x=x;v.z=z}v.sucio=1}}

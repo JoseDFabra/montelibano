@@ -1,0 +1,22 @@
+# syntax=docker/dockerfile:1
+# Contexto: la raíz del repo.  docker buildx build --platform linux/arm64 -f despliegue/Dockerfile.api .
+# Go compila para ARM desde la máquina que construye, sin emular nada.
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS arma
+ARG TARGETOS TARGETARCH
+WORKDIR /s
+COPY servidor/ ./
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o /montelibano . && mkdir /datos
+
+FROM scratch
+COPY --from=arma /montelibano /montelibano
+# para hablar por https con Wompi
+COPY --from=arma /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+# el volumen nuevo hereda este dueño, así el usuario sin permisos puede escribir
+COPY --from=arma --chown=65532:65532 /datos /datos
+USER 65532:65532
+ENV MTL_ESCUCHA=:8080 MTL_DATOS=/datos GOMEMLIMIT=70MiB
+VOLUME /datos
+EXPOSE 8080
+STOPSIGNAL SIGTERM
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD ["/montelibano","sana"]
+ENTRYPOINT ["/montelibano"]
