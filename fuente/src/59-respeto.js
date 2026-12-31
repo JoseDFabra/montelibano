@@ -19,7 +19,7 @@ const re_en=()=>jug&&!!RE.z;
  const al=alerta;alerta=function(){if(!re_en())al()};
  const a=gi_accion;gi_accion=()=>{if(!RE.z)return a();return RE.s?'Levantarse':re_velas()?'Prender vela':re_banca()?'Sentarse':''};
  const u=usar;usar=function(){if(!jug||pausa||!RE.z||ESC||J.cae)return u();if(RE.s)return re_para();if(re_velas())return re_prende();const s=re_banca();if(s)re_sienta(s)};
- const ay=CTRL.ayudas;CTRL.ayudas=(p,t='Usar')=>{ay(p,t);const v=!!RE.z;if(!v&&!RE.oc)return;RE.oc=v;for(const e of document.querySelectorAll('#teclas span,#teclas2 span'))e.hidden=v&&/(Correr|Saltar|Golpear)$/.test(e.textContent)};
+ const ay=CTRL.ayudas;CTRL.ayudas=(p,t='Usar')=>{ay(p,t);const v=!!RE.z;if(!v&&!RE.oc)return;RE.oc=v;for(const e of document.querySelectorAll('#teclas span'))e.hidden=v&&/(Correr|Saltar|Golpear)$/.test(e.textContent)};
  const cc=creaCosas;creaCosas=function(){RE.s=null;cc()};
  const f=paso;paso=function(dt){const z=J.pie&&!J.cae?enSagrado():null;if(z!==RE.z)re_cruza(z);if(RE.s&&(!RE.z||J.cae))RE.s=null;f(dt);ig_paso(dt)};
  const c=tr_camara;tr_camara=function(dt){re_sonido(dt);if(RE.s&&!ESC){re_camara(dt);return true}if(RE.z)cp=Math.min(cp,.45);if(RE.fov){RE.fov=0;tam()}return c(dt)}}

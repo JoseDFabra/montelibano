@@ -21,21 +21,26 @@ type API struct {
 	a *Almacen
 	w *MercadoPago // nil: aportes en linea apagados
 	// limites
-	gen, entrar, seguir, seguirTodos, entrarTodos, punto, cambio, aporta, aportaTodos, mira *Limite
+	gen, entrar, seguir, seguirTodos, entrarTodos, punto, cambio, aporta, aportaTodos, mira, gusta, comenta, comentaTodos, reporta, reportaUno *Limite
 }
 
 func nuevaAPI(a *Almacen, w *MercadoPago) *API {
 	return &API{a: a, w: w,
-		gen:         nuevoLimite(120, 250*time.Millisecond), // 4 por segundo por IP
-		entrar:      nuevoLimite(15, 4*time.Minute),         // muchos celulares comparten IP: 15 de una y luego uno cada 4 min
-		entrarTodos: nuevoLimite(300, 5*time.Second),
-		seguir:      nuevoLimite(5, 5*time.Minute),
-		seguirTodos: nuevoLimite(60, 20*time.Second),
-		punto:       nuevoLimite(20, 2*time.Second),
-		cambio:      nuevoLimite(10, time.Minute),
-		aporta:      nuevoLimite(10, time.Minute),
-		aportaTodos: nuevoLimite(200, 5*time.Second),
-		mira:        nuevoLimite(1, 3*time.Second)}
+		gen:          nuevoLimite(120, 250*time.Millisecond), // 4 por segundo por IP
+		entrar:       nuevoLimite(15, 4*time.Minute),         // muchos celulares comparten IP: 15 de una y luego uno cada 4 min
+		entrarTodos:  nuevoLimite(300, 5*time.Second),
+		seguir:       nuevoLimite(5, 5*time.Minute),
+		seguirTodos:  nuevoLimite(60, 20*time.Second),
+		punto:        nuevoLimite(20, 2*time.Second),
+		cambio:       nuevoLimite(10, time.Minute),
+		aporta:       nuevoLimite(10, time.Minute),
+		aportaTodos:  nuevoLimite(200, 5*time.Second),
+		mira:         nuevoLimite(1, 3*time.Second),
+		gusta:        nuevoLimite(30, 30*time.Second),
+		comenta:      nuevoLimite(10, time.Minute),
+		comentaTodos: nuevoLimite(100, 5*time.Second),
+		reporta:      nuevoLimite(15, time.Minute),
+		reportaUno:   nuevoLimite(1, 24*time.Hour)}
 }
 
 func (p *API) rutas(m *http.ServeMux) {
@@ -69,13 +74,14 @@ func (p *API) rutas(m *http.ServeMux) {
 		if !lee(w, r, &q) {
 			return
 		}
-		if err := p.a.borra(id); err != nil && err != errNoEsta {
+		if err := p.a.borra(id, navegador(r)); err != nil && err != errNoEsta {
 			falla(w, 503, "disco", "No se pudo borrar. Prueba en un rato")
 			return
 		}
 		contesta(w, 200, map[string]any{"ok": true})
 	})))
 	p.rutasAportes(m)
+	p.rutasComentarios(m)
 	m.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) { falla(w, 404, "noexiste", "No existe") })
 }
 

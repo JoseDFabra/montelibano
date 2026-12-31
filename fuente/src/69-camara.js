@@ -73,7 +73,7 @@ function cm_camara(dt){cm_elige();cm_pide(dt);const z=CM.z;if(!J.pie||!z&&CM.w<=
  if(Math.hypot(J.x-CM.x,J.z-CM.zz)>4){CM.w=en?1:0;CM.d=en?1.5:4.4;CM.h=y0+9;CM.ya=2}CM.x=J.x;CM.zz=J.z;/* aparecio en otro sitio */
  CM.w=cl(CM.w+(en?dt:-dt)/.4,0,1);{/* r: cuanto lleva dentro de ESTE local cerrado */const c=en&&!z.ab?z:null;if(c!==CM.rz){CM.rz=c;CM.r=CM.ya?1:0}else if(c)CM.r=Math.min(1,CM.r+dt/.4)}const w=ss(CM.w),q=z&&z.q,chico=q&&!z.ab?cl((8-2*Math.min(q.w,q.d))/4,0,1):0;
  const[mx,my]=CTRL.lee();ca-=mx;cp=cl(cp+my,-.12-.3*w,.9-.15*w);if(mx)giroT=2;if(!CTRL.pc&&Math.abs(CTRL.x)>.15&&giroT<1)ca-=CTRL.x*dt*1.3;giroT-=dt;
- const sa=Math.sin(ca),co=Math.cos(ca),L=4.4-w*(.9+.5*chico),lc=J.lc=(J.lc||0)+(cl((alt(J.x+sa*4,J.z+co*4)-alt(J.x-sa*4,J.z-co*4))/8,-.14,.14)*.8*(1-w)-(J.lc||0))*Math.min(1,dt*3);
+ const sa=Math.sin(ca),co=Math.cos(ca),L=4.4*(CTRL.zoom+(1-CTRL.zoom)*w)-w*(.9+.5*chico),lc=J.lc=(J.lc||0)+(cl((alt(J.x+sa*4,J.z+co*4)-alt(J.x-sa*4,J.z-co*4))/8,-.14,.14)*.8*(1-w)-(J.lc||0))*Math.min(1,dt*3);
  const py=y0+1.62;let x=J.x-sa*L,zz=J.z-co*L,y=y0+1.65+Math.sin(cp)*L-lc*L;
  /* techo: baja con suavidad, y nunca pasa del de encima */
  let H=y0+9;if(G)H=Math.min(cm_bajo(G,x,zz,y0),cm_bajo(G,J.x-sa*CM.d*.6,J.z-co*CM.d*.6,y0));else if(en)H=y0+z.h;CM.h=CM.ya?H:CM.h+(H-CM.h)*(1-Math.exp(-dt*(H<CM.h?11:4)));y=Math.min(y,Math.max(y0+1.2,CM.h-.3));

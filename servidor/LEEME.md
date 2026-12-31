@@ -28,6 +28,15 @@ docker exec montelibano-api-1 /montelibano admin quita-aporte MTL-... "se repiti
 docker exec montelibano-api-1 /montelibano admin anonima-aporte MTL-...
 ```
 
+Comentarios (con 3 reportes uno se oculta solo y espera revisión):
+
+```
+docker exec montelibano-api-1 /montelibano admin comentarios            # primero los que hay que revisar
+docker exec montelibano-api-1 /montelibano admin oculta-comentario 12   # lo sigue viendo solo quien lo escribió
+docker exec montelibano-api-1 /montelibano admin muestra-comentario 12  # queda revisado: los reportes ya no lo ocultan
+docker exec montelibano-api-1 /montelibano admin borra-comentario 12
+```
+
 Para volver a una copia: apaga `api`, corre `admin restaura <archivo>` con el mismo volumen y enciéndelo.
 Lo que había antes queda al lado, con `.antes` en el nombre.
 
@@ -48,10 +57,13 @@ Aportar no da puntos, plata del juego ni ventajas. Se guarda referencia, monto, 
 
 - **Trampas:** las misiones se juegan en el navegador, así que alguien que sepa puede fingir que las hizo. El orden, los
   tiempos mínimos y el tope diario lo frenan, no lo impiden. Para el resto está `oculta`.
-- **Datos:** nick, puntos y fechas. Nada de correo, clave ni IP. El jugador puede borrarse solo; sigue en las copias viejas
-  hasta que se reemplacen. Un nick sin puntos en 60 días queda libre.
+- **Datos:** nick, puntos, comentarios y fechas. El me gusta de quien no tiene nick es solo una huella al azar. Nada de correo, clave ni IP. El jugador puede borrarse solo; sigue en las copias viejas
+  hasta que se reemplacen. Un nick sin puntos ni comentarios en 60 días queda libre.
 - **Tráfico:** cada jugador nuevo baja unos 10 MB (8,4 son las voces); el que vuelve, casi nada. Mil jugadores nuevos son 10 GB.
   AWS regala 100 GB de salida al mes para toda la cuenta; después cobra cerca de 0,09 dólares por GB.
 - **Base:** no es SQLite. Es un archivo propio más un diario que se escribe en disco antes de contestar, y aguanta cortes de luz.
   Cada hora y al apagar deja una copia completa en `respaldo/montelibano.json.gz` (guarda 3).
+- **Volver a una versión de antes de los comentarios:** abre bien y conserva nicks, puntos y aportes, pero borra los comentarios y
+  los me gusta. Saca antes una copia con `respaldo`.
+- **Groserías:** las listas están en `nick.go` (`feasDentro`, `feasSolas`, `frasesFeas`). Al agregar una, corre `go test`: revisa que no tumbe frases normales de aquí.
 - **Licencias:** three.js r128 (MIT) y las letras (SIL OFL) van dentro del sitio, con su licencia en `/jugar/`.

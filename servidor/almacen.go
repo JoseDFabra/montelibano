@@ -55,6 +55,10 @@ type Jugador struct {
 	BancoT int64             `json:"banco_t"`
 	Q      map[string]*Hecho `json:"q"`
 	Vistos []Visto           `json:"vistos,omitempty"`
+	ComT   int64             `json:"com_t,omitempty"` // ultimo comentario; el conteo sigue asi lo borre
+	ComU   string            `json:"com_u,omitempty"` // huella de su texto
+	ComDia string            `json:"com_dia,omitempty"`
+	ComN   int               `json:"com_n,omitempty"`
 }
 
 // Cambio es un renglon del diario.
@@ -73,14 +77,19 @@ type Cambio struct {
 	Banco  float64 `json:"banco,omitempty"`
 	Si     bool    `json:"si,omitempty"`
 	Ap     *Aporte `json:"ap,omitempty"`
+	Com    int64   `json:"com,omitempty"`
+	Txt    string  `json:"txt,omitempty"`
 }
 
 type foto struct {
-	Version   int        `json:"version"`
-	N         int64      `json:"n"`
-	Sig       int64      `json:"sig"`
-	Jugadores []*Jugador `json:"jugadores"`
-	Aportes   []*Aporte  `json:"aportes,omitempty"`
+	Version     int           `json:"version"`
+	N           int64         `json:"n"`
+	Sig         int64         `json:"sig"`
+	Jugadores   []*Jugador    `json:"jugadores"`
+	Aportes     []*Aporte     `json:"aportes,omitempty"`
+	SigCom      int64         `json:"sig_com,omitempty"`
+	Comentarios []*Comentario `json:"comentarios,omitempty"`
+	Gustan      []string      `json:"gustan,omitempty"`
 }
 
 const (
@@ -117,6 +126,9 @@ type Almacen struct {
 	fichas  map[string]int64
 	cods    map[string]int64
 	Ap      map[string]*Aporte
+	Com     []*Comentario // del mas viejo al mas nuevo
+	sigCom  int64
+	Gustan  map[string]bool
 	mirado  map[string]int64 // cuando se le pregunto a Mercado Pago por ultima vez; no se guarda
 	ver     int64
 	cache   map[string]*lista
@@ -137,7 +149,7 @@ func abre(dir string, t *Tabla, ahora func() int64) (*Almacen, error) {
 		c.Close()
 		return nil, fmt.Errorf("otro programa ya tiene abiertos los datos de %s", dir)
 	}
-	a := &Almacen{dir: dir, tabla: t, ahora: ahora, cerrojo: c, J: map[int64]*Jugador{}, nicks: map[string]int64{}, fichas: map[string]int64{}, cods: map[string]int64{}, Ap: map[string]*Aporte{}, mirado: map[string]int64{}, cache: map[string]*lista{}}
+	a := &Almacen{dir: dir, tabla: t, ahora: ahora, cerrojo: c, J: map[int64]*Jugador{}, nicks: map[string]int64{}, fichas: map[string]int64{}, cods: map[string]int64{}, Ap: map[string]*Aporte{}, Gustan: map[string]bool{}, mirado: map[string]int64{}, cache: map[string]*lista{}}
 	if err := a.lee(); err != nil {
 		if a.diario != nil {
 			a.diario.Close()
@@ -161,6 +173,10 @@ func (a *Almacen) lee() error {
 		}
 		for _, p := range f.Aportes {
 			a.Ap[p.Ref] = p
+		}
+		a.Com, a.sigCom = f.Comentarios, f.SigCom
+		for _, k := range f.Gustan {
+			a.Gustan[k] = true
 		}
 	} else if !os.IsNotExist(err) {
 		return err
@@ -259,6 +275,9 @@ func (a *Almacen) aplica(c *Cambio) {
 		a.Ap[p.Ref] = &p
 		return
 	}
+	if a.aplicaCom(c) {
+		return
+	}
 	j := a.J[c.J]
 	if j == nil {
 		return
@@ -305,6 +324,7 @@ func (a *Almacen) aplica(c *Cambio) {
 		}
 	case "borra":
 		a.saca(j)
+		a.olvida(c.J, c.Uid)
 		for r, o := range a.Ap { // sus aportes quedan en las cuentas, pero sin dueño
 			if o.Dueno == deJugador(c.J) {
 				p := *o
@@ -399,6 +419,11 @@ func (a *Almacen) enJSON() ([]byte, error) {
 		f.Aportes = append(f.Aportes, p)
 	}
 	sort.Slice(f.Aportes, func(i, k int) bool { return f.Aportes[i].Ref < f.Aportes[k].Ref })
+	f.Comentarios, f.SigCom = a.Com, a.sigCom
+	for k := range a.Gustan {
+		f.Gustan = append(f.Gustan, k)
+	}
+	sort.Strings(f.Gustan)
 	return json.Marshal(&f)
 }
 
@@ -423,7 +448,7 @@ func (a *Almacen) fotografia() error {
 	return a.diario.Sync()
 }
 
-// limpiaViejos libera los nicks que en 60 dias no hicieron ni un punto ni un aporte, y olvida los intentos de pago que nunca pasaron.
+// limpiaViejos libera los nicks que en 60 dias no hicieron ni un punto ni un aporte ni tienen comentarios, y olvida los intentos de pago que nunca pasaron.
 func (a *Almacen) limpiaViejos() {
 	lim := a.hora() - diasSinPuntos*24*3600_000
 	con := map[string]bool{}
@@ -435,9 +460,13 @@ func (a *Almacen) limpiaViejos() {
 		}
 		con[p.Dueno] = true
 	}
+	for _, c := range a.Com {
+		con[deJugador(c.J)] = true
+	}
 	for _, j := range a.J {
 		if j.Total == 0 && j.Ult < lim && !j.Oculto && !con[deJugador(j.ID)] {
 			a.saca(j)
+			a.olvida(j.ID, "")
 			a.ver++
 		}
 	}
@@ -610,13 +639,14 @@ func (a *Almacen) cambiaNick(id int64, nick string) error {
 	return a.anota(&Cambio{Op: "nick", T: t, J: id, Nick: nick})
 }
 
-func (a *Almacen) borra(id int64) error {
+// borra a un jugador con todo lo suyo. anon es la clave de su navegador (su me gusta de antes de tener nick), si se sabe.
+func (a *Almacen) borra(id int64, anon string) error {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	if a.J[id] == nil {
 		return errNoEsta
 	}
-	if err := a.anota(&Cambio{Op: "borra", T: a.hora(), J: id}); err != nil {
+	if err := a.anota(&Cambio{Op: "borra", T: a.hora(), J: id, Uid: anon}); err != nil {
 		return err
 	}
 	// que no quede rastro en el diario

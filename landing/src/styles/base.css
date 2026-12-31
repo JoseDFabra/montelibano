@@ -65,4 +65,10 @@ main { flex: 1; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.hoja .teclas { width: 100%; margin-top: 28px; border-collapse: collapse; line-height: 1.35; }
+.teclas caption { padding-bottom: 6px; text-align: left; font: 700 1.3rem/1.2 var(--letra); color: var(--crema); }
+.teclas th { padding: 6px 0; text-align: left; font-size: .95rem; color: var(--suave); }
+.teclas td { padding: 9px 0; border-top: 1px solid var(--linea); }
+.teclas :is(th, td):last-child { width: 48%; padding-left: 16px; }
+.teclas kbd { display: inline-block; padding: 1px 9px 2px; border-radius: 6px; background: var(--claro); color: var(--fondo); font: 700 .95rem/1.5 var(--texto); }
 .hoja .acciones { display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: center; margin: 32px auto; }

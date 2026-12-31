@@ -43,6 +43,28 @@ El token va en `Authorization: Bearer <ficha>`. Los POST llevan `Content-Type: a
 
 `motivo` de un punto que no se dio: `ritmo` (muy rápido), `dia` (menos de 24 horas), `tope` (tope diario), `falta` (algo va antes), los que se pueden volver a mandar; `revanchas` y `nada`, que no.
 
+## Comentarios y me gusta
+
+Quien tiene nick va con su `Authorization: Bearer <ficha>`. Quien no, manda `X-Quien: <id al azar de 22 a 64 letras y números>`, que inventa el navegador la primera vez y guarda; aquí solo queda su huella (sha256). El juego manda los dos si los tiene, para no contar a nadie dos veces.
+
+| Llamada | Manda | Contesta |
+|---|---|---|
+| `GET /api/comentarios?antes=<id>` | | `{"gusta":12,"di":true,"hay":40,"ahora":1798700000000,"lista":[{"id":7,"n":"Ana","txt":"...","t":1798700000000,"mio":true}],"antes":7}` |
+| `GET /api/comentarios?resumen=1` | | lo mismo con la lista vacía; es lo que se pide para el número |
+| `POST /api/gusta` | `{"si":true}` o `{"si":false}` | `{"gusta":13,"di":true}` |
+| `POST /api/comentario` + token | `{"txt":"Qué bacano"}` | `{"ok":true,"comentario":{...}}` |
+| `POST /api/comentario/{id}/borrar` + token | `{}` | `{"ok":true}`; 404 si no es suyo o ya no está |
+| `POST /api/comentario/{id}/reportar` | `{}` | `{"ok":true}`, también si ya lo había reportado |
+
+- Van de a 30, del más nuevo al más viejo. `antes` en la respuesta solo viene si hay más. `t` y `ahora` en milisegundos.
+- En cada fila, si aplican: `mio`, `reportado` (ya lo reporté) y `revision` (está oculto y solo lo ve quien lo escribió).
+- **`n` y `txt` los escribe la gente: siempre con `textContent`.**
+- El texto: de 2 a 200 letras en un renglón, solo abecedario latino y números normales. No pasan groserías, enlaces, correos, 6 dígitos o más aunque vayan separados (un año suelto no cuenta) ni repetir algo propio. 400 `texto` o 409 `repetido`.
+- Límites: uno por minuto (429 `pronto`, con `seg`) y 10 al día (429 `tope`); borrar no devuelve cupo. Por IP, en memoria: 10 comentarios seguidos y luego uno por minuto; 30 me gusta y luego uno cada 30 segundos; 15 reportes y luego uno por minuto.
+- Con 3 reportes de personas distintas se oculta solo. Desde una misma IP cuenta un solo reporte por comentario al día; los demás contestan `ok` igual.
+- Un nick oculto no puede comentar (403 `oculto`) y sus comentarios no salen. `POST /api/borrar` se lleva también sus comentarios, su me gusta y sus reportes.
+- Se guardan los 5.000 más nuevos.
+
 ## Aportes (Mercado Pago)
 
 Aportar **no da puntos, plata del juego ni ventajas**. Este ranking va aparte del de juego. Montos siempre en pesos enteros, sin centavos.

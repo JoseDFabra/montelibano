@@ -66,7 +66,7 @@ func ejecuta(a *Almacen, orden string, args []string) (string, error) {
 	case "borra":
 		id, err := busca()
 		if err == nil {
-			err = a.borra(id)
+			err = a.borra(id, "")
 		}
 		if err != nil {
 			return "", err
@@ -103,6 +103,29 @@ func ejecuta(a *Almacen, orden string, args []string) (string, error) {
 			return "", err
 		}
 		log.Printf("consola: %s %s", orden, args[0])
+		return "listo\n", nil
+	case "comentarios":
+		return a.listaCom(), nil
+	case "oculta-comentario", "muestra-comentario", "borra-comentario":
+		id, err := strconv.ParseInt(nick, 10, 64)
+		if err != nil {
+			return "", errors.New("falta el número del comentario (sale en: comentarios)")
+		}
+		switch orden {
+		case "oculta-comentario":
+			err = a.estadoCom(id, "dueño")
+		case "muestra-comentario":
+			err = a.estadoCom(id, "")
+		default:
+			err = a.borraCom(id, 0)
+		}
+		if err == errNoEsta {
+			err = fmt.Errorf("no hay ningún comentario %d", id)
+		}
+		if err != nil {
+			return "", err
+		}
+		log.Printf("consola: %s %d", orden, id)
 		return "listo\n", nil
 	case "respaldo":
 		r, err := a.respaldo()
@@ -144,6 +167,10 @@ const uso = `uso: montelibano admin [-datos carpeta] <orden>
   aporte "<nombre>" <monto> ["nota"]   anota uno que llegó por la llave Bre-B ("anonimo" = sin nombre)
   quita-aporte <referencia> ["por qué"]   quita uno anotado a mano (queda en la bitácora)
   anonima-aporte <referencia>   le quita el nombre a un aporte
+  comentarios           primero los que hay que revisar, y luego los 100 más nuevos
+  oculta-comentario <id>   nadie lo ve, salvo quien lo escribió
+  muestra-comentario <id>  lo vuelve a mostrar, y los reportes ya no lo ocultan
+  borra-comentario <id>    lo borra del todo
   respaldo [ruta|-]     copia en caliente. Sin ruta: en datos/respaldo (deja 3). Con "-": por la salida
   restaura <archivo>    vuelve a una copia (con el servicio apagado)
 `
@@ -158,8 +185,8 @@ func consola(args []string) int {
 	}
 	orden, args := f.Arg(0), f.Args()[1:]
 	resto := strings.Join(args, " ")
-	pide := map[string]bool{"oculta": true, "muestra": true, "borra": true, "restaura": true, "aporte": true, "quita-aporte": true, "anonima-aporte": true}[orden]
-	if !pide && orden != "lista" && orden != "aportes" && orden != "respaldo" || pide && resto == "" {
+	pide := map[string]bool{"oculta": true, "muestra": true, "borra": true, "restaura": true, "aporte": true, "quita-aporte": true, "anonima-aporte": true, "oculta-comentario": true, "muestra-comentario": true, "borra-comentario": true}[orden]
+	if !pide && orden != "lista" && orden != "aportes" && orden != "comentarios" && orden != "respaldo" || pide && resto == "" {
 		fmt.Fprint(os.Stderr, uso)
 		return 2
 	}

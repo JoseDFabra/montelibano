@@ -1,0 +1,91 @@
+---
+import Hoja from '../layouts/Hoja.astro';
+/* Las mismas teclas de fuente/src/95-pausa.js (PAB_C). Si cambia una, cambia la otra. */
+const compu = [
+  ['A pie', [
+    ['Caminar', 'W A S D o flechas'], ['Mirar', 'Mouse'], ['Correr', 'Shift'], ['Saltar', 'Espacio'], ['Golpear', 'Clic o F'],
+    ['Usar, hablar o subirte a algo', 'E'], ['Dejar la misión', 'X'],
+  ]],
+  ['En moto o carro', [
+    ['Acelerar', 'W'], ['Frenar y dar reversa', 'S'], ['Girar', 'A D'], ['Mirar a los lados', '← →'], ['Picar la moto', '↓ a toques'],
+    ['Mirar atrás en carro', '↓'], ['Pito', 'H'], ['Sirena, en turno de patrulla o ambulancia', 'C'], ['Bajarte', 'E'],
+  ]],
+  ['En la avioneta', [
+    ['Volar', 'Flechas o mouse'], ['Potencia', 'W S'], ['Timón', 'A D'], ['Freno en tierra', 'Espacio'], ['Ayuda del instructor', 'G'],
+    ['Invertir arriba y abajo', 'I'], ['Cambiar la vista', 'C'], ['Bajarte, ya parado', 'E'],
+  ]],
+  ['En cualquier momento', [
+    ['Mapa', 'M'], ['Misiones', 'N'], ['Cámara cerca, normal o lejos', 'C'], ['Vista limpia, sin nada encima', 'V'], ['Pausa', 'Esc o P'],
+  ]],
+];
+const celu = [
+  ['A pie', [
+    ['Caminar', 'La palanca de la izquierda'], ['Mirar', 'Arrastra el dedo por la pantalla'], ['Correr', 'Mantén Correr'], ['Saltar', 'Saltar'],
+    ['Golpear', 'Golpear'], ['Hablar o subirte', 'El botón que se prende'],
+  ]],
+  ['En moto o carro', [
+    ['Girar', 'La palanca'], ['Acelerar', 'Mantén Acelera'], ['Frenar', 'Mantén Frenar'], ['Dar reversa', 'Ya parado, Retroceder'], ['Pito', 'Pito'], ['Bajarte', 'Bajar'],
+  ]],
+  ['En la avioneta', [
+    ['Volar', 'La palanca'], ['Potencia', 'La barra de potencia'], ['Freno en tierra', 'Freno'], ['Que el instructor te ayude', 'Ayuda'], ['Bajarte, ya parado', 'Bajarme'],
+  ]],
+  ['En cualquier momento', [
+    ['Mapa', 'Toca el mapa pequeño'], ['Misiones y ajustes', 'Pausa'], ['Cámara y vista limpia', 'Pausa, Gráficas y hora'],
+  ]],
+];
+---
+<Hoja titulo="Cómo jugar | Montelíbano a toda" nombre="Cómo jugar" descripcion="Las teclas del computador, los controles del celular y unos trucos para arrancar en Montelíbano a toda.">
+  <p>Entras, escoges a Juan o a Juana y ya estás en el pueblo. No hay afán: camina, súbete a una moto y haz favores solo si quieres.</p>
+  <p><a href="/jugar/">Jugar ahora</a></p>
+
+  <h2>En el computador</h2>
+  <p>Haz clic en el juego para que el mouse mueva la mirada.</p>
+  {compu.map(([n, L]) => (
+    <table class="teclas">
+      <caption>{n}</caption>
+      <thead><tr><th scope="col">Qué hace</th><th scope="col">Tecla</th></tr></thead>
+      <tbody>{L.map(([a, k]) => <tr><td>{a}</td><td><kbd>{k}</kbd></td></tr>)}</tbody>
+    </table>
+  ))}
+
+  <h2>En el celular</h2>
+  <p>Ponlo acostado, que así se ve más pueblo.</p>
+  {celu.map(([n, L]) => (
+    <table class="teclas">
+      <caption>{n}</caption>
+      <thead><tr><th scope="col">Qué hace</th><th scope="col">Dónde</th></tr></thead>
+      <tbody>{L.map(([a, k]) => <tr><td>{a}</td><td>{k}</td></tr>)}</tbody>
+    </table>
+  ))}
+
+  <h2>Para moverte</h2>
+  <ul>
+    <li>Arrímate a una moto o a un carro y súbete. Si es de otro y te ven, te buscan.</li>
+    <li>Abre el mapa y toca un sitio: te traza la ruta por las calles.</li>
+    <li>En Pausa, Misiones, puedes escoger algo y salir de una para allá.</li>
+  </ul>
+
+  <h2>Si te busca la policía</h2>
+  <ul>
+    <li>Las estrellas van de una a cinco. Suben si golpeas, atropellas o te llevas lo ajeno, y mientras más tengas, más motos salen a buscarte.</li>
+    <li>Para perderlas, aléjate de todas las motos. Cuando las estrellas parpadean vas bien: aguanta unos segundos más.</li>
+    <li>Si te cogen, pagas hasta $5.000 de la plata del juego y se cae la misión que lleves.</li>
+  </ul>
+
+  <h2>Trucos</h2>
+  <ul>
+    <li>Para ganar plata hay favores, trabajos y carreras. En Pausa, Misiones, dice cuánto paga cada cosa.</li>
+    <li>Cada misión se puede repetir a las 24 horas. Los trabajos y las carreras, cuando quieras.</li>
+    <li>Los corazones vuelven solos con el rato, o comiendo. Si se acaban, despiertas en el hospital y pagas hasta $8.000.</li>
+    <li>El calor sube al sol. Baja en la sombra, o con jugo o agua fría.</li>
+    <li>La partida se guarda sola en el navegador donde juegas. Para pasarla a otro equipo entra a Pausa, Tu partida, Copiar, y allá la pegas.</li>
+  </ul>
+
+  <h2>Si va lento</h2>
+  <ul>
+    <li>En Pausa, Gráficas y hora, escoge Baja.</li>
+    <li>Cierra las otras pestañas y aplicaciones.</li>
+    <li>Conecta el cargador: muchos equipos bajan la fuerza para ahorrar batería.</li>
+    <li>Usa Chrome o Safari al día.</li>
+  </ul>
+</Hoja>

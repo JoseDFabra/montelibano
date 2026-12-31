@@ -6,7 +6,7 @@ const CTRL=(()=>{
  const IC={Subir:'moto','Cartón':'carton',Jugo:'vaso',Hablar:'info',Aceptar:'bien',Usar:'mano',Bajar:'bajar',Golpear:'puno',Correr:'correr',Acelera:'gas',Frenar:'freno',Retroceder:'atras',Saltar:'gas',Pito:'pito'};
  /* las ayudas de teclado se esconden solas a los 12 s; vuelven al cambiar de modo o al salir de la pausa */
  const muestra=()=>{const t=$('teclas');if(!t)return;t.classList.remove('fuera');clearTimeout(tT);tT=setTimeout(()=>t.classList.add('fuera'),12000)};
- const c={x:0,y:0,gas:0,freno:0,correr:0,mirarX:0,mirarY:0,get activo(){return vivo},set activo(v){if(v&&!vivo)muestra();vivo=v},get pc(){return pc},rev:false,rn:0,/* detenido o en reversa: el freno pasa a Retroceder (lo pone maneja) */get lock(){return lock},
+ const c={zoom:1,/* cerca, normal o lejos: 95-pausa.js. Dentro de un local no cuenta */x:0,y:0,gas:0,freno:0,correr:0,mirarX:0,mirarY:0,get activo(){return vivo},set activo(v){if(v&&!vivo)muestra();vivo=v},get pc(){return pc},rev:false,rn:0,/* detenido o en reversa: el freno pasa a Retroceder (lo pone maneja) */get lock(){return lock},
   on(e,f){(F[e]=F[e]||[]).push(f)},lee(){const x=c.mirarX,y=c.mirarY;c.mirarX=c.mirarY=0;return[x,y]},
   suelta(){suelto=performance.now();if(document.pointerLockElement){adrede=1;document.exitPointerLock()}limpia()},captura(){pideLock()}};
  const emite=(e,...a)=>{if(c.activo||e==='pausa')(F[e]||[]).forEach(f=>f(...a))};
@@ -19,7 +19,7 @@ const CTRL=(()=>{
  c.ayudas=(p,a='Usar')=>{const fr=p?'Correr':c.rev?'Retroceder':'Frenar',s=[p,a,pc,lock,fr,c.moto].join();if(s===ult)return;ult=s;if(!p&&c.rev&&c.rn<3){c.rn++;muestra()}if(p!==pie){pie=p;B.gas=B.fre=0;junta();muestra()}accion=a;
   const pon1=(i,t)=>{const e=$(i);if(!e)return;const q=e.lastElementChild;if(q.textContent!==t){q.textContent=t;e.querySelector('use').setAttribute('href','#i-'+(IC[t]||'mano'))}};pon1('gas',p?'Golpear':'Acelera');pon1('fre',fr);pon1('baj',p?a:'Bajar');pon1('pit',p?'Saltar':'Pito');
   const ya=p&&a!=='Usar';$('baj').classList.toggle('ya',ya);$('baj').classList.toggle('nada',p&&!ya);const x=$('ctx');x.hidden=!(pc&&ya);x.lastElementChild.textContent=a;
-  for(const t of[$('teclas'),$('teclas2')])if(t&&pc){t.textContent='';for(const[k,v]of p?[['W A S D','Caminar'],['Shift','Correr'],['Espacio','Saltar'],['Clic','Golpear'],['E',a],['M','Mapa'],['Esc','Pausa']]:[['W','Acelera'],['S',fr],['A D','Girar'],['← →','Mirar'],['↓',c.moto?'Picarla':'Atrás'],['E','Bajar'],['H','Pito']]){const e=document.createElement('span'),b=document.createElement('kbd');b.textContent=k;e.append(b,v);t.append(e)}}};
+  for(const t of[$('teclas')])if(t&&pc){t.textContent='';for(const[k,v]of p?[['W A S D','Caminar'],['Shift','Correr'],['Espacio','Saltar'],['Clic','Golpear'],['E',a],['M','Mapa'],['C','Cámara'],['V','Vista limpia'],['Esc','Pausa']]:[['W','Acelera'],['S',fr],['A D','Girar'],['← →','Mirar'],['↓',c.moto?'Picarla':'Atrás'],['E','Bajar'],['H','Pito'],['C','Cámara']]){const e=document.createElement('span'),b=document.createElement('kbd');b.textContent=k;e.append(b,v);t.append(e)}}};
  const lienzo=()=>$('c');
  function pideLock(){const e=lienzo();if(noLock||lock||!pc||!e.requestPointerLock)return;try{const r=e.requestPointerLock();if(r&&r.catch)r.catch(niega)}catch(_){niega()}}
  /* un rechazo pasajero (sin gesto, o justo despues de Esc) no apaga la captura para siempre */

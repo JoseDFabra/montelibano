@@ -3,7 +3,7 @@ import Hoja from '../layouts/Hoja.astro';
 import { CORREO, CORREO_DATOS, LLAVE_NOMBRE } from '../datos.js';
 ---
 <Hoja titulo="Privacidad | Montelíbano a toda" nombre="Privacidad" descripcion="Qué guarda y qué no guarda el juego Montelíbano a toda, y cómo borrar tus datos.">
-  <p>Guardamos lo mínimo para que el ranking funcione. Puedes jugar sin entrar al ranking, y entonces no guardamos tu nick ni tus puntos.</p>
+  <p>Guardamos lo mínimo para que el ranking y los comentarios funcionen. Puedes jugar sin entrar al ranking, y entonces no guardamos tu nick ni tus puntos.</p>
 
   <h2>Qué se guarda si entras al ranking</h2>
   <ul>
@@ -13,11 +13,19 @@ import { CORREO, CORREO_DATOS, LLAVE_NOMBRE } from '../datos.js';
   </ul>
   <p>El nick y los puntos son públicos.</p>
 
+  <h2>Si comentas o das me gusta</h2>
+  <ul>
+    <li>De un comentario se guardan el texto, tu nick y la fecha. Los tres los ve todo el mundo.</li>
+    <li>El me gusta es anónimo. Si no tienes nick, tu navegador inventa un código al azar para no contarte dos veces, y en el servidor solo queda su huella. Si tienes nick, queda unido a él, pero no se publica.</li>
+    <li>Si reportas un comentario, se guarda que ya lo reportaste, con tu nick o con ese mismo código. No se le dice a nadie.</li>
+  </ul>
+  <p>Puedes quitar tu me gusta cuando quieras y borrar cada comentario tuyo desde Comentarios. Se guardan los 5.000 comentarios más nuevos; los más viejos se borran solos.</p>
+
   <h2>Tu dirección de internet (IP)</h2>
-  <p>El servidor del juego la usa un rato, solo en memoria, para frenar abusos. No la guarda con tu nick ni en el ranking.</p>
+  <p>El servidor del juego la usa un rato, solo en memoria, para frenar abusos. No la guarda con tu nick, ni en el ranking, ni con tus comentarios.</p>
 
   <h2>Qué queda en tu equipo</h2>
-  <p>El avance de tu partida se guarda en tu propio navegador. Si entras al ranking, ahí quedan también tu nick y tu código. Si borras los datos del navegador, todo eso se borra de ese equipo.</p>
+  <p>El avance de tu partida se guarda en tu propio navegador. Si entras al ranking, ahí quedan también tu nick y tu código. Si das me gusta o reportas sin nick, queda el código al azar. Si borras los datos del navegador, todo eso se borra de ese equipo.</p>
 
   <h2>Qué no se pide ni se usa</h2>
   <ul>
@@ -27,7 +35,7 @@ import { CORREO, CORREO_DATOS, LLAVE_NOMBRE } from '../datos.js';
   </ul>
 
   <h2>Cómo borrar tus datos</h2>
-  <p>Desde el juego, en Misiones, Ranking, o escribiendo a <a href={CORREO_DATOS}>{CORREO}</a> con tu nick. Se borran tu nick, tu código y tus puntos. En las copias de seguridad pueden durar un tiempo más, hasta que se reemplazan por copias nuevas.</p>
+  <p>Desde el juego, en Misiones, Ranking, o escribiendo a <a href={CORREO_DATOS}>{CORREO}</a> con tu nick. Se borran tu nick, tu código, tus puntos, tus comentarios y tu me gusta. En las copias de seguridad pueden durar un tiempo más, hasta que se reemplazan por copias nuevas.</p>
 
   <h2>Si haces un aporte</h2>
   <p>Si pagas en línea, lo haces en la página de Mercado Pago. Les pasamos el correo que escribiste, porque lo exigen. Los datos del pago se los das a ellos y los manejan con su propia política.</p>

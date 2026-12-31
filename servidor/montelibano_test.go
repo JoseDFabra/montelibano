@@ -401,7 +401,7 @@ func TestRespaldo(t *testing.T) {
 	if restaura(d, guardada) == nil {
 		t.Fatal("restauró con el servidor encendido")
 	}
-	a.borra(id)
+	a.borra(id, "")
 	for _, n := range []string{"estado.json", "diario.log"} {
 		if b, _ := os.ReadFile(filepath.Join(d, n)); bytes.Contains(b, []byte("Ana")) {
 			t.Fatal("quedó rastro en", n)

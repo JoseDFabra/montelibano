@@ -37,7 +37,7 @@ const UI=(()=>{
   $('reloj').classList.toggle('poco',!!act&&!!act.m.tope&&act.t>act.m.tope)}
  requestAnimationFrame(ciclo);
  /* pausa: foco adentro, marcador inerte */
- new MutationObserver(()=>{const a=!$('ajp').hidden;$('hud').inert=a;if(a){$('teclas2').hidden=!CTRL.pc;$('vol').focus({preventScroll:true})}}).observe($('ajp'),{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(()=>{const a=!$('ajp').hidden;$('hud').inert=a;if(a){$('vol').focus({preventScroll:true})}}).observe($('ajp'),{attributes:true,attributeFilter:['hidden']});
  /* volumen de voces: se lee en $('volv').value (0 a 1) */
  const vv=$('volv'),pi=()=>{vv.style.setProperty('--n',vv.value);$('volvt').textContent=Math.round(vv.value*100)+'%'};{const q=LS('mtlvv');if(q!==null&&q!==undefined&&q!==''&&isFinite(q))vv.value=q}pi();vv.addEventListener('input',()=>{pi();LS('mtlvv',vv.value)});
  /* girado, el control nativo no sigue el dedo: se arrastra a mano */
