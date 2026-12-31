@@ -1,6 +1,6 @@
 import { aportes, nuevoAporte, pinta, pesos, lee, guarda } from './api.js';
 
-const forma = document.getElementById('wompi');
+const forma = document.getElementById('enlinea');
 const seccion = document.getElementById('apoyan');
 const uno = (s) => forma.querySelector(s);
 
@@ -27,7 +27,7 @@ function juego() {
 function prende(d) {
   const otro = document.getElementById('monto-otro');
   const nombre = document.getElementById('nombre-lista');
-  const error = document.getElementById('wompi-error');
+  const error = document.getElementById('enlinea-error');
   const boton = uno('button');
   const cuenta = juego();
   otro.min = d.min;
@@ -64,13 +64,13 @@ function prende(d) {
     }
     const salir = uno('[name=salir]:checked').value;
     boton.disabled = true;
-    boton.textContent = 'Abriendo Wompi…';
+    boton.textContent = 'Abriendo Mercado Pago…';
     try {
       const r = await nuevoAporte(
-        { monto, mostrar: salir === 'anonimo' ? 'anonimo' : 'nick', nombre: salir === 'nombre' ? nombre.value.trim() : '', aportante: lee('mtlap'), mayor: uno('[name=mayor]').checked },
+        { monto, mostrar: salir === 'anonimo' ? 'anonimo' : 'nick', nombre: salir === 'nombre' ? nombre.value.trim() : '', aportante: lee('mtlap'), mayor: uno('[name=mayor]').checked, correo: document.getElementById('correo-pago').value.trim() },
         salir === 'nick' ? cuenta.ficha : '',
       );
-      if (new URL(r.url).origin !== 'https://checkout.wompi.co') throw new Error('dirección inesperada');
+      if (!/^https:\/\/([a-z0-9-]+\.)*mercadopago\.com\.co\//.test(r.url)) throw new Error('dirección inesperada');
       guarda('mtlap', r.aportante);
       guarda('mtlapref', r.referencia);
       location.assign(r.url);
@@ -90,7 +90,7 @@ function prende(d) {
     boton.disabled = false;
     boton.textContent = 'Aportar';
   };
-  addEventListener('pageshow', vuelve); // si vuelve atrás desde Wompi
+  addEventListener('pageshow', vuelve); // si vuelve atrás desde Mercado Pago
   forma.hidden = false;
 }
 

@@ -25,7 +25,7 @@ const (
 // Aporte: lo unico que se guarda de quien aporta. Dueno: "j:<numero>" jugador, "n:<hash>" navegador, "m:<nombre>" anotado a mano, "" anonimo.
 type Aporte struct {
 	Ref    string `json:"ref"`
-	Tx     string `json:"tx,omitempty"`
+	Tx     string `json:"tx,omitempty"` // la orden en Mercado Pago
 	Monto  int64  `json:"monto"`
 	Estado string `json:"estado"` // pendiente, rechazado, aprobado, anulado, vencido, revision, quitado
 	Creado int64  `json:"creado"`
@@ -50,6 +50,7 @@ func nuevaRef() string {
 }
 
 var esRef = regexp.MustCompile(`^MTL-[0-9A-Z]{20}$`)
+var esCorreo = regexp.MustCompile(`^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$`)
 var esTx = regexp.MustCompile(`^[A-Za-z0-9_-]{5,80}$`)
 
 /* ---- en el almacen ---- */
@@ -74,6 +75,22 @@ func (a *Almacen) creaAporte(monto int64, nombre, dueno string) (Aporte, error) 
 	return p, a.ponAporte(p)
 }
 
+// ligaOrden guarda la orden que Mercado Pago creo para este aporte; sin orden (no se pudo crear), el aporte se cierra.
+func (a *Almacen) ligaOrden(ref, orden string) error {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	o := a.Ap[ref]
+	if o == nil {
+		return errNoEsta
+	}
+	p := *o
+	p.Tx = orden
+	if orden == "" {
+		p.Estado, p.Cambio = "vencido", a.hora()
+	}
+	return a.ponAporte(p)
+}
+
 func (a *Almacen) aporte(ref string) (Aporte, bool) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
@@ -84,7 +101,7 @@ func (a *Almacen) aporte(ref string) (Aporte, bool) {
 	return *p, true
 }
 
-// resuelve aplica lo que dijo Wompi. Se puede llamar las veces que sea: solo escribe cuando algo cambia.
+// resuelve aplica lo que dijo Mercado Pago. Se puede llamar las veces que sea: solo escribe cuando algo cambia.
 func (a *Almacen) resuelve(ref string, L []Tx) error {
 	a.mu.Lock()
 	defer a.mu.Unlock()
@@ -103,7 +120,7 @@ func (a *Almacen) resuelve(ref string, L []Tx) error {
 	if p.Estado == "aprobado" {
 		for _, x := range L {
 			if x.ID == p.Tx && x.Ref == ref && (x.Estado == "VOIDED" || x.Estado == "DECLINED" || x.Estado == "ERROR") {
-				log.Printf("aporte %s: Wompi lo devolvió (%s), se descuenta", ref, x.Estado)
+				log.Printf("aporte %s: Mercado Pago lo devolvió (%s), se descuenta", ref, x.Estado)
 				return pasa("anulado")
 			}
 		}
@@ -114,12 +131,11 @@ func (a *Almacen) resuelve(ref string, L []Tx) error {
 	}
 	mal, viva := false, false
 	for _, x := range L {
-		if x.Ref != ref { // de otro pago: no dice nada de este
+		if x.Ref != ref || x.ID != p.Tx { // de otro pago: no dice nada de este
 			continue
 		}
 		switch x.Estado {
 		case "APPROVED":
-			p.Tx = x.ID
 			if x.Cent != p.Monto*100 || x.Moneda != "COP" || !esTx.MatchString(x.ID) {
 				log.Printf("OJO: aporte %s: el monto o la moneda aprobados no son los pedidos; no se cuenta", ref)
 				return pasa("revision")
@@ -142,9 +158,9 @@ func (a *Almacen) resuelve(ref string, L []Tx) error {
 	return nil
 }
 
-// cadaCuanto se le pregunta a Wompi por un aporte, segun su edad. 0 = ya no.
+// cadaCuanto se le pregunta a Mercado Pago por un aporte, segun su edad. 0 = ya no.
 func (p *Aporte) cadaCuanto(t int64) time.Duration {
-	if p.Manual {
+	if p.Manual || p.Tx == "" && p.Estado == "aprobado" {
 		return 0
 	}
 	if p.Estado == "aprobado" {
@@ -317,6 +333,7 @@ func (p *API) hAporte(w http.ResponseWriter, r *http.Request) {
 		Mostrar   string
 		Aportante string
 		Mayor     bool
+		Correo    string // solo pasa a Mercado Pago; no se guarda ni se registra
 	}
 	if !lee(w, r, &q) {
 		return
@@ -331,6 +348,11 @@ func (p *API) hAporte(w http.ResponseWriter, r *http.Request) {
 	}
 	if !q.Mayor {
 		falla(w, 400, "mayor", "Para aportar debes ser mayor de edad")
+		return
+	}
+	q.Correo = strings.TrimSpace(q.Correo)
+	if len(q.Correo) > 120 || !esCorreo.MatchString(q.Correo) {
+		falla(w, 400, "correo", "Escribe un correo válido")
 		return
 	}
 	id := p.quien(r)
@@ -382,8 +404,19 @@ func (p *API) hAporte(w http.ResponseWriter, r *http.Request) {
 		p.mal(w, err)
 		return
 	}
+	c, fin := context.WithTimeout(r.Context(), 9*time.Second)
+	orden, dir, err := p.w.crea(c, x.Ref, x.Monto, q.Correo)
+	fin()
+	if e := p.a.ligaOrden(x.Ref, orden); e != nil && err == nil {
+		p.mal(w, e)
+		return
+	}
+	if err != nil {
+		falla(w, 502, "pago", "No se pudo abrir el pago. No se te cobró nada. Prueba en un rato")
+		return
+	}
 	v := time.UnixMilli(x.Creado).Add(venceEn)
-	contesta(w, 200, map[string]any{"referencia": x.Ref, "url": p.w.enlace(x.Ref, x.Monto, v), "vence": isoUTC(v), "aportante": q.Aportante})
+	contesta(w, 200, map[string]any{"referencia": x.Ref, "url": dir, "vence": isoUTC(v), "aportante": q.Aportante})
 }
 
 func (p *API) hVeAporte(w http.ResponseWriter, r *http.Request) {
@@ -395,10 +428,10 @@ func (p *API) hVeAporte(w http.ResponseWriter, r *http.Request) {
 	}
 	seg := 0
 	if x.espera() && p.w != nil {
-		// como mucho una pregunta a Wompi cada 3 segundos por aporte, asi abran la pagina mil veces
+		// como mucho una pregunta a Mercado Pago cada 3 segundos por aporte, asi abran la pagina mil veces
 		if ok, _ := p.mira.pasa(ref); ok {
 			c, fin := context.WithTimeout(r.Context(), 9*time.Second)
-			p.consulta(c, x, r.URL.Query().Get("id"))
+			p.consulta(c, x)
 			fin()
 			x, _ = p.a.aporte(ref)
 		}
@@ -416,40 +449,27 @@ func (p *API) hVeAporte(w http.ResponseWriter, r *http.Request) {
 	contesta(w, 200, map[string]any{"referencia": ref, "estado": x.Estado, "monto": x.Monto, "nombre": n, "seg": seg})
 }
 
-// consulta le pregunta a Wompi por un aporte y guarda lo que diga. id (el que trae la pagina) es solo una pista:
-// lo que se encuentre tiene que traer la referencia exacta.
-func (p *API) consulta(c context.Context, x Aporte, id string) error {
+// consulta le pregunta a Mercado Pago por la orden del aporte y guarda lo que diga.
+func (p *API) consulta(c context.Context, x Aporte) error {
 	var L []Tx
-	var err error
-	if x.Estado == "aprobado" {
-		L, err = p.w.porID(c, x.Tx)
-	} else {
-		L, err = p.w.porRef(c, x.Ref)
-		aprobada := false
-		for _, t := range L {
-			aprobada = aprobada || t.Ref == x.Ref && t.Estado == "APPROVED"
+	if x.Tx != "" {
+		var err error
+		if L, err = p.w.mira(c, x.Tx); err != nil {
+			return err
 		}
-		if !aprobada && esTx.MatchString(id) {
-			if M, e := p.w.porID(c, id); e == nil {
-				L, err = append(M, L...), nil
-			}
-		}
-	}
-	if err != nil {
-		return err
 	}
 	p.a.marcaMirado(x.Ref)
 	return p.a.resuelve(x.Ref, L)
 }
 
-// repasa una tanda. Devuelve error si Wompi no contesta, para no insistir.
+// repasa una tanda. Devuelve error si Mercado Pago no contesta, para no insistir.
 func (p *API) repasa(c context.Context) error {
 	if p.w == nil {
 		return nil
 	}
 	for _, x := range p.a.tocaMirar(10) {
 		t, fin := context.WithTimeout(c, 10*time.Second)
-		err := p.consulta(t, x, "")
+		err := p.consulta(t, x)
 		fin()
 		if err != nil {
 			return err
@@ -469,12 +489,12 @@ func (p *API) repasaSiempre(c context.Context) {
 		if err := p.repasa(c); err != nil && c.Err() == nil {
 			e = min(e*2, 10*time.Minute)
 			if !mudo {
-				log.Print("OJO: Wompi no contesta; los aportes pendientes se miran después")
+				log.Print("OJO: Mercado Pago no contesta; los aportes pendientes se miran después")
 			}
 			mudo = true
 		} else {
 			if mudo {
-				log.Print("Wompi volvió a contestar")
+				log.Print("Mercado Pago volvió a contestar")
 			}
 			e, mudo = 15*time.Second, false
 		}
@@ -515,7 +535,7 @@ func (a *Almacen) quitaAporte(ref, nota string) error {
 		return errors.New("no hay ningún aporte con esa referencia")
 	}
 	if !o.Manual {
-		return errors.New("ese llegó por Wompi y no se puede quitar a mano; si se devuelve en Wompi, se descuenta solo. Para esconder el nombre: anonima-aporte")
+		return errors.New("ese llegó por Mercado Pago y no se puede quitar a mano; si se devuelve en Mercado Pago, se descuenta solo. Para esconder el nombre: anonima-aporte")
 	}
 	if o.Estado != "aprobado" {
 		return errors.New("ese ya estaba quitado")
@@ -559,7 +579,7 @@ func (a *Almacen) listaAportes() string {
 	}
 	fmt.Fprintf(&b, "%d aportes aprobados, %d pesos\n", n, tot)
 	for _, p := range L {
-		q, por := p.Nombre, "Wompi"
+		q, por := p.Nombre, "Mercado Pago"
 		if x, ok := strings.CutPrefix(p.Dueno, "j:"); ok {
 			id, _ := strconv.ParseInt(x, 10, 64)
 			if j := a.J[id]; j != nil {
@@ -572,7 +592,7 @@ func (a *Almacen) listaAportes() string {
 		if p.Manual {
 			por = "a mano"
 		}
-		fmt.Fprintf(&b, "%s  %s  %-9s %9d  %-14s %-6s %s\n", hoy(p.Creado), p.Ref, p.Estado, p.Monto, q, por, p.Nota)
+		fmt.Fprintf(&b, "%s  %s  %-9s %9d  %-14s %-12s %s\n", hoy(p.Creado), p.Ref, p.Estado, p.Monto, q, por, p.Nota)
 	}
 	return b.String()
 }

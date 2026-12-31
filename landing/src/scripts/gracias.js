@@ -5,7 +5,6 @@ const texto = document.getElementById('estado-texto');
 const otra = document.getElementById('otra-vez');
 
 const ref = /MTL-[0-9A-Z]{20}/.exec(location.search)?.[0] || /^MTL-[0-9A-Z]{20}$/.exec(lee('mtlapref'))?.[0];
-const id = /[?&]id=([\w-]+)/.exec(location.search)?.[1];
 
 const di = (t, p, reintenta = false) => {
   titulo.textContent = t;
@@ -25,7 +24,7 @@ const hasta = Date.now() + 120000;
 async function pregunta() {
   let espera = 5;
   try {
-    const a = await verAporte(ref, id);
+    const a = await verAporte(ref);
     if (Object.hasOwn(ESTADOS, a.estado)) return ESTADOS[a.estado](a);
     if (a.estado !== 'pendiente') throw new Error('estado desconocido');
     espera = Math.min(Math.max(+a.seg || 5, 2), 30);
@@ -39,5 +38,7 @@ async function pregunta() {
   else di('Sigue pendiente', `Todavía no está confirmado. Si pagaste por PSE puede tardar. Apenas se confirme sale en la lista. Tu referencia es ${ref}`);
 }
 
+// Mercado Pago agrega datos del pago a la dirección: aquí no hacen falta y no se dejan a la vista
+if (ref) history.replaceState(null, '', `${location.pathname}?ref=${ref}`);
 if (ref) pregunta();
-else di('No hay un aporte que mostrar', 'Esta página muestra cómo quedó un pago cuando vuelves de Wompi.');
+else di('No hay un aporte que mostrar', 'Esta página muestra cómo quedó un pago cuando vuelves de Mercado Pago.');

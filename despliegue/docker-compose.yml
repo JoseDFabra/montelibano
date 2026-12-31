@@ -17,10 +17,8 @@ services:
     stop_grace_period: 20s
     environment:
       MTL_SITIO: https://${SITE_HOST:?}
-      # del parámetro env-manual de SSM. Vacías o de ambientes distintos: los aportes en línea quedan apagados y lo demás sigue
-      WOMPI_PUBLIC_KEY: ${WOMPI_PUBLIC_KEY:-}
-      WOMPI_PRIVATE_KEY: ${WOMPI_PRIVATE_KEY:-}
-      WOMPI_INTEGRITY_SECRET: ${WOMPI_INTEGRITY_SECRET:-}
+      # del parámetro env-manual de SSM. Vacía: los aportes en línea quedan apagados y lo demás sigue
+      MP_ACCESS_TOKEN: ${MP_ACCESS_TOKEN:-}
     volumes: ["uploads:/datos"]   # el respaldo nocturno guarda los volúmenes *_uploads
 
   web:

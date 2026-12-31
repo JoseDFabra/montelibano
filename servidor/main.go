@@ -93,11 +93,11 @@ func corre(esc, dat string) error {
 		a.cierra()
 		return err
 	}
-	w, no := wompiDelEntorno()
+	w, no := mpDelEntorno()
 	if w == nil {
-		log.Print("aportes por Wompi apagados: ", no)
+		log.Print("aportes por Mercado Pago apagados: ", no)
 	} else {
-		log.Print("aportes por Wompi encendidos")
+		log.Print("aportes por Mercado Pago encendidos")
 	}
 	p := nuevaAPI(a, w)
 	s := &http.Server{Handler: manejador(p), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16 << 10, ErrorLog: log.New(calla{}, "", 0)}

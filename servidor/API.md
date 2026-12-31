@@ -43,7 +43,7 @@ El token va en `Authorization: Bearer <ficha>`. Los POST llevan `Content-Type: a
 
 `motivo` de un punto que no se dio: `ritmo` (muy rápido), `dia` (menos de 24 horas), `tope` (tope diario), `falta` (algo va antes), los que se pueden volver a mandar; `revanchas` y `nada`, que no.
 
-## Aportes (Wompi)
+## Aportes (Mercado Pago)
 
 Aportar **no da puntos, plata del juego ni ventajas**. Este ranking va aparte del de juego. Montos siempre en pesos enteros, sin centavos.
 
@@ -58,7 +58,7 @@ Aportar **no da puntos, plata del juego ni ventajas**. Este ranking va aparte de
 }
 ```
 
-- `activo:false`: el pago por Wompi está apagado (faltan llaves). Esconder el botón de Wompi y dejar la llave Bre-B; la tabla sigue sirviendo.
+- `activo:false`: el pago en línea está apagado (falta la llave). Esconder ese formulario y dejar la llave Bre-B; la tabla sigue sirviendo.
 - `lista`: hasta 20. Los anónimos no salen ahí, pero sí suman en `recaudado` y `aportes`. Vacío: `"lista":[]`, "Todavía no hay aportes. Sé el primero".
 - `desde` solo viene con `que=mes` (mes calendario, hora de Bogotá). Con token, tu fila trae `"yo":true`.
 - `nombre` lo escribe la gente: solo con `textContent`.
@@ -66,10 +66,11 @@ Aportar **no da puntos, plata del juego ni ventajas**. Este ranking va aparte de
 ### `POST /api/aporte`
 
 ```json
-{ "monto": 20000, "mostrar": "nick", "nombre": "Ana", "aportante": "", "mayor": true }
+{ "monto": 20000, "mostrar": "nick", "nombre": "Ana", "aportante": "", "mayor": true, "correo": "ana@example.com" }
 ```
 
 - `monto`: entero entre `min` y `max`. `mayor` debe ser `true` (casilla "Soy mayor de edad"), si no: 400 `mayor`.
+- `correo`: obligatorio, lo exige Mercado Pago. No se guarda. Si está mal: 400 `correo`.
 - `mostrar`: `"nick"` o `"anonimo"`. Con `anonimo` no se manda ni se guarda nombre.
 - Si la persona ya tiene nick del juego, manda `Authorization: Bearer <ficha>` y no hace falta `nombre`: sale con su nick. La landing es del mismo origen, así que puede leerlo:
   `JSON.parse(localStorage.mtlrk||'{}')` trae `ficha` y `nick`. Si contesta 401 `ficha`, repetir sin ese encabezado y pidiendo nombre.
@@ -79,18 +80,18 @@ Aportar **no da puntos, plata del juego ni ventajas**. Este ranking va aparte de
 Contesta 200:
 
 ```json
-{ "referencia": "MTL-7K3MQX0P9TRA4B2C8D1E", "url": "https://checkout.wompi.co/p/?...", "vence": "2026-12-31T05:10:00.000Z", "aportante": "..." }
+{ "referencia": "MTL-7K3MQX0P9TRA4B2C8D1E", "url": "https://www.mercadopago.com.co/checkout/...", "vence": "2026-12-31T05:10:00.000Z", "aportante": "..." }
 ```
 
 Guardar `referencia` en `localStorage` y abrir con `location.assign(url)` (no con un `<form>`: la CSP lo bloquea). Vence en 2 horas.
-Errores: 400 `monto` / `nick` / `mayor` / `json`, 401 `ficha`, 409 `ocupado`, 429 `muchos`, 503 `apagado`. Todos con `txt` listo para mostrar.
+Errores: 400 `monto` / `nick` / `mayor` / `json`, 401 `ficha`, 409 `ocupado`, 429 `muchos`, 502 `pago`, 503 `apagado`. Todos con `txt` listo para mostrar.
 
 ### Página `/gracias` y `GET /api/aporte/{referencia}`
 
-Wompi devuelve a `/gracias?ref=MTL-...` y le agrega `id=<id de Wompi>`. **Volver a esa página no significa que pagó**: hay que preguntarle al servidor.
-Sacar la referencia con `/MTL-[0-9A-Z]{20}/.exec(location.search)`; si no viene, la de `localStorage`. El id con `/[?&]id=([\w-]+)/`.
+Mercado Pago devuelve a `/gracias?ref=MTL-...` y le agrega sus propios datos. **Volver a esa página no significa que pagó**: hay que preguntarle al servidor.
+Sacar la referencia con `/MTL-[0-9A-Z]{20}/.exec(location.search)`; si no viene, la de `localStorage`.
 
-`GET /api/aporte/MTL-...?id=<id de Wompi>` (el `id` es opcional) →
+`GET /api/aporte/MTL-...` →
 
 ```json
 { "referencia": "MTL-...", "estado": "aprobado", "monto": 20000, "nombre": "Ana", "seg": 0 }

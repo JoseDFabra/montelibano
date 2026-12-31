@@ -117,7 +117,7 @@ type Almacen struct {
 	fichas  map[string]int64
 	cods    map[string]int64
 	Ap      map[string]*Aporte
-	mirado  map[string]int64 // cuando se le pregunto a Wompi por ultima vez; no se guarda
+	mirado  map[string]int64 // cuando se le pregunto a Mercado Pago por ultima vez; no se guarda
 	ver     int64
 	cache   map[string]*lista
 }

@@ -9,7 +9,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags=
 
 FROM scratch
 COPY --from=arma /montelibano /montelibano
-# para hablar por https con Wompi
+# para hablar por https con Mercado Pago
 COPY --from=arma /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 # el volumen nuevo hereda este dueño, así el usuario sin permisos puede escribir
 COPY --from=arma --chown=65532:65532 /datos /datos

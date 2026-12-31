@@ -19,12 +19,12 @@ import (
 
 type API struct {
 	a *Almacen
-	w *Wompi // nil: aportes en linea apagados
+	w *MercadoPago // nil: aportes en linea apagados
 	// limites
 	gen, entrar, seguir, seguirTodos, entrarTodos, punto, cambio, aporta, aportaTodos, mira *Limite
 }
 
-func nuevaAPI(a *Almacen, w *Wompi) *API {
+func nuevaAPI(a *Almacen, w *MercadoPago) *API {
 	return &API{a: a, w: w,
 		gen:         nuevoLimite(120, 250*time.Millisecond), // 4 por segundo por IP
 		entrar:      nuevoLimite(15, 4*time.Minute),         // muchos celulares comparten IP: 15 de una y luego uno cada 4 min

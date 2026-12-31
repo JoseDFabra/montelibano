@@ -191,7 +191,7 @@ const datos = {
         </div>
 
         <div class="caminos">
-          <form class="tablero wompi" id="wompi" hidden>
+          <form class="tablero enlinea" id="enlinea" hidden>
             <h3>Aporta con Nequi, PSE o tarjeta</h3>
             <fieldset class="montos">
               <legend>¿Cuánto quieres dar?</legend>
@@ -216,10 +216,15 @@ const datos = {
               <input id="nombre-lista" type="text" minlength="3" maxlength="14" required autocomplete="off" aria-describedby="ayuda-nombre" />
               <small id="ayuda-nombre">De 3 a 14 letras. Lo ve todo el mundo: no pongas tu nombre completo si no quieres.</small>
             </p>
+            <p class="caja">
+              <label for="correo-pago">Tu correo</label>
+              <input id="correo-pago" type="email" maxlength="120" required autocomplete="email" aria-describedby="ayuda-correo" />
+              <small id="ayuda-correo">Lo pide Mercado Pago. Nosotros no lo guardamos.</small>
+            </p>
             <label class="mayor"><input type="checkbox" name="mayor" required /> <span>Soy mayor de edad</span></label>
             <button class="boton" type="submit">Aportar</button>
-            <p id="wompi-error" role="alert"></p>
-            <p class="menudo">Pagas en la página segura de Wompi. En el comprobante puede salir Cocotienda o Fabra Studios.</p>
+            <p id="enlinea-error" role="alert"></p>
+            <p class="menudo">Pagas en la página segura de Mercado Pago. Lo recibe Jose Daniel Fabra Tapias, de Fabra Studios.</p>
           </form>
 
           <div class="tablero breb">

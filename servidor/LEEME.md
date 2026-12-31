@@ -19,7 +19,7 @@ docker exec montelibano-api-1 /montelibano admin borra "Nick feo"
 docker exec montelibano-api-1 /montelibano respaldo - > copia.json.gz  # copia sin apagar nada
 ```
 
-Aportes (los de Bre-B se anotan a mano; los de Wompi entran solos):
+Aportes (los de Bre-B se anotan a mano; los de Mercado Pago entran solos):
 
 ```
 docker exec montelibano-api-1 /montelibano admin aportes
@@ -39,9 +39,9 @@ Si agregas una misión al juego y olvidas ponerla ahí, `go test` falla y te dic
 
 ## Los aportes
 
-Van por Wompi, y son opcionales. Un aporte cuenta solo cuando este servidor le pregunta
-a Wompi y Wompi dice aprobado, con el monto exacto. Si Wompi lo anula, se descuenta solo durante los 30 días siguientes.
-Las tres llaves van en Parameter Store (`/proyectos-personales/montelibano/env-manual`); sin ellas solo se apaga ese botón.
+Van por Mercado Pago, y son opcionales. Un aporte cuenta solo cuando este servidor le pregunta
+por la orden que él mismo creó y Mercado Pago dice acreditado, con el monto completo. Si se devuelve o hay contracargo, se descuenta solo durante los 30 días siguientes.
+La llave (`MP_ACCESS_TOKEN`) va en Parameter Store (`/proyectos-personales/montelibano/env-manual`); sin ella solo se apaga ese botón.
 Aportar no da puntos, plata del juego ni ventajas. Se guarda referencia, monto, estado, fechas y nombre público; ni correo ni medio de pago.
 
 ## Lo que hay que saber

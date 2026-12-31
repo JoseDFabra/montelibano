@@ -3,13 +3,10 @@ package main
 import (
 	"bytes"
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"log"
 	"net/http"
 	"net/http/httptest"
-	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -18,23 +15,24 @@ import (
 	"time"
 )
 
-// Wompi de mentira: contesta lo que la prueba le ponga. Nada de esto sale de la maquina.
+// Mercado Pago de mentira: contesta lo que la prueba le ponga. Nada de esto sale de la maquina.
 type falso struct {
-	mu    sync.Mutex
-	tx    []Tx
-	caido bool
-	n     int
-	s     *httptest.Server
+	mu     sync.Mutex
+	tx     []orden
+	pedido map[string]any // la ultima orden que se pidio crear
+	orden  string         // id para la proxima orden; vacio = ORD-<ref>
+	caido  bool
+	n      int
+	s      *httptest.Server
 }
 
-const llavePriv, llaveInt = "prv_test_SECRETOPRIVADO", "test_integrity_SECRETOINTEGRIDAD"
+const llavePriv = "TEST-SECRETOPRIVADO"
 
 func nuevoFalso(t testing.TB) *falso {
 	f := &falso{}
 	f.s = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		f.mu.Lock()
 		defer f.mu.Unlock()
-		f.n++
 		if f.caido {
 			w.WriteHeader(502)
 			return
@@ -43,39 +41,47 @@ func nuevoFalso(t testing.TB) *falso {
 			w.WriteHeader(401)
 			return
 		}
-		if id, ok := strings.CutPrefix(r.URL.Path, "/v1/transactions/"); ok {
-			for _, x := range f.tx {
-				if x.ID == id {
-					json.NewEncoder(w).Encode(map[string]any{"data": x})
-					return
-				}
+		if r.Method == "POST" && r.URL.Path == "/v1/orders" {
+			f.pedido = nil
+			json.NewDecoder(r.Body).Decode(&f.pedido)
+			ref, _ := f.pedido["external_reference"].(string)
+			if r.Header.Get("X-Idempotency-Key") != ref {
+				w.WriteHeader(400)
+				return
 			}
-			w.WriteHeader(404)
+			id := f.orden
+			if id == "" {
+				id = "ORD-" + ref
+			}
+			w.WriteHeader(201)
+			json.NewEncoder(w).Encode(orden{ID: id, Ref: ref, Estado: "created", Detalle: "created", URL: "https://www.mercadopago.com.co/checkout/v1/redirect?order_id=" + id})
 			return
 		}
-		L := []Tx{}
+		f.n++
+		id := strings.TrimPrefix(r.URL.Path, "/v1/orders/")
 		for _, x := range f.tx {
-			if x.Ref == r.URL.Query().Get("reference") {
-				L = append(L, x)
+			if x.ID == id {
+				json.NewEncoder(w).Encode(x)
+				return
 			}
 		}
-		json.NewEncoder(w).Encode(map[string]any{"data": L})
+		w.WriteHeader(404)
 	}))
 	t.Cleanup(f.s.Close)
 	return f
 }
 
-func (f *falso) pon(L ...Tx) { f.mu.Lock(); f.tx = L; f.mu.Unlock() }
-func (f *falso) cae(v bool)  { f.mu.Lock(); f.caido = v; f.mu.Unlock() }
+func (f *falso) pon(L ...orden) { f.mu.Lock(); f.tx = L; f.mu.Unlock() }
+func (f *falso) cae(v bool)     { f.mu.Lock(); f.caido = v; f.mu.Unlock() }
 
 func (f *falso) env(k string) string {
-	return map[string]string{"WOMPI_PUBLIC_KEY": "pub_test_abc", "WOMPI_PRIVATE_KEY": llavePriv, "WOMPI_INTEGRITY_SECRET": llaveInt, "MTL_SITIO": "https://montelibano.fabrastudios.com", "MTL_WOMPI_FALSO": f.s.URL}[k]
+	return map[string]string{"MP_ACCESS_TOKEN": llavePriv, "MTL_SITIO": "https://montelibano.fabrastudios.com", "MTL_MP_FALSO": f.s.URL}[k]
 }
 
 func levantaW(t *testing.T) (*sitio, *API, *reloj, *falso) {
 	a, r, _ := nuevo(t)
 	f := nuevoFalso(t)
-	w, no := leeWompi(f.env)
+	w, no := leeMP(f.env)
 	if w == nil {
 		t.Fatal(no)
 	}
@@ -89,7 +95,7 @@ func levantaW(t *testing.T) (*sitio, *API, *reloj, *falso) {
 
 func (s *sitio) aporta(ficha string, c map[string]any) (string, map[string]any) {
 	s.t.Helper()
-	q := map[string]any{"monto": 20000, "mostrar": "nick", "mayor": true}
+	q := map[string]any{"monto": 20000, "mostrar": "nick", "mayor": true, "correo": "ana@example.com"}
 	for k, v := range c {
 		q[k] = v
 	}
@@ -100,44 +106,70 @@ func (s *sitio) aporta(ficha string, c map[string]any) (string, map[string]any) 
 	return m["referencia"].(string), m
 }
 
-func (s *sitio) estado(ref, id, q string) {
+func (s *sitio) estado(ref, q string) {
 	s.t.Helper()
-	if id != "" {
-		id = "?id=" + id
-	}
-	if _, m := s.pide("GET", "/api/aporte/"+ref+id, "", nil); m["estado"] != q {
+	if _, m := s.pide("GET", "/api/aporte/"+ref, "", nil); m["estado"] != q {
 		s.t.Fatalf("estado %v, se esperaba %s", m, q)
 	}
 }
 
 func total(p *API) int64 { return p.a.aportes("total", 0).Recaudado }
 
-func ok(ref string) Tx {
-	return Tx{ID: "tx-" + ref[4:9], Ref: ref, Estado: "APPROVED", Cent: 2000000, Moneda: "COP"}
+func ok(ref string) orden {
+	return orden{ID: "ORD-" + ref, Ref: ref, Estado: "processed", Detalle: "accredited", Total: "20000.00", Pagado: "20000.00", Moneda: "COP"}
 }
 
-func TestEnlace(t *testing.T) {
-	s, _, _, _ := levantaW(t)
+func TestOrdenDePago(t *testing.T) {
+	s, p, _, f := levantaW(t)
 	ref, m := s.aporta("", map[string]any{"nombre": "Ana"})
-	if !esRef.MatchString(ref) || len(m["aportante"].(string)) != 43 {
+	if !esRef.MatchString(ref) || len(m["aportante"].(string)) != 43 || m["url"] != "https://www.mercadopago.com.co/checkout/v1/redirect?order_id=ORD-"+ref || m["vence"] != "2027-01-06T15:00:00.000Z" {
 		t.Fatal(m)
 	}
-	u, err := url.Parse(m["url"].(string))
-	if err != nil {
-		t.Fatal(err)
-	}
-	q := u.Query()
-	h := sha256.Sum256([]byte(ref + "2000000COP" + q.Get("expiration-time") + llaveInt))
-	if q.Get("signature:integrity") != hex.EncodeToString(h[:]) || q.Get("amount-in-cents") != "2000000" || q.Get("reference") != ref || q.Get("public-key") != "pub_test_abc" || q.Get("redirect-url") != "https://montelibano.fabrastudios.com/gracias?ref="+ref {
+	q := f.pedido
+	it := q["items"].([]any)[0].(map[string]any)
+	on := q["config"].(map[string]any)["online"].(map[string]any)
+	if q["type"] != "online" || q["processing_mode"] != "manual" || q["total_amount"] != "20000" || q["external_reference"] != ref || q["expiration_time"] != "PT2H" || q["payer"].(map[string]any)["email"] != "ana@example.com" || it["unit_price"] != "20000" || on["success_url"] != "https://montelibano.fabrastudios.com/gracias?ref="+ref {
 		t.Fatal(q)
 	}
-	// 8:00 en Bogota + 2 horas = 15:00 UTC
-	if q.Get("expiration-time") != "2027-01-06T15:00:00.000Z" || m["vence"] != "2027-01-06T15:00:00.000Z" {
-		t.Fatal(q.Get("expiration-time"))
+	if b, _ := p.a.enJSON(); bytes.Contains(b, []byte("example.com")) {
+		t.Fatal("se guardó el correo")
 	}
-	for _, x := range []string{llavePriv, llaveInt} {
-		if strings.Contains(m["url"].(string), x) {
-			t.Fatal("se fue una llave")
+	// con llave de prueba en el sitio de verdad no se abren pagos; y si no contesta, el aporte no queda vivo
+	f.mu.Lock()
+	f.orden = "ORDTST01ABC"
+	f.mu.Unlock()
+	pide := map[string]any{"monto": 20000, "mostrar": "anonimo", "mayor": true, "correo": "ana@example.com"}
+	if c, m := s.pide("POST", "/api/aporte", "", pide); c != 502 || m["error"] != "pago" {
+		t.Fatal(c, m)
+	}
+	f.cae(true)
+	if c, _ := s.pide("POST", "/api/aporte", "", pide); c != 502 {
+		t.Fatal(c)
+	}
+	vivos := 0
+	for _, x := range p.a.Ap {
+		if x.espera() {
+			vivos++
+		}
+	}
+	if vivos != 1 {
+		t.Fatal(vivos)
+	}
+}
+
+func TestCentavosYEstados(t *testing.T) {
+	for s, n := range map[string]int64{"20000": 2000000, "20000.0": 2000000, "20000.00": 2000000, "20000.5": 2000050, "20000.001": -1, "": -1, "-5": -1, "1e5": -1, "20000.-1": -1} {
+		if centavos(s) != n {
+			t.Error(s, centavos(s))
+		}
+	}
+	for _, x := range [][3]string{{"created", "created", "PENDING"}, {"processing", "in_process", "PENDING"}, {"action_required", "waiting_transfer", "PENDING"}, {"processed", "accredited", "APPROVED"},
+		{"processed", "partially_refunded", ""}, {"failed", "failed", "DECLINED"}, {"canceled", "expired", "DECLINED"}, {"expired", "expired", "DECLINED"}, {"refunded", "refunded", "VOIDED"},
+		{"charged_back", "in_process", "VOIDED"}, {"charged_back", "reimbursed", "VOIDED"}, {"charged_back", "settled", ""}, {"otra", "cosa", ""}} {
+		o := ok("x")
+		o.Estado, o.Detalle = x[0], x[1]
+		if e := o.tx().Estado; e != x[2] {
+			t.Error(x, e)
 		}
 	}
 }
@@ -145,21 +177,19 @@ func TestEnlace(t *testing.T) {
 func TestAprobadoYDuplicado(t *testing.T) {
 	s, p, _, f := levantaW(t)
 	ref, _ := s.aporta("", map[string]any{"nombre": "Ana"})
-	s.estado(ref, "", "pendiente") // volver de Wompi no basta
+	s.estado(ref, "pendiente") // volver de pagar no basta
 	if total(p) != 0 {
 		t.Fatal("contó sin pago")
 	}
 	x := ok(ref)
-	y := x
-	y.ID = "tx-segundo"
-	f.pon(x, y)
+	f.pon(x)
 	for i := 0; i < 4; i++ {
-		s.estado(ref, x.ID, "aprobado")
+		s.estado(ref, "aprobado")
 	}
 	var w sync.WaitGroup
 	for i := 0; i < 20; i++ {
 		w.Add(1)
-		go func() { defer w.Done(); p.a.resuelve(ref, []Tx{x, y}) }()
+		go func() { defer w.Done(); p.a.resuelve(ref, []Tx{x.tx(), x.tx()}) }()
 	}
 	w.Wait()
 	if r := p.a.aportes("total", 0); r.Recaudado != 20000 || r.Aportes != 1 || r.Lista[0].Nombre != "Ana" {
@@ -172,28 +202,39 @@ func TestLoQueNoCuenta(t *testing.T) {
 	ref, _ := s.aporta("", map[string]any{"nombre": "Ana"})
 	otra, _ := s.aporta("", map[string]any{"nombre": "Beto"})
 	x := ok(ref)
-	x.Estado = "DECLINED"
+	x.Estado, x.Detalle = "failed", "failed"
 	f.pon(x)
-	s.estado(ref, "", "rechazado")
-	// referencia ajena: el id de otro pago aprobado (de otra persona o de otro proyecto) no sirve
-	f.pon(ok(otra), Tx{ID: "tx-coco", Ref: "COCO-1", Estado: "APPROVED", Cent: 2000000, Moneda: "COP"})
-	s.estado(ref, "tx-coco", "rechazado")
-	s.estado(ref, ok(otra).ID, "rechazado")
+	s.estado(ref, "rechazado")
+	// lo que pagó otra persona no sirve, ni como otra orden ni con la referencia cambiada
+	p.a.resuelve(ref, []Tx{ok(otra).tx()})
+	a := ok(otra)
+	a.ID = "ORD-" + ref
+	f.pon(a)
+	s.estado(ref, "rechazado")
+	b := ok(ref)
+	b.ID = "ORD-ajena"
+	p.a.resuelve(ref, []Tx{b.tx()})
+	s.estado(ref, "rechazado")
 	if total(p) != 0 {
 		t.Fatal("contó lo ajeno")
 	}
-	// en el mismo enlace intenta con otro medio y pasa
-	f.pon(x, func() Tx { q := ok(ref); q.ID = "tx-nuevo"; return q }())
-	s.estado(ref, "", "aprobado")
+	f.pon(ok(ref))
+	s.estado(ref, "aprobado")
 	// monto o moneda cambiados
-	for _, c := range []func(*Tx){func(q *Tx) { q.Cent = 100 }, func(q *Tx) { q.Cent = 200000000 }, func(q *Tx) { q.Moneda = "USD" }} {
+	for _, c := range []func(*orden){func(q *orden) { q.Total = "100" }, func(q *orden) { q.Total = "2000000" }, func(q *orden) { q.Pagado = "19999.00" }, func(q *orden) { q.Moneda = "USD" }} {
 		r, _ := s.aporta("", map[string]any{"nombre": "Caro"})
 		q := ok(r)
 		c(&q)
 		f.pon(q)
-		s.estado(r, "", "revision")
+		s.estado(r, "revision")
 	}
-	if total(p) != 20000 {
+	// con cuotas se paga más de lo pedido: cuenta lo que se aportó
+	r, _ := s.aporta("", map[string]any{"nombre": "Dani"})
+	q := ok(r)
+	q.Pagado = "22500.00"
+	f.pon(q)
+	s.estado(r, "aprobado")
+	if total(p) != 40000 {
 		t.Fatal(total(p))
 	}
 	if c, _ := s.pide("GET", "/api/aporte/MTL-00000000000000000000", "", nil); c != 404 {
@@ -206,7 +247,7 @@ func TestAlOtroDiaYReversado(t *testing.T) {
 	c := context.Background()
 	ref, _ := s.aporta("", map[string]any{"nombre": "Ana"})
 	x := ok(ref)
-	x.Estado = "PENDING"
+	x.Estado, x.Detalle = "action_required", "waiting_transfer"
 	f.pon(x)
 	for i := 0; i < 20; i++ {
 		if err := p.repasa(c); err != nil {
@@ -214,9 +255,9 @@ func TestAlOtroDiaYReversado(t *testing.T) {
 		}
 		r.mas(hora)
 	}
-	s.estado(ref, "", "pendiente")
+	s.estado(ref, "pendiente")
 	r.mas(6 * hora)
-	x.Estado = "APPROVED"
+	x.Estado, x.Detalle = "processed", "accredited"
 	f.pon(x)
 	p.repasa(c)
 	if q, _ := p.a.aporte(ref); q.Estado != "aprobado" || total(p) != 20000 {
@@ -234,7 +275,7 @@ func TestAlOtroDiaYReversado(t *testing.T) {
 		t.Fatal("pregunta demasiado", f.n-n)
 	}
 	r.mas(5 * 24 * hora)
-	x.Estado = "VOIDED"
+	x.Estado, x.Detalle = "refunded", "refunded"
 	f.pon(x)
 	p.repasa(c)
 	if q, _ := p.a.aporte(ref); q.Estado != "anulado" || total(p) != 0 || len(p.a.aportes("total", 0).Lista) != 0 {
@@ -269,7 +310,7 @@ func TestVence(t *testing.T) {
 	}
 }
 
-func TestWompiCaido(t *testing.T) {
+func TestMercadoPagoCaido(t *testing.T) {
 	s, p, r, f := levantaW(t)
 	ref, _ := s.aporta("", map[string]any{"nombre": "Ana"})
 	f.pon(ok(ref))
@@ -277,7 +318,7 @@ func TestWompiCaido(t *testing.T) {
 	if p.repasa(context.Background()) == nil {
 		t.Fatal("no se dio cuenta")
 	}
-	s.estado(ref, "tx-1234", "pendiente")
+	s.estado(ref, "pendiente")
 	if c, m := s.pide("GET", "/salud", "", nil); c != 200 || m["ok"] != true {
 		t.Fatal(c, m)
 	}
@@ -289,27 +330,19 @@ func TestWompiCaido(t *testing.T) {
 }
 
 func TestLlaves(t *testing.T) {
-	base := map[string]string{"WOMPI_PUBLIC_KEY": "pub_prod_a", "WOMPI_PRIVATE_KEY": "prv_prod_SECRETO", "WOMPI_INTEGRITY_SECRET": "prod_integrity_SECRETO", "MTL_SITIO": "https://x.co"}
-	con := func(L ...string) func(string) string {
-		m := map[string]string{}
-		for k, v := range base {
-			m[k] = v
+	con := func(k, f string) func(string) string {
+		return func(x string) string {
+			return map[string]string{"MP_ACCESS_TOKEN": k, "MTL_SITIO": "https://x.co", "MTL_MP_FALSO": f}[x]
 		}
-		for i := 0; i < len(L); i += 2 {
-			m[L[i]] = L[i+1]
-		}
-		return func(k string) string { return m[k] }
 	}
-	if w, no := leeWompi(con()); w == nil || w.api != "https://production.wompi.co/v1" {
+	if w, no := leeMP(con("APP_USR-SECRETO", "")); w == nil || w.api != "https://api.mercadopago.com" || w.prueba {
 		t.Fatal(no)
 	}
-	for _, e := range []func(string) string{
-		con("WOMPI_PUBLIC_KEY", "", "WOMPI_PRIVATE_KEY", "", "WOMPI_INTEGRITY_SECRET", ""),
-		con("WOMPI_PRIVATE_KEY", ""), con("WOMPI_PRIVATE_KEY", "prv_test_SECRETO"), con("WOMPI_PUBLIC_KEY", "pub_test_a"),
-		con("WOMPI_PUBLIC_KEY", "prv_prod_SECRETO", "WOMPI_PRIVATE_KEY", "pub_prod_a"), con("WOMPI_INTEGRITY_SECRET", "prod_events_SECRETO"),
-		con("MTL_SITIO", ""), con("MTL_WOMPI_FALSO", "http://127.0.0.1:9"), // con llaves reales no se acepta el de mentira
+	for _, e := range []func(string) string{con("", ""), con("SECRETO", ""), con("APP_USR-SECRETO otro", ""),
+		con("APP_USR-SECRETO", "http://127.0.0.1:9"), con("TEST-SECRETO", "http://10.0.0.1"), // con llave real no se acepta el de mentira
+		func(k string) string { return map[string]string{"MP_ACCESS_TOKEN": "APP_USR-SECRETO"}[k] },
 	} {
-		if w, no := leeWompi(e); w != nil || no == "" || strings.Contains(no, "SECRETO") {
+		if w, no := leeMP(e); w != nil || no == "" || strings.Contains(no, "SECRETO") {
 			t.Fatal(no)
 		}
 	}
@@ -327,12 +360,13 @@ func TestPedidosMalos(t *testing.T) {
 	s, _, _, _ := levantaW(t)
 	s.pide("POST", "/api/entrar", "", map[string]string{"nick": "Dueña"})
 	for _, x := range [][3]string{
-		{`{"monto":4999,"mostrar":"anonimo","mayor":true}`, "monto"}, {`{"monto":2000001,"mostrar":"anonimo","mayor":true}`, "monto"},
-		{`{"monto":-20000,"mostrar":"anonimo","mayor":true}`, "monto"}, {`{"monto":20000.5,"mostrar":"anonimo","mayor":true}`, "json"},
-		{`{"monto":"20000","mostrar":"anonimo","mayor":true}`, "json"}, {`{"monto":20000,"mostrar":"anonimo"}`, "mayor"},
-		{`{"monto":20000,"mostrar":"nick","mayor":true}`, "nick"}, {`{"monto":20000,"mostrar":"nick","nombre":"<b>hola","mayor":true}`, "nick"},
-		{`{"monto":20000,"mostrar":"nick","nombre":"puta","mayor":true}`, "nick"}, {`{"monto":20000,"mostrar":"nick","nombre":"duena","mayor":true}`, "ocupado"},
-		{`{"monto":20000,"mostrar":"nick","nombre":"Anónimo","mayor":true}`, "nick"}, {`{"monto":20000,"mostrar":"otro","mayor":true}`, "json"},
+		{`{"monto":4999,"mostrar":"anonimo","mayor":true,"correo":"a@b.co"}`, "monto"}, {`{"monto":2000001,"mostrar":"anonimo","mayor":true,"correo":"a@b.co"}`, "monto"},
+		{`{"monto":-20000,"mostrar":"anonimo","mayor":true,"correo":"a@b.co"}`, "monto"}, {`{"monto":20000.5,"mostrar":"anonimo","mayor":true,"correo":"a@b.co"}`, "json"},
+		{`{"monto":"20000","mostrar":"anonimo","mayor":true,"correo":"a@b.co"}`, "json"}, {`{"monto":20000,"mostrar":"anonimo"}`, "mayor"},
+		{`{"monto":20000,"mostrar":"nick","mayor":true,"correo":"a@b.co"}`, "nick"}, {`{"monto":20000,"mostrar":"nick","nombre":"<b>hola","mayor":true,"correo":"a@b.co"}`, "nick"},
+		{`{"monto":20000,"mostrar":"nick","nombre":"puta","mayor":true,"correo":"a@b.co"}`, "nick"}, {`{"monto":20000,"mostrar":"nick","nombre":"duena","mayor":true,"correo":"a@b.co"}`, "ocupado"},
+		{`{"monto":20000,"mostrar":"nick","nombre":"Anónimo","mayor":true,"correo":"a@b.co"}`, "nick"}, {`{"monto":20000,"mostrar":"otro","mayor":true,"correo":"a@b.co"}`, "json"},
+		{`{"monto":20000,"mostrar":"anonimo","mayor":true}`, "correo"}, {`{"monto":20000,"mostrar":"anonimo","mayor":true,"correo":"a@b"}`, "correo"}, {`{"monto":20000,"mostrar":"anonimo","mayor":true,"correo":"a b@c.co"}`, "correo"},
 	} {
 		if c, m := s.pide("POST", "/api/aporte", "", x[0]); c < 400 || m["error"] != x[1] {
 			t.Error(x[0], c, m)
@@ -344,12 +378,12 @@ func TestQuienEsQuien(t *testing.T) {
 	s, p, r, f := levantaW(t)
 	_, m := s.pide("POST", "/api/entrar", "", map[string]string{"nick": "Kike"})
 	ficha := m["ficha"].(string)
-	var L []Tx
+	var L []orden
 	paga := func(ficha string, c map[string]any) map[string]any {
 		ref, m := s.aporta(ficha, c)
 		L = append(L, ok(ref))
 		f.pon(L...)
-		s.estado(ref, "", "aprobado")
+		s.estado(ref, "aprobado")
 		r.mas(1000)
 		return m
 	}
@@ -377,7 +411,7 @@ func TestQuienEsQuien(t *testing.T) {
 	}
 	// ni secreto ni nombre de mas en los datos
 	b, _ := p.a.enJSON()
-	for _, x := range []string{ana["aportante"].(string), llavePriv, llaveInt, "190.1"} {
+	for _, x := range []string{ana["aportante"].(string), llavePriv, "@example", "190.1"} {
 		if bytes.Contains(b, []byte(x)) {
 			t.Fatal("se guardó lo que no se debe")
 		}
@@ -430,7 +464,7 @@ func TestAManoYCorte(t *testing.T) {
 	}
 	p, _ := a.creaAporte(20000, "Ana", "n:x")
 	if _, err := manda("quita-aporte", p.Ref); err == nil {
-		t.Fatal("quitó uno de Wompi")
+		t.Fatal("quitó uno de Mercado Pago")
 	}
 	// corte de luz: se abre lo que hay en disco en este instante
 	n := t.TempDir()
@@ -458,7 +492,7 @@ func TestAManoYCorte(t *testing.T) {
 	}
 }
 
-// Las llaves no salen ni en los registros ni en las respuestas, ni con Wompi caido.
+// Las llaves no salen ni en los registros ni en las respuestas, ni con Mercado Pago caido.
 func TestLlavesCalladas(t *testing.T) {
 	var b bytes.Buffer
 	var mu sync.Mutex
@@ -476,7 +510,7 @@ func TestLlavesCalladas(t *testing.T) {
 		j, _ := json.Marshal(m)
 		b.Write(j)
 	}
-	if strings.Contains(b.String(), "SECRETO") || strings.Contains(b.String(), "_test_") {
+	if strings.Contains(b.String(), "SECRETO") || strings.Contains(b.String(), "TEST-") {
 		t.Fatal("salió una llave")
 	}
 }

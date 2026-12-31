@@ -117,9 +117,9 @@
 .pasos li::before { content: counter(p); position: absolute; left: 0; top: -.08em; font: 400 2rem/1 var(--letra); color: var(--ladrillo); }
 .aparecer { margin-top: 22px; padding-top: 16px; border-top: 2px solid #dccfae; }
 
-.wompi fieldset { min-width: 0; margin: 22px 0 0; padding: 0; border: 0; }
-.wompi legend, .caja label { padding: 0; font-weight: 700; }
-.wompi input[type=radio], .wompi input[type=checkbox] { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--ladrillo); }
+.enlinea fieldset { min-width: 0; margin: 22px 0 0; padding: 0; border: 0; }
+.enlinea legend, .caja label { padding: 0; font-weight: 700; }
+.enlinea input[type=radio], .enlinea input[type=checkbox] { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--ladrillo); }
 .montos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .montos legend { margin-bottom: 10px; }
 .montos label { position: relative; }
@@ -134,9 +134,9 @@
 .caja input { width: 100%; margin: 6px 0; padding: 12px 14px; border: 3px solid var(--noche); border-radius: 6px; background: #fff; color: var(--noche); font: 700 1.2rem/1.2 var(--texto); }
 .caja small { font-size: 1rem; line-height: 1.4; }
 .mayor { margin: 14px 0 12px; font-weight: 700; }
-.wompi .boton { width: 100%; font-size: 1.35rem; }
+.enlinea .boton { width: 100%; font-size: 1.35rem; }
 .boton:disabled { cursor: progress; background: #7b4a45; box-shadow: none; transform: none; }
-#wompi-error { margin: 16px 0; font-weight: 700; color: var(--ladrillo); }
+#enlinea-error { margin: 16px 0; font-weight: 700; color: var(--ladrillo); }
 
 @media (min-width: 560px) { .montos { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 900px) {
@@ -145,10 +145,10 @@
   .tablero { padding: 32px 34px 34px; }
   .caminos { grid-template-columns: 1fr 1fr; align-items: start; margin-top: 56px; }
   .montos { grid-template-columns: 1fr 1fr; }
-  /* sin Wompi, la llave ocupa todo el ancho */
-  .wompi[hidden] + .breb { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .wompi[hidden] + .breb .pasos { margin-top: 4px; }
-  .wompi:not([hidden]) + .breb .llave { font-size: min(6.2vw, 4.7rem); }
+  /* sin Mercado Pago, la llave ocupa todo el ancho */
+  .enlinea[hidden] + .breb { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .enlinea[hidden] + .breb .pasos { margin-top: 4px; }
+  .enlinea:not([hidden]) + .breb .llave { font-size: min(6.2vw, 4.7rem); }
 }
 
 /* ---- quienes apoyan ---- */
