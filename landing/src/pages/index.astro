@@ -11,6 +11,7 @@ import gimnasio from '../assets/capturas/gimnasio.jpg';
 import avioneta from '../assets/capturas/avioneta.jpg';
 import rio from '../assets/capturas/rio.jpg';
 import noche from '../assets/capturas/noche.jpg';
+import plaza from '../assets/capturas/plaza.jpg';
 import '../styles/portada.css';
 import { SITIO, JUEGO, PESO, LLAVE, LLAVE_NOMBRE, CORREO, CORREO_PUBLICIDAD, CORREO_NEGOCIO, CORREO_APORTE, REPO } from '../datos.js';
 
@@ -53,13 +54,15 @@ const datos = {
     <script type="application/ld+json" is:inline set:html={JSON.stringify(datos)} />
   </Fragment>
 
-  <header class="barra oscuro">
-    <nav class="dentro" aria-label="Secciones">
+  <header class="barra">
+    <a class="marca" href="#contenido">Montelíbano a toda</a>
+    <nav aria-label="Secciones">
       <a href="#ranking" data-ranking hidden>Ranking</a>
       <a href="#colabora">Colabora</a>
       <a href="#apoya">Apoya el juego</a>
       <a href="#publicidad">Publicidad</a>
     </nav>
+    <a class="boton chico" href={JUEGO}>Jugar</a>
   </header>
 
   <main id="contenido">
@@ -69,64 +72,79 @@ const datos = {
         <source media={parada} type="image/webp" srcset={altaWebp} sizes="100vw" />
         <source type="image/avif" srcset={anchaAvif} sizes="100vw" />
         <source type="image/webp" srcset={anchaWebp} sizes="100vw" />
-        <img src={respaldo.src} width="1920" height="1080" alt="Motos por una calle de casas de colores en Montelíbano, al atardecer. Captura del juego." fetchpriority="high" />
+        <img src={respaldo.src} width="1920" height="1080" alt="Un hombre con sombrero vueltiao en una moto roja y una mujer a su lado, en una calle de Montelíbano al atardecer. Captura del juego." fetchpriority="high" />
       </picture>
-      <h1 id="titulo"><span>Montelíbano</span> <span>a toda</span> <small>Beta</small></h1>
-      <div class="aviso">
-        <p>El pueblo de verdad, calle por calle, en un juego 3D. Coge la moto y rebúscate.</p>
+      <h1 id="titulo"><span>Montelíbano</span> <span>a toda</span></h1>
+      <div class="base">
+        <p class="izq"><b>Ya se puede jugar</b> Gratis. Está en beta y baja unos {PESO}</p>
         <a class="boton" href={JUEGO}>Jugar ahora</a>
-        <p class="nota">En computador o celular, gratis y sin registro. Baja unos {PESO} la primera vez, mejor con wifi.</p>
+        <p class="der"><b>Computador y celular</b> En el navegador, sin registro</p>
       </div>
     </section>
 
-    <section class="pared hacer" aria-labelledby="t-hacer">
+    <section class="cuento" aria-labelledby="t-cuento">
+      <Captura src={noche} alt="" sizes="100vw" />
+      <div class="dentro">
+        <h2 id="t-cuento">Montelíbano, Córdoba.</h2>
+        <p>El pueblo de verdad, calle por calle, en un juego 3D. Arrancas a pie, con treinta mil pesos en el bolsillo. Lo demás te toca rebuscártelo.</p>
+      </div>
+    </section>
+
+    <section class="hacer" aria-labelledby="t-hacer">
       <div class="dentro">
         <h2 id="t-hacer">Qué se puede hacer en el pueblo</h2>
-
-        <article class="cosa c-carrera">
-          <Captura src={carrera} alt="Tres motos por una calle con palmeras y casas de colores" sizes="(min-width: 900px) 66vw, 100vw" />
-          <div>
-            <h3>Picar la moto</h3>
-            <p>Carreras por La 16, La Avenida y el Centro. En la recta cualquiera es bueno. En la esquina se sabe quién es quién.</p>
-          </div>
-        </article>
-
-        <article class="cosa c-tienda">
-          <Captura src={tienda} alt="Vecinos sentados en la terraza de una tienda de esquina amarilla" sizes="(min-width: 900px) 75vw, 100vw" />
-          <div>
-            <h3>Hacer favores</h3>
-            <p>Convence a un burro terco, lleva un sancocho sin regarlo, busca a la Presidenta, que es una gallina.</p>
-          </div>
-        </article>
-
-        <article class="cosa c-billar">
-          <Captura src={billar} alt="Un jugador con el taco en la mano junto a las mesas de billar, bajo un techo de palma" sizes="(min-width: 900px) 58vw, 100vw" />
-          <div>
-            <h3>Jugar billar</h3>
-            <p>El Mono te espera en la final con el taco en la mano y cara de que ya ganó.</p>
-          </div>
-        </article>
-      </div>
-
-      <article class="cosa c-avion">
-        <Captura src={avioneta} alt="Una avioneta blanca de cola roja volando sobre los techos del pueblo y el río" sizes="100vw" />
-        <div>
-          <h3>Volar la avioneta</h3>
-          <p>Desde arriba se ve el pueblo entero, con el río al lado. Subir es fácil. Aterrizar ya es otra historia.</p>
+        <div class="tarjetas">
+          <article class="tarjeta grande">
+            <Captura src={carrera} alt="Tres motos por una calle con palmeras al atardecer" sizes="(min-width: 1240px) 1160px, 92vw" />
+            <div>
+              <h3>Picar la moto</h3>
+              <p>Carreras por La 16, La Avenida y el Centro. En la recta cualquiera es bueno. En la esquina se sabe quién es quién.</p>
+            </div>
+          </article>
+          <article class="tarjeta">
+            <Captura src={tienda} alt="Vecinos sentados en la terraza de una tienda de esquina amarilla" sizes="(min-width: 900px) 70vw, 130vw" />
+            <div>
+              <h3>Hacer favores</h3>
+              <p>Convence a un burro terco, lleva un sancocho sin regarlo, busca a la Presidenta, que es una gallina.</p>
+            </div>
+          </article>
+          <article class="tarjeta t-billar">
+            <Captura src={billar} alt="Un jugador con el taco en la mano junto a las mesas de billar" sizes="(min-width: 900px) 70vw, 130vw" />
+            <div>
+              <h3>Jugar billar</h3>
+              <p>El Mono te espera en la final con el taco en la mano y cara de que ya ganó.</p>
+            </div>
+          </article>
+          <article class="tarjeta t-gimnasio">
+            <Captura src={gimnasio} alt="Un personaje levanta pesas en la banca mientras tres lo miran" sizes="(min-width: 900px) 70vw, 130vw" />
+            <div>
+              <h3>Entrenar</h3>
+              <p>Retos de fuerza contra los duros del gimnasio. El público no ayuda, pero opina.</p>
+            </div>
+          </article>
         </div>
-      </article>
+      </div>
+    </section>
 
+    <section class="plena" aria-labelledby="t-volar">
+      <Captura src={avioneta} alt="Una avioneta blanca de cola roja volando sobre los techos del pueblo y el río al atardecer" sizes="(min-aspect-ratio: 16/9) 100vw, 170vh" />
       <div class="dentro">
-        <article class="cosa c-gimnasio">
-          <Captura src={gimnasio} alt="Un personaje levanta pesas acostado en la banca mientras tres lo miran" sizes="(min-width: 900px) 75vw, 100vw" />
+        <h2 id="t-volar">Volar la avioneta</h2>
+        <p>Desde arriba se ve el pueblo entero, con el río al lado. Subir es fácil. Aterrizar ya es otra historia.</p>
+      </div>
+    </section>
+
+    <section class="hacer dos" aria-label="Más cosas para hacer">
+      <div class="dentro tarjetas">
+        <article class="tarjeta media">
+          <Captura src={plaza} alt="La catedral vista desde la plaza, con el cielo rosado" sizes="(min-width: 900px) 60vw, 130vw" />
           <div>
-            <h3>Entrenar</h3>
-            <p>Retos de fuerza contra los duros del gimnasio. El público no ayuda, pero opina.</p>
+            <h3>Darle la vuelta al pueblo</h3>
+            <p>La plaza, la catedral, las tiendas de esquina. Si eres de aquí, vas a saber dónde estás.</p>
           </div>
         </article>
-
-        <article class="cosa c-rio">
-          <Captura src={rio} alt="Una canoa en el río San Jorge con el sol bajando detrás de los árboles" sizes="(min-width: 900px) 58vw, 100vw" />
+        <article class="tarjeta media t-rio">
+          <Captura src={rio} alt="Una canoa en el río San Jorge con el sol bajando detrás de los árboles" sizes="(min-width: 900px) 60vw, 130vw" />
           <div>
             <h3>No hacer nada</h3>
             <p>También se vale. Te sientas a ver caer el sol en el San Jorge y mañana será otro día.</p>
@@ -135,7 +153,7 @@ const datos = {
       </div>
     </section>
 
-    <section class="pared ranking oscuro" id="ranking" aria-labelledby="t-ranking" hidden>
+    <section class="pared ranking" id="ranking" aria-labelledby="t-ranking" hidden>
       <div class="dentro">
         <div>
           <h2 id="t-ranking">Los duros de la semana</h2>
@@ -146,11 +164,12 @@ const datos = {
       </div>
     </section>
 
-    <section class="pared sigue oscuro" aria-labelledby="t-sigue">
-      <Captura src={noche} alt="Una calle del pueblo de noche, con dos motos y las luces prendidas" sizes="(min-width: 900px) 90vw, 100vw" />
-      <div class="texto">
+    <section class="pared sigue" aria-labelledby="t-sigue">
+      <div class="dentro">
+        <div>
         <h2 id="t-sigue">Qué sigue</h2>
         <p>El pueblo se levanta por cuadras: se mira la calle real y se hace en el juego. Falta bastante. Esto es lo que queremos hacer, sin fechas ni promesas.</p>
+        </div>
         <ul>
           <li>Más calles con sus casas como son, no de relleno</li>
           <li>Barrios que todavía están a medias</li>
@@ -265,7 +284,7 @@ const datos = {
       </div>
     </section>
 
-    <section class="pared publicidad oscuro" id="publicidad" aria-labelledby="t-publicidad">
+    <section class="pared publicidad" id="publicidad" aria-labelledby="t-publicidad">
       <div class="dentro">
         <div class="valla" aria-hidden="true">
           <div><span>Aquí va</span> <span>tu negocio</span></div>
