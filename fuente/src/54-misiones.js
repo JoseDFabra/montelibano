@@ -12,8 +12,9 @@ const MIR={id:'mirador',n:'El mirador',q:'El mirador',pay:12000,mira:1,fin:'¡Ya
 const COM={id:'cometa',n:'La cometa',q:'El pelao del parque',v:['h','¡Ey! ¡Mi cometa se quedó enredada en el tanque! ¿Me la bajas?'],pay:8000,com:1,fin:'¡Volvió a volar!',meta:()=>act.i?[MI.nino.x,MI.nino.z]:mi_tanque().base};
 /* ---- la gente en su puesto ---- */
 const mi_libre=(x,z,r=.45)=>!cerca(x,z).some(b=>dentro(b,x,z,r));
-/* un puesto en el anden: del lado y a la altura de la calle que quede mas cerca del punto pedido y sin nada encima */
-function mi_sitio(x,z){const q=enCalle(x,z),s=q[2];let m=null,e=1e9;for(let t=-14;t<=14;t+=2)for(const l of[1,-1]){const o=s.w/2+ANDEN*.62,X=q[0]+s.ux*t-s.uz*l*o,Z=q[1]+s.uz*t+s.ux*l*o,d=Math.hypot(X-x,Z-z)+(mi_libre(X,Z)?0:60);if(d<e){e=d;m=[X,Z,Math.atan2(s.uz*l,-s.ux*l)]}}return m}
+/* un puesto en el anden: del lado y a la altura de la calle que quede mas cerca del punto pedido, sin nada encima y nunca sobre la calzada de OTRA calle (en las esquinas el anden de una cae en medio de la que cruza) */
+const mi_via=(x,z,m=.5)=>{const c=calleCerca(x,z);return!!c&&c.d<m};
+function mi_sitio(x,z){const q=enCalle(x,z),s=q[2];let m=null,e=1e9;for(let t=-14;t<=14;t+=2)for(const l of[1,-1]){const o=s.w/2+ANDEN*.62,X=q[0]+s.ux*t-s.uz*l*o,Z=q[1]+s.uz*t+s.ux*l*o,d=Math.hypot(X-x,Z-z)+(mi_libre(X,Z)?0:60)+(mi_via(X,Z)?120:0);if(d<e){e=d;m=[X,Z,Math.atan2(s.uz*l,-s.ux*l)]}}return m}
 const mi_gente=()=>[
  {n:'Don Rafa',p:[-27,-2],L:[0,1],o:{piel:2,camisa:'#e9ecee',pantalon:'#5b4a3a',sombrero:true}},
  {n:'Doña Carmen',p:[-355,523],L:[5,3],o:{mujer:true,piel:2,camisa:'#c94f8a',falda:'#6a3b7a'}},
@@ -70,6 +71,10 @@ function mi_usar(){if(!jug||pausa||ESC)return false;if(MI.of){acepta();return tr
 /* ---- dejar, fallar y volver a intentar ---- */
 function mi_limpia(){for(const g of[yo.cuerpo,yoM.cuerpo])if(MI.com&&MI.com.parent===g)g.remove(MI.com);if(MI.com&&!MI.vuela)MI.com.visible=false}
 function dejar(){if(!act)return;const m=act.m;act=null;MI.rein=null;ruta=null;if(m.car)cartones.forEach(c=>c.visible=true);mi_limpia();mira();prox();aviso(m.mira?'Listo. Arriba te espera cuando quieras':'La dejaste. Todo bien, el pueblo es tuyo','info');bip(420,.1)}
+/* lo delicado (pico, maqueta, piñata) solo cuenta golpes de verdad: ni roces, ni que a uno lo choquen casi quieto, ni dos en 2 segundos. f = fuerza, v = a cuanto iba uno */
+function mi_golpe(f,v){if(!act||!act.m.gol||!(act.i>0)||f<7.5||v<5||reloj<(act.gt||0))return;act.gt=reloj+2;act.g++;if(act.g>=act.m.gol)fin(false,act.m.rom);else msg('¡Cuidado! Golpe '+act.g+' de '+act.m.gol)}
+/* la voz del DJ se corta antes de los "tres golpes": ahora aguanta seis */
+{const v='h|Hay verbena en la loma. Ese picó tiene que llegar entero',a=AUD[v+': tres golpes y se daña'];if(a&&!AUD[v])AUD[v]=[a[0],Math.round(a[1]*15/22/120)*120]}
 function falla(t){if(!act)return;MI.rein={a:act,t:3};act=null;ruta=null;mira();prox();if(t)msg(t);bip(180)}
 function mi_otra(a){act=a;a.g=0;if(a.m.com&&a.i===1)mi_lleva();if(a.m.com){mira();ruta=null;return}const c=a.cp,q=cll(c.x,c.z),e=enCalle(...q)[2];if(a.m.jun){if(!J.pie){J.v=0;baja()}J.x=c.x;J.z=c.z;J.v=0}
  else{if(!VM)creaCosas();if(J.pie||J.veh!==VM){if(!J.pie)Object.assign(J.veh,{x:J.x,z:J.z,a:J.a,sucio:1});J.v=0}let l=Math.atan2(e.ux,e.uz);if(Math.cos(l-c.a)<0)l+=PI;VM.x=q[0];VM.z=q[1];VM.a=l;monta(VM)}
