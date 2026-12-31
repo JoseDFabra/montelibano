@@ -1,5 +1,5 @@
 // Lo único que sabe cómo contesta el servidor (servidor/API.md). Si la API cambia, se toca aquí.
-async function pide(ruta, opciones = {}) {
+export async function pide(ruta, opciones = {}) {
   const r = await fetch(ruta, { cache: 'no-store', signal: AbortSignal.timeout(12000), ...opciones });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(String(r.status)), { estado: r.status, motivo: d.error, txt: d.txt });

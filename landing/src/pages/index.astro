@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Botones from '../components/Botones.astro';
 import Captura from '../components/Captura.astro';
 import ancha from '../assets/capturas/portada-ancha.jpg';
 import alta from '../assets/capturas/portada-alta.jpg';
@@ -57,7 +58,9 @@ const datos = {
   <header class="barra">
     <a class="marca" href="#contenido">Montelíbano</a>
     <nav aria-label="Secciones">
+      <a href="/como-jugar">Cómo jugar</a>
       <a href="#ranking" data-ranking hidden>Ranking</a>
+      <a href="#comentarios" data-social hidden>Comentarios</a>
       <a href="#colabora">Colabora</a>
       <a href="#apoya">Apoya el juego</a>
       <a href="#publicidad">Publicidad</a>
@@ -79,6 +82,7 @@ const datos = {
         <p class="izq"><b>Ya se puede jugar</b> Gratis. Está en beta y baja unos {PESO}</p>
         <a class="boton" href={JUEGO}>Jugar ahora</a>
         <p class="der"><b>Computador y celular</b> En el navegador, sin registro</p>
+        <div class="fila"><Botones /></div>
       </div>
     </section>
 
@@ -161,6 +165,43 @@ const datos = {
         </div>
         <ol class="puestos" id="ranking-lista"></ol>
         <p class="vacio" id="ranking-vacio" hidden>Todavía no hay nadie. <a href={JUEGO}>Sé el primero</a>.</p>
+      </div>
+    </section>
+
+    <section class="pared comentarios" id="comentarios" aria-labelledby="t-comentarios" hidden>
+      <div class="dentro">
+        <div>
+          <h2 id="t-comentarios">Lo que dice la gente</h2>
+          <form id="comenta">
+            <p class="caja">
+              <label for="com-txt">Tu comentario</label>
+              <textarea id="com-txt" rows="3" maxlength="200" required aria-describedby="com-largo com-ayuda"></textarea>
+              <small><span id="com-ayuda">Sin teléfonos ni enlaces.</span> <span id="com-largo">0/200</span></small>
+            </p>
+            <div id="com-cuenta">
+              <p class="caja" id="caja-nick">
+                <label for="com-nick">Tu nick</label>
+                <input id="com-nick" type="text" minlength="3" maxlength="14" required autocomplete="off" aria-describedby="com-nick-ayuda" />
+                <small id="com-nick-ayuda">Es el mismo del juego y lo ve todo el mundo. No pongas tu nombre completo.</small>
+              </p>
+              <p class="caja" id="caja-cod" hidden>
+                <label for="com-cod">Tu código</label>
+                <input id="com-cod" type="text" maxlength="16" required disabled autocomplete="off" autocapitalize="characters" aria-describedby="com-cod-ayuda" />
+                <small id="com-cod-ayuda">El de 12 letras y números que te dio el juego.</small>
+              </p>
+              <button class="enlace" type="button" id="com-cambia">Ya tengo nick en el juego, en otro equipo</button>
+            </div>
+            <p id="com-soy" hidden>Sale con tu nick, <b></b>.</p>
+            <button class="boton" type="submit">Comentar</button>
+            <p id="com-aviso" role="status"></p>
+            <p id="com-codigo" hidden>Tu código es <b></b>. Guárdalo: con él sigues con tu nick en otro equipo.</p>
+          </form>
+        </div>
+        <div>
+          <ol id="com-lista"></ol>
+          <p class="vacio" id="com-vacio" hidden>Todavía no hay comentarios. Estrena esto.</p>
+          <button class="enlace" type="button" id="com-mas" hidden>Ver más</button>
+        </div>
       </div>
     </section>
 
