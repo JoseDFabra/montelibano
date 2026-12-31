@@ -18,7 +18,7 @@ function tbm_sitios(){const R=[],lib=(x,z)=>mi_libre(x,z,.75)&&!mi_via(x,z,.4),k
   for(const b of[.45,.8,1.2,1.7])for(const e of[2.5,-2.5,3.2,-3.2,4,-4,5,-5]){if(q)break;const a=da+e;if(Math.abs(a)>G.w/2-.6)continue;const p=F.w(a,G.d/2+b);if(lib(p[0],p[1]))q=p}
   if(!q)q=F.w(da+(da>0?-2.6:2.6),G.d/2+.6);R.push({x:q[0],z:q[1],r:G.r,K})}
  /* al aire libre: las barras que estan juntas comparten tablero */const V=GZ.maq.filter(m=>m.afuera&&!m.G),ya=new Set();for(const m of V){if(ya.has(m))continue;const C=[m];ya.add(m);for(let i=0;i<C.length;i++)for(const n of V)if(!ya.has(n)&&Math.hypot(n.x-C[i].x,n.z-C[i].z)<9){ya.add(n);C.push(n)}const K=ks(C);if(!K.length)continue;
-  if(C.some(n=>n.si)){/* San Isidro: borde libre de la arena, mirando hacia las barras */const F=pk_IF(),p=F.w(-6.9,1.9);R.push({x:p[0],z:p[1],r:F.r+PI/2,K});continue}
+  /* los dos parques: en una esquina, pegado al borde y mirando hacia adentro, lejos de las barras y del paso */const es=C.some(n=>n.si)?[pk_IF(),-5.75,5.2]:C.some(n=>Math.hypot(n.x-pk_CF().x,n.z-pk_CF().z)<7)?[pk_CF(),4.3,2.95]:null;if(es){const p=es[0].w(es[1],es[2]);R.push({x:p[0],z:p[1],r:es[0].r+PI,K});continue}
   const cx=C.reduce((a,n)=>a+n.x,0)/C.length,cz=C.reduce((a,n)=>a+n.z,0)/C.length;let q=null,me=1e9;for(let d=1.5;d<9;d+=.75)for(let i=0;i<16;i++){const u=i*PI/8,x=cx+Math.sin(u)*d,z=cz+Math.cos(u)*d;if(d<me&&C.every(n=>Math.hypot(n.x-x,n.z-z)>2.1)&&lib(x,z)){me=d;q=[x,z,u+PI]}}
   if(q)R.push({x:q[0],z:q[1],r:q[2],K})}
  return R}
